@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you cite this open-access history platform or its bilingual lesson modules, please cite it using the metadata below."
+title: "Free Bengal Chronicle · মুক্ত বাংলার ইতিবৃত্ত"
+authors:
+  - family-names: "Ahsan"
+    given-names: "Tasneem Bin"
+    alias: "tbahsan"
+date-released: "2026-12-15"
+version: "2.0.0"
+url: "https://tbahsan.github.io/FreeBengalChronicle/"
+repository-code: "https://github.com/tbahsan/FreeBengalChronicle"
+license:
+  - MIT
+  - CC-BY-SA-4.0
+keywords:
+  - Bengal history
+  - Bangladesh
+  - open educational resources
+  - bilingual
+  - Bangla
+  - historiography
+  - primary sources

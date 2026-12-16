@@ -1,0 +1,30 @@
+name: Report a Factual Error or Add a Primary Source
+description: Flag an inaccurate date, broken URL, citation issue, or strong open-access source.
+title: "[Source/Error] Short description"
+labels: ["fact-check", "sources"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Page / Lesson / Resource Title
+      placeholder: e.g., Lesson 01 quiz Q2, or Reference Library entry
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type of report
+      options:
+        - Factual / date error
+        - Broken or paywalled link
+        - Overstated claim / missing caveat
+        - New open-access primary or peer-reviewed source
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Evidence & proposed correction
+      description: Please link to primary inscriptions, official records, or peer-reviewed research.
+    validations:
+      required: true

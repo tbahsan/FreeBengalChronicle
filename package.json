@@ -1,0 +1,10 @@
+{
+  "name": "free-bengal-chronicle",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual (EN/বাংলা), 3-mode, multi-perspective open history teaching platform for Bengal & Bangladesh on GitHub Pages.",
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "license": "MIT"
+}

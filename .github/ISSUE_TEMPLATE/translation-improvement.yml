@@ -1,0 +1,24 @@
+name: Improve Bangla (বাংলা) or English Translation
+description: Suggest clearer, more natural, or more accurate academic phrasing in either language.
+title: "[Translation] Module XX — Short note"
+labels: ["translation", "bn"]
+body:
+  - type: input
+    id: where
+    attributes:
+      label: Lesson / UI section
+      placeholder: e.g., Lesson 02 Curious Reader paragraph 2
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Current text
+    validations:
+      required: true
+  - type: textarea
+    id: suggested
+    attributes:
+      label: Suggested improved text
+    validations:
+      required: true

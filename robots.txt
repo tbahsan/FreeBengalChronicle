@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tbahsan.github.io/FreeBengalChronicle/sitemap.xml

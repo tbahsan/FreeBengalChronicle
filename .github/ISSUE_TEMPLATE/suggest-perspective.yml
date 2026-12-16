@@ -1,0 +1,37 @@
+name: Suggest a Missing Perspective / Conflicting Evidence
+description: Help keep both winner & loser sides, marginalized voices, and scholarly debates documented fairly.
+title: "[Perspective] Module XX — Short title"
+labels: ["perspective", "editorial"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping make **Free Bengal Chronicle / মুক্ত বাংলার ইতিবৃত্ত** fairer and more complete.
+        We label viewpoints **only where real primary accounts or peer-reviewed scholars diverge** — backed by traceable sources.
+  - type: input
+    id: module
+    attributes:
+      label: Module / Lesson
+      placeholder: e.g., Module 03 — Sultanate, Sufis & Mughal Wealth (or planned Module 07)
+    validations:
+      required: true
+  - type: textarea
+    id: viewpoint
+    attributes:
+      label: Which perspective or voice is missing?
+      description: e.g., Subaltern/peasant, defeated dynasty, indigenous CHT, women's experience, religious minority, or competing historiographical school.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Primary or peer-reviewed source(s)
+      description: Include author, title, year, page/section, and open-access URL if available.
+    validations:
+      required: true
+  - type: textarea
+    id: proposed_text
+    attributes:
+      label: Proposed short EN (and optional বাংলা) wording
+    validations:
+      required: false
