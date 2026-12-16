@@ -35,3 +35,10 @@ Full searchable bibliography (`149` open-access entries of `239` total) lives in
 - *The Daily Star* (Nov 2026), 2026–2029 reform targets & EU/UN watch. https://www.thedailystar.net/news/bangladesh/news/ldc-graduation-bangladesh-sets-reform-targets-eu-un-watch-4312371
 
 *Note: External URLs for all 36 lesson readings, 13 primary sources, and map credits were HTTP-checked on 2026-12-15; 7 dead/SSL-broken links were replaced with verified 200-OK HTTPS URLs. Some academic/news publishers (e.g., OUP, Lancet, OHCHR, Crisis Group, Dhaka Tribune, History Today) return automated `403` bot-blocks to scripts while loading normally in browsers.*
+
+## Research Dossier & December 2026 Verifications (v3.1)
+
+- **Bangla-Bangladesh Research Dossier (v1):** 240 cross-checked inquiries plus 18 thousand-year history inquiries integrated into `data/inquiries.js` (`inquiries.html`).
+- **ICJ Final Judgment (19 Nov 2026):** *The Gambia v. Myanmar* merits judgment verified via [ICJ Press Release PDF](https://www.icj-cij.org/sites/default/files/case-related/178/178-20261119-pre-01-00-en.pdf) and BBC News (9 to 6 genocide finding, 14 to 1 no direct/public incitement, 10 to 5 restitution and compensation).
+- **1996 Ganges Water Treaty (12 Dec 2026):** Expiry under Article XII (30-year term, mutual consent required) verified via Indian Express, New Indian Express, and Outlook India (Dec 2026).
+- **ASK Border Deaths (2021 to 2025):** Ain o Salish Kendra annual counts (`18, 23, 31, 30, 34`; total `136`) cross-checked via New Age and The Daily Star (2026).

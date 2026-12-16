@@ -31,3 +31,10 @@ Original SVG data & schematic plates (`plate-07`, `plate-08`, `plate-09`) are cr
 | 15 | `maps/15-ganges-delta-satellite-modern.jpg` | Ganges–Brahmaputra–Meghna Delta (Modern) | European Space Agency (ESA Envisat) / Wikimedia Commons | Used in Lesson `01` & `atlas.html` |
 
 Verified Wikimedia Commons links for plates `05`, `08`, `10`, `12` were updated in `data/lessons.js` on `2026-12-15` after link checking (`200 OK`). Original archive URLs for all 15 raster plates also appear in `data/archive.js` (`HISTORICAL_MAPS`).
+
+## Archival Document Scans Added in v3.1 (`maps/scans/`)
+
+| File | Document & Edition | Provenance / Source |
+| :--- | :--- | :--- |
+| `bolts-1772-p194.jpg` | William Bolts, *Considerations on India Affairs*, Vol. 1 (1772), p. 194 | Public-domain print scan via Google Books (`id=98lNAAAAMAAJ`, page PA194) |
+| `dolilpotro-v3-2004-p49.jpg` to `p58.jpg` (6 plates) | *Bangladesher Swadhinata Juddho: Dolilpotro*, Vol. 3 (**March 2004 reprint**, first published November 1982) | Internet Archive (`dli.bengal.10689.12241`); explicitly labeled as 2004 reprint, NOT the 1982 original |

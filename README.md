@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://tbahsan.github.io/FreeBengalChronicle/"><img src="https://img.shields.io/badge/Live_Site-GitHub_Pages-123428?style=for-the-badge" alt="Live Site" /></a>
-  <img src="https://img.shields.io/badge/Version-3.0-9b3d26?style=for-the-badge" alt="Version 3.0" />
+  <img src="https://img.shields.io/badge/Version-3.1-9b3d26?style=for-the-badge" alt="Version 3.1" />
   <img src="https://img.shields.io/badge/Languages-EN_%7C_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-1e4d3b?style=for-the-badge" alt="Languages EN and Bangla" />
   <img src="https://img.shields.io/badge/License-MIT_%7C_CC_BY--SA_4.0-5c4e3e?style=for-the-badge" alt="Licenses" />
 </p>
@@ -19,7 +19,8 @@
 ## Live Links & Quick Access
 
 - **Website:** [tbahsan.github.io/FreeBengalChronicle](https://tbahsan.github.io/FreeBengalChronicle/)
-- **Primary Source Reading Room (20 sources, paginated):** [sources.html](https://tbahsan.github.io/FreeBengalChronicle/sources.html)
+- **Fact-Check &amp; Evidence Bank (258 inquiries, tables &amp; 7 scans):** [inquiries.html](https://tbahsan.github.io/FreeBengalChronicle/inquiries.html)
+- **Primary Source Reading Room (21 sources, paginated):** [sources.html](https://tbahsan.github.io/FreeBengalChronicle/sources.html)
 - **Interactive Map Comparison Atlas (drag, zoom &amp; pan):** [atlas.html](https://tbahsan.github.io/FreeBengalChronicle/atlas.html)
 - **Printable PDF Syllabus Builder (3 templates):** [syllabus.html](https://tbahsan.github.io/FreeBengalChronicle/syllabus.html)
 - **Study Desk &amp; JSON Backup:** [progress.html](https://tbahsan.github.io/FreeBengalChronicle/progress.html)
@@ -27,12 +28,13 @@
 
 ---
 
-## What is inside v3.0
+## What is inside v3.1
 
 | Collection | Count | Highlights |
 | :--- | ---: | :--- |
-| **Interactive Modules** | `9` | 3 reading depths (`Curious` / `Deep Dive` / `Scholarly`), 6 Quick Facts, 6 dated Key Events, Missing Angles cards, Primary Voices, Competing Viewpoints, and Quizzes |
-| **Primary Sources** | `20` | Annotated excerpts paired side-by-side with *"What was wrong / left out"*, filterable by chapter and paginated at **5 per page** |
+| **Interactive Modules** | `9` | 3 reading depths (`Curious` / `Deep Dive` / `Scholarly`), 6 Quick Facts, 6 dated Key Events, Missing Angles cards, Primary Voices, Competing Viewpoints, and Quizzes (updated with verified Dec 2026 ICJ &amp; Ganges Treaty facts, ASK 2021 to 2025 table, Bolts p. 194, and Dolilpotro edition caveat) |
+| **Evidence &amp; Fact-Check Bank** | `258` | `240` cross-checked inquiries + `18` thousand-year history questions with pro/con evidence, source links, uncertainty notes, `3` verified Dec-2026 data tables, and `7` zoomable archival scan plates |
+| **Primary Sources** | `21` | Annotated excerpts including William Bolts (1772, p. 194) paired side-by-side with *"What was wrong / left out"*, paginated at **5 per page** |
 | **Biographical Profiles** | `36` | Concise EN/BN profiles from Atisha Dipankara and Sher Shah Suri to Taramon Bibi, Jahanara Imam, and 2026 figures, each with contested-legacy notes |
 | **Glossary Terms** | `64` | Searchable definitions that auto-link inside lesson prose for instant tap/click popovers without losing your spot |
 | **Master Timeline** | `52` | Filterable cross-era spine linking politics, economy, culture, rivers &amp; climate, and marginalized history |
@@ -59,7 +61,8 @@
 
 ### বাংলায় সংক্ষিপ্ত ব্যবহারবিধি
 ১. **ভাষা ও পাঠের স্তর:** উপরের বার থেকে `বাংলা` / `EN`, হালকা/গাঢ় থিম এবং `সহজ পাঠ`, `গভীর পাঠ` বা `গবেষণা` স্তর নির্বাচন করুন।
-২. **প্রাথমিক উৎসকক্ষ:** ২০টি ঐতিহাসিক দলিল প্রতি পৃষ্ঠায় ৫টি করে সাজানো হয়েছে। লেখক কী বাদ দিয়েছেন তা উদ্ধৃতির পাশেই যুক্ত আছে।
+২. **প্রাথমিক উৎসকক্ষ:** ২১টি ঐতিহাসিক দলিল প্রতি পৃষ্ঠায় ৫টি করে সাজানো হয়েছে। লেখক কী বাদ দিয়েছেন তা উদ্ধৃতির পাশেই যুক্ত আছে।
+৩. **প্রমাণ কোষ ও প্রশ্নোত্তর (`inquiries.html`):** ২৪০ + ১৮টি (মোট ২৫৮টি) যাচাইকৃত প্রশ্নোত্তর, ৩টি ডিসেম্বর ২০২৬ সারণি (আসক, আইসিজে, গঙ্গা চুক্তি) এবং বোল্টস ১৭৭২ ও দলিলপত্র ২০০৪ পুনর্মুদ্রণের ৭টি জুমযোগ্য স্ক্যান প্লেট।
 ৩. **মানচিত্র তুলনা (অ্যাটলাস):** মাউস বা আঙুল সরাসরি মানচিত্রের ভেতরে চেপে বাম-ডানে টেনে ১৭৭৬ ও আধুনিক বদ্বীপের পরিবর্তন দেখুন। `+`/`−` বোতাম বা মাউসের চাকা দিয়ে জুম করে ‘মানচিত্র সরান (Pan)’ মোডে সূক্ষ্ম নদী ও সীমান্ত দেখুন।
 ৪. **প্রিন্টযোগ্য PDF পাঠ্যক্রম:** **৩টি প্রিন্ট টেমপ্লেট** (`ব্রডশিট`, `একাডেমিক`, `ওয়ার্কশিট`) থেকে পছন্দ বেছে সরাসরি A4 PDF বা HTML ডাউনলোড করুন।
 ৫. **গ্রন্থাগার ও বাংলা কার্ড:** `reference.html` পৃষ্ঠায় গ্রন্থাগার (২৩৯), মানচিত্র (১৫) ও মনীষীদের (৬৭) তালিকা পেজিনেশন ও বাংলা বিভাগ-পরিচিতিসহ পাওয়া যাবে।
@@ -104,7 +107,7 @@ FreeBengalChronicle/
 ├── data/
 │   ├── site.js            # UI strings, Voices & caveats
 │   ├── lessons.js         # 9 deepened EN/BN lessons (Facts, Key Events, Missing Angles)
-│   ├── encyclopedia.js    # 20 sources, 5 themes, 64 terms, 36 people, 52 timeline events
+│   ├── encyclopedia.js    # 21 sources, 5 themes, 64 terms, 36 people, 52 timeline events
 │   └── archive.js         # 239 library resources, 15 historical maps, 67 profiles
 ├── maps/                  # 15 archival JPEG plates + 3 bespoke SVG plates
 ├── scripts/

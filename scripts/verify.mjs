@@ -19,7 +19,7 @@ const ok = (msg) => console.log("✓", msg);
 // 1. JS syntax check
 const jsFiles = [
   "data/site.js", "data/lessons.js", "data/archive.js", "data/encyclopedia.js",
-  "assets/encyclopedia-ui.js", "assets/app.js", "sw.js"
+  "assets/encyclopedia-ui.js", "assets/inquiries-ui.js", "assets/app.js", "data/inquiries.js", "data/inquiries-en.js", "sw.js"
 ];
 for (const fp of jsFiles) {
   try {
@@ -73,6 +73,14 @@ function chkBi(obj, loc) {
   } else if (Array.isArray(obj)) obj.forEach((v, i) => chkBi(v, `${loc}[${i}]`));
 }
 chkBi(E, "ENCYCLOPEDIA");
+const iCtx = { window: {} };
+vm.runInNewContext(fs.readFileSync(path.join(ROOT, "data/inquiries.js"), "utf8"), iCtx);
+const IQ = iCtx.window.INQUIRIES_DB || {};
+if ((IQ.items || []).length < 258) fail(`Expected >=258 inquiries, got ${(IQ.items||[]).length}`);
+for (const sc of IQ.scans || []) {
+  if (!fs.existsSync(path.join(ROOT, sc.file))) fail(`Missing archival scan: ${sc.file}`);
+}
+ok(`Inquiries Bank OK (${IQ.items?.length} inquiries, ${IQ.keyTables?.length} tables, ${IQ.scans?.length} scans)`);
 ok(`Encyclopedia OK (${E.primarySources?.length} sources, ${E.themes?.length} themes, ${E.glossary?.length} terms, ${E.people?.length} people, ${E.timeline?.length} timeline events)`);
 
 // 5. Local link check across all generated HTML pages
@@ -98,14 +106,14 @@ ok(`Checked ${linkCount} local refs across ${htmlFiles.length} HTML files`);
 // 6. Sitemap & meta files
 const sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const smCount = (sm.match(/<loc>/g) || []).length;
-if (smCount < 19) fail(`Expected >=19 URLs in sitemap.xml, got ${smCount}`);
+if (smCount < 20) fail(`Expected >=20 URLs in sitemap.xml, got ${smCount}`);
 for (const req of [".nojekyll", "manifest.webmanifest", "sw.js", "robots.txt", "CITATION.cff", "404.html", "LICENSE-CODE", "LICENSE-CONTENT", "assets/favicon.svg", "assets/readme-banner.svg"]) {
   if (!fs.existsSync(path.join(ROOT, req))) fail(`Missing required file: ${req}`);
 }
 ok(`Sitemap (${smCount} URLs) & all repo metadata/PWA/branding assets present`);
 
-// 7. Zero em-dash (\u2014) policy across all text assets
-const textExts = new Set([".html", ".js", ".mjs", ".css", ".svg", ".md"]);
+// 7. Zero em-dash (\u2014) policy across all text assets (including .github/*.yml)
+const textExts = new Set([".html", ".js", ".mjs", ".css", ".svg", ".md", ".yml", ".yaml", ".cff", ".xml", ".json", ".webmanifest", ".txt"]);
 function walk(dir) {
   const out = [];
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

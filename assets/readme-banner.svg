@@ -27,13 +27,13 @@
     <rect x="0" y="0" width="118" height="24" rx="12" fill="#9b3d26"/>
     <text x="59" y="16" text-anchor="middle" fill="#fff7ec">9 Modules</text>
     <rect x="128" y="0" width="132" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
-    <text x="194" y="16" text-anchor="middle" fill="#e6f5f0">20 Sources</text>
+    <text x="194" y="16" text-anchor="middle" fill="#e6f5f0">21 Sources</text>
     <rect x="270" y="0" width="124" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
     <text x="332" y="16" text-anchor="middle" fill="#e6f5f0">36 Profiles</text>
     <rect x="404" y="0" width="132" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
     <text x="470" y="16" text-anchor="middle" fill="#e6f5f0">64 Terms</text>
     <rect x="546" y="0" width="142" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
-    <text x="617" y="16" text-anchor="middle" fill="#e6f5f0">52 Milestones</text>
+    <text x="617" y="16" text-anchor="middle" fill="#e6f5f0">258 Inquiries</text>
     <rect x="698" y="0" width="146" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
     <text x="771" y="16" text-anchor="middle" fill="#e6f5f0">239 Library Links</text>
   </g>

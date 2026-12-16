@@ -48,17 +48,19 @@
     const bn = state.lang === "bn";
     const p = prefix || "./";
     const enc = window.ENCYCLOPEDIA || {};
-    const psN = (enc.primarySources || []).length || 20;
+    const bnD = (v) => String(v).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+    const psN = (enc.primarySources || []).length || 21;
     const tlN = (enc.timeline || []).length || 52;
     const ppN = (enc.people || []).length || 36;
     const glN = (enc.glossary || []).length || 64;
     const cards = [
-      { href: `${p}index.html#/sources`, icon: "❝", t: bn ? `মূল উৎসকক্ষ (${psN})` : `Primary Sources (${psN})`, d: bn ? "প্রতি পৃষ্ঠায় ৫টি ও সমালোচনা" : "Paginated excerpts & caveats" },
+      { href: `${p}index.html#/inquiries`, icon: "?", t: bn ? "প্রমাণ কোষ ও প্রশ্নোত্তর (২৫৮)" : "Evidence Bank (258 Q&A)", d: bn ? "পক্ষে-বিপক্ষে প্রমাণ ও স্ক্যান" : "Myth-checks, tables & scans" },
+      { href: `${p}index.html#/sources`, icon: "❝", t: bn ? `মূল উৎসকক্ষ (${bnD(psN)})` : `Primary Sources (${psN})`, d: bn ? "প্রতি পৃষ্ঠায় ৫টি ও সমালোচনা" : "Paginated excerpts & caveats" },
       { href: `${p}index.html#/atlas`, icon: "◧", t: bn ? "মানচিত্র তুলনা (অ্যাটলাস)" : "Atlas Map Slider", d: bn ? "ড্র্যাগ, জুম ও প্যান করুন" : "Drag, zoom & pan plates" },
-      { href: `${p}index.html#/timeline`, icon: "⎯", t: bn ? `কালরেখা (${tlN})` : `Master Timeline (${tlN})`, d: bn ? "৫০,০০০ পূর্বে থেকে ২০২৬" : "50k BP to 2026 CE" },
+      { href: `${p}index.html#/timeline`, icon: "⎯", t: bn ? `কালরেখা (${bnD(tlN)})` : `Master Timeline (${tlN})`, d: bn ? "৫০,০০০ পূর্বে থেকে ২০২৬" : "50k BP to 2026 CE" },
       { href: `${p}index.html#/themes`, icon: "◈", t: bn ? "বিশেষ অধ্যায় (৫)" : "Deep Themes (5)", d: bn ? "নারী · আদিবাসী · নদী" : "Women · Indigenous · WB" },
-      { href: `${p}index.html#/people`, icon: "◉", t: bn ? `ব্যক্তিত্ব (${ppN})` : `Biographies (${ppN})`, d: bn ? "মূল্যায়ন ও বিতর্কসহ" : "Profiles & debates" },
-      { href: `${p}index.html#/glossary`, icon: "Aa", t: bn ? `পরিভাষা (${glN})` : `Glossary (${glN})`, d: bn ? "খোঁজার সুবিধা ও ব্যাখ্যা" : "Searchable definitions" },
+      { href: `${p}index.html#/people`, icon: "◉", t: bn ? `ব্যক্তিত্ব (${bnD(ppN)})` : `Biographies (${ppN})`, d: bn ? "মূল্যায়ন ও বিতর্কসহ" : "Profiles & debates" },
+      { href: `${p}index.html#/glossary`, icon: "Aa", t: bn ? `পরিভাষা (${bnD(glN)})` : `Glossary (${glN})`, d: bn ? "খোঁজার সুবিধা ও ব্যাখ্যা" : "Searchable definitions" },
       { href: `${p}index.html#/syllabus`, icon: "⎙", t: bn ? "PDF পাঠ্যক্রম ও গাইড" : "PDF Syllabus Builder", d: bn ? "৩টি প্রিন্ট টেমপ্লেট" : "3 print templates" },
       { href: `${p}index.html#/progress`, icon: "▦", t: bn ? "পড়ার ডেস্ক ও ব্যাকআপ" : "Study Desk & Backup", d: bn ? "নোট, স্কোর ও JSON" : "Notes, scores & JSON" },
       { href: `${p}reference.html`, icon: "▤", t: bn ? "গ্রন্থাগার ও মানচিত্র" : "Library & Maps", d: bn ? "বাংলা-সমর্থিত কার্ড ও পেজিং" : "Paginated 239 sources" }
@@ -488,6 +490,18 @@
           title: `${ev.date} · ${t(ev.title)}`,
           sub: `${t(ev.note)} (Mod ${ev.mod})`,
           href: `#/timeline`
+        });
+      });
+    }
+    if (window.INQUIRIES_DB && Array.isArray(window.INQUIRIES_DB.items)) {
+      const enMap = window.INQUIRIES_EN || {};
+      window.INQUIRIES_DB.items.forEach((it) => {
+        const tr = enMap[it.id] || {};
+        out.push({
+          type: "Evidence Q&A",
+          title: it.id + ": " + t({ en: tr.q || it.q, bn: it.q }),
+          sub: trimWords(t({ en: tr.a || it.answer, bn: it.answer }), 110) + (tr.q ? " · " + it.q.slice(0, 42) : ""),
+          href: "#/inquiries"
         });
       });
     }
@@ -1143,7 +1157,7 @@
     ensureProgBar();
 
     // Register lightweight offline-first Service Worker when served via http(s)
-    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)) {
+    if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol) && !/\.e2b\.app$/i.test(location.hostname)) {
       const swPath = ((document.body && document.body.dataset.prefix) || "./") + "sw.js";
       navigator.serviceWorker.register(swPath).catch(() => {});
     }

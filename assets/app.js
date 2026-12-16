@@ -32,6 +32,8 @@
   let clearConfirm = false;
   let scrollSaveTimer = null;
   let sylRenderTimer = null;
+  let sylMobileTab = "settings"; // "settings" | "preview"
+  let sylMoreOpen = false;
   let toastTimer = null;
 
   function defaultSyllabusPreset() {
@@ -109,6 +111,7 @@
       mode: VALID_MODES.includes(raw.mode) ? raw.mode : "deepdive",
       audience: ["general", "school", "university"].includes(raw.audience) ? raw.audience : "general",
       pacing: ["self", "4w", "9w", "14w"].includes(raw.pacing) ? raw.pacing : "9w",
+      template: ["broadsheet", "academic", "worksheet"].includes(raw.template) ? raw.template : "broadsheet",
       welcome: String(raw.welcome || "").slice(0, 1200),
       selected: Array.isArray(raw.selected)
         ? [...new Set(raw.selected.filter((s) => typeof s === "string" && allowed.has(s)))]
@@ -307,6 +310,21 @@
       </div>`;
   }
 
+  const bnDigits = (v) => String(v).replace(/\d/g, (d) => "০১২৩৪৫৬৭৮৯"[d]);
+  function getActiveNavKey() {
+    const pg = (document.body.dataset.page || "").toLowerCase();
+    const h = (location.hash || "").toLowerCase();
+    if (pg === "reference") return "reference";
+    if (h.startsWith("#/inquiries") || pg === "inquiries") return "inquiries";
+    if (h.startsWith("#/sources") || pg === "sources") return "sources";
+    if (h.startsWith("#/atlas") || pg === "atlas") return "atlas";
+    if (h.startsWith("#/syllabus") || pg === "syllabus") return "syllabus";
+    if (h.startsWith("#/progress") || pg === "progress") return "progress";
+    if (h.startsWith("#/timeline") || h.startsWith("#/themes") || h.startsWith("#/people") || h.startsWith("#/glossary")) return "";
+    if (pg === "home" || pg === "lesson") return "home";
+    return "";
+  }
+
   function renderTopbar(prefix) {
     const p = prefix || "./";
     const u = SITE.ui;
@@ -314,20 +332,24 @@
     const header = $("#topbar");
     if (!header) return;
     const deskCount = totalDeskBadges();
+    const act = getActiveNavKey();
+    const aAttr = (k) => (act === k ? ' class="active" aria-current="page"' : "");
 
     const navHTML = `
-      <a href="${p}index.html#/">${bn ? "অধ্যায়" : esc(t(u.navCurriculum))}</a>
-      <a href="${p}index.html#/sources">${bn ? "উৎসকক্ষ" : "Sources"}</a>
-      <a href="${p}index.html#/atlas">${bn ? "অ্যাটলাস" : "Atlas"}</a>
-      <a href="${p}reference.html">${esc(t(u.navLibrary))}</a>
-      <a href="${p}index.html#/syllabus">${bn ? "পাঠ্যক্রম" : "Syllabus"}</a>
-      <a href="${p}index.html#/progress">${bn ? "ডেস্ক" : "Desk"}${deskCount > 0 ? `<span class="desk-dot" aria-label="${deskCount} saved">${deskCount}</span>` : ""}</a>`;
+      <a href="${p}index.html#/"${aAttr("home")}>${bn ? "অধ্যায়" : esc(t(u.navCurriculum))}</a>
+      <a href="${p}index.html#/inquiries"${aAttr("inquiries")}>${bn ? "প্রমাণ কোষ" : "Evidence"}</a>
+      <a href="${p}index.html#/sources"${aAttr("sources")}>${bn ? "উৎসকক্ষ" : "Sources"}</a>
+      <a href="${p}index.html#/atlas"${aAttr("atlas")}>${bn ? "অ্যাটলাস" : "Atlas"}</a>
+      <a href="${p}reference.html"${aAttr("reference")}>${esc(t(u.navLibrary))}</a>
+      <a href="${p}index.html#/syllabus"${aAttr("syllabus")}>${bn ? "পাঠ্যক্রম" : "Syllabus"}</a>
+      <a href="${p}index.html#/progress"${aAttr("progress")}>${bn ? "ডেস্ক" : "Desk"}${deskCount > 0 ? `<span class="desk-dot" aria-label="${deskCount} saved">${deskCount}</span>` : ""}</a>`;
 
     const mobileExtra = `
-      <a href="${p}index.html#/timeline">${bn ? `ইতিহাস কালরেখা (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})` : `Master Timeline (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})`}</a>
-      <a href="${p}index.html#/themes">${bn ? "নারী, আদিবাসী, পশ্চিমবঙ্গ ও নদী" : "Themes (Women · Indigenous · WB)"}</a>
-      <a href="${p}index.html#/people">${bn ? `প্রধান ব্যক্তিত্ব (${(window.ENCYCLOPEDIA?.people||[]).length||36})` : `Biographies (${(window.ENCYCLOPEDIA?.people||[]).length||36})`}</a>
-      <a href="${p}index.html#/glossary">${bn ? `পরিভাষা (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})` : `Glossary (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})`}</a>
+      <div class="mobile-nav-div">${bn ? "আরও অন্বেষণ" : "More Archives"}</div>
+      <a href="${p}index.html#/timeline">${bn ? `ইতিহাস কালরেখা (${bnDigits((window.ENCYCLOPEDIA?.timeline||[]).length||52)})` : `Master Timeline (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})`}</a>
+      <a href="${p}index.html#/themes">${bn ? "বিশেষ অধ্যায়: নারী, আদিবাসী, পশ্চিমবঙ্গ ও নদী" : "Themes (Women · Indigenous · WB · Rivers)"}</a>
+      <a href="${p}index.html#/people">${bn ? `প্রধান ব্যক্তিত্ব (${bnDigits((window.ENCYCLOPEDIA?.people||[]).length||36)})` : `Biographies (${(window.ENCYCLOPEDIA?.people||[]).length||36})`}</a>
+      <a href="${p}index.html#/glossary">${bn ? `পরিভাষা (${bnDigits((window.ENCYCLOPEDIA?.glossary||[]).length||64)})` : `Glossary (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})`}</a>
       <a href="${p}index.html#voices">${esc(t(u.navVoices))}</a>
       <a href="${GITHUB_ISSUES_URL}" target="_blank" rel="noopener">${esc(t(u.navContribute))} ↗</a>`;
 
@@ -416,36 +438,43 @@
     foot.innerHTML = `
       <div class="wrap">
         <div class="foot-grid">
-          <div>
+          <div class="foot-col foot-brand-col">
             <a class="foot-brand" href="${p}index.html#/">
               <span class="diamond-mark" aria-hidden="true"><i></i></span>
               <span>${bn ? "<em>মুক্ত</em> বাংলার ইতিবৃত্ত" : "<em>Free</em> Bengal Chronicle"}</span>
             </a>
             <p class="foot-mission">${bn
-              ? "বদ্বীপের নদী, 'বুলগাকপুর'-এর স্বাধীনচেতা ঐতিহ্য আর সাধারণ মানুষের শ্রমে গড়ে ওঠা বাংলা ও বাংলাদেশের একটি মুক্ত, দ্বিভাষিক ইতিহাস-চর্চা। এখানে রাজদরবারের তারিখনামা, ঔপনিবেশিক জরিপ কিংবা আধুনিক অর্থনৈতিক মডেল, কোনো সূত্রকেই অন্ধভাবে 'চূড়ান্ত সত্য' ধরা হয় না; প্রমাণ, ভিন্নমত ও বিতর্ককে পাশাপাশি রেখেই পাঠককে নিজে বিচার করার পথ দেখানো হয়।"
-              : "A free, bilingual chronicle tracing Bengal and Bangladesh, from delta silt and Bulghakpur's stubborn autonomy to modern revolutions. Rather than treating court chronicles, colonial ledgers, or modern academic models as unquestionable gospel, it places surviving evidence alongside silences and competing viewpoints so readers can judge history for themselves."}</p>
+              ? "নদী, মানুষ আর সময়ের বাঁকে গড়ে ওঠা বাংলা ও বাংলাদেশের প্রাগৈতিহাসিক যুগ থেকে বর্তমান পর্যন্ত একটি উন্মুক্ত, দ্বিভাষিক ইতিহাস সংগ্রহশালা। প্রাচীন শিলালিপি থেকে সাম্প্রতিক দলিল, প্রতিটি উৎসকে এখানে তার সীমাবদ্ধতা ও ভিন্নমতের পাশাপাশি তুলনামূলকভাবে উপস্থাপন করা হয়েছে।"
+              : "An open, bilingual history archive of Bengal and Bangladesh from prehistory to the present, shaped by rivers, people, and change. From ancient inscriptions to recent records, every source is presented comparatively alongside its limits and competing perspectives."}</p>
             <div class="foot-meta-note">${bn
               ? "কোড: MIT লাইসেন্স · মূল পাঠ: CC BY-SA 4.0 · গিটহাব পেজেসে প্রকাশিত"
               : "Code: MIT · Original lessons: CC BY-SA 4.0 · Built for GitHub Pages"}</div>
           </div>
 
-          <div class="foot-col">
-            <h4>${bn ? "অন্বেষণ ও টুলস" : "Explore & Tools"}</h4>
+          <div class="foot-col foot-col-nav">
+            <h4>${bn ? "পাঠ ও প্রমাণ" : "Read & Evidence"}</h4>
             <ul>
               <li><a href="${p}index.html#roadmap">${esc(t(SITE.ui.navCurriculum))}</a></li>
-              <li><a href="${p}index.html#/timeline">${bn ? `কালরেখা (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})` : `Master Timeline (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})`}</a></li>
-              <li><a href="${p}index.html#/sources">${bn ? `মূল উৎসকক্ষ (${(window.ENCYCLOPEDIA?.primarySources||[]).length||20})` : `Primary Sources (${(window.ENCYCLOPEDIA?.primarySources||[]).length||20})`}</a></li>
+              <li><a href="${p}index.html#/inquiries">${bn ? "প্রমাণ কোষ ও প্রশ্নোত্তর (২৫৮)" : "Evidence Bank (258 Q&A)"}</a></li>
+              <li><a href="${p}index.html#/sources">${bn ? `মূল উৎসকক্ষ (${bnDigits((window.ENCYCLOPEDIA?.primarySources||[]).length||21)})` : `Primary Sources (${(window.ENCYCLOPEDIA?.primarySources||[]).length||21})`}</a></li>
+              <li><a href="${p}index.html#/timeline">${bn ? `কালরেখা (${bnDigits((window.ENCYCLOPEDIA?.timeline||[]).length||52)})` : `Master Timeline (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})`}</a></li>
               <li><a href="${p}index.html#/themes">${bn ? "বিশেষ অধ্যায় (৫)" : "Deep Themes (5)"}</a></li>
-              <li><a href="${p}index.html#/atlas">${bn ? "মানচিত্র তুলনা (অ্যাটলাস)" : "Atlas Comparison Slider"}</a></li>
-              <li><a href="${p}index.html#/people">${bn ? `প্রধান ব্যক্তিত্ব (${(window.ENCYCLOPEDIA?.people||[]).length||36})` : `Biographies (${(window.ENCYCLOPEDIA?.people||[]).length||36})`}</a></li>
-              <li><a href="${p}index.html#/glossary">${bn ? `পরিভাষা (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})` : `Glossary (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})`}</a></li>
-              <li><a href="${p}index.html#/syllabus">${bn ? "প্রিন্টযোগ্য PDF পাঠ্যক্রম ও গাইড" : "Printable PDF Syllabus & Guide"}</a></li>
-              <li><a href="${p}index.html#/progress">${bn ? "পড়ার ডেস্ক ও JSON ব্যাকআপ" : "Study Desk & JSON Backup"}</a></li>
-              <li><a href="${p}reference.html">${bn ? `গ্রন্থাগার ও ${counts.maps} মানচিত্র` : `Library & ${counts.maps} Maps`}</a></li>
+              <li><a href="${p}index.html#/people">${bn ? `প্রধান ব্যক্তিত্ব (${bnDigits((window.ENCYCLOPEDIA?.people||[]).length||36)})` : `Biographies (${(window.ENCYCLOPEDIA?.people||[]).length||36})`}</a></li>
             </ul>
           </div>
 
-          <div class="foot-col">
+          <div class="foot-col foot-col-nav">
+            <h4>${bn ? "টুলস ও সংগ্রহ" : "Tools & Archive"}</h4>
+            <ul>
+              <li><a href="${p}index.html#/atlas">${bn ? "মানচিত্র তুলনা (অ্যাটলাস)" : "Atlas Map Slider"}</a></li>
+              <li><a href="${p}index.html#/glossary">${bn ? `পরিভাষা (${bnDigits((window.ENCYCLOPEDIA?.glossary||[]).length||64)})` : `Glossary (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})`}</a></li>
+              <li><a href="${p}index.html#/syllabus">${bn ? "প্রিন্টযোগ্য PDF পাঠ্যক্রম ও গাইড" : "PDF Syllabus Builder"}</a></li>
+              <li><a href="${p}index.html#/progress">${bn ? "পড়ার ডেস্ক ও JSON ব্যাকআপ" : "Study Desk & Backup"}</a></li>
+              <li><a href="${p}reference.html">${bn ? `গ্রন্থাগার ও ${bnDigits(counts.maps)} মানচিত্র` : `Library & ${counts.maps} Maps`}</a></li>
+            </ul>
+          </div>
+
+          <div class="foot-col foot-col-open">
             <h4>${bn ? "উন্মুক্ত প্রকল্প" : "Open Project"}</h4>
             <ul>
               <li><a href="${GITHUB_REPO_URL}" target="_blank" rel="noopener">${bn ? "গিটহাব রিপোজিটরি ↗" : "GitHub Repository ↗"}</a></li>
@@ -456,7 +485,7 @@
             </ul>
           </div>
 
-          <div class="foot-col">
+          <div class="foot-col foot-col-colophon">
             <h4>${bn ? "পরিচিতি ও ঘোষণা" : "Colophon & Disclosure"}</h4>
             <p class="foot-credit">${bn
               ? `ধারণা, নির্দেশনা ও রক্ষণাবেক্ষণে: <a href="https://github.com/tbahsan" target="_blank" rel="noopener">তাছনীম বিন আহসান</a> <span class="foot-en">(Tasneem Bin Ahsan)</span>`
@@ -742,6 +771,7 @@
               <span>${bn ? "পাঠ্যক্রমের বাইরেও মূল দলিল, মানচিত্র তুলনা, কালরেখা, PDF প্রিন্ট ও ব্যাকআপ ব্যবহার করুন" : "Go beyond the chapters with primary texts, drag-and-zoom map comparison, timelines & 3 PDF print templates"}</span>
             </div>
             <div class="explore-cards">
+              <a class="explore-card" href="#/inquiries"><span class="ec-ico" aria-hidden="true">?</span><div><strong>${bn ? "প্রমাণ কোষ ও প্রশ্নোত্তর (২৫৮)" : "Evidence Bank (258 Q&A)"}</strong><small>${bn ? "পক্ষে-বিপক্ষে প্রমাণ ও স্ক্যান" : "Myth-checks, tables & scans"}</small></div></a>
               <a class="explore-card" href="#/sources"><span class="ec-ico" aria-hidden="true">❝</span><div><strong>${bn ? `মূল উৎসকক্ষ (${(window.ENCYCLOPEDIA?.primarySources||[]).length||20})` : `Primary Sources (${(window.ENCYCLOPEDIA?.primarySources||[]).length||20})`}</strong><small>${bn ? "প্রতি পৃষ্ঠায় ৫টি ও সমালোচনা" : "5/page with caveats"}</small></div></a>
               <a class="explore-card" href="#/atlas"><span class="ec-ico" aria-hidden="true">◧</span><div><strong>${bn ? "মানচিত্র তুলনা (অ্যাটলাস)" : "Atlas Map Slider"}</strong><small>${bn ? "ড্র্যাগ, জুম ও প্যান করুন" : "Drag, zoom & pan"}</small></div></a>
               <a class="explore-card" href="#/timeline"><span class="ec-ico" aria-hidden="true">⎯</span><div><strong>${bn ? `কালরেখা (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})` : `Timeline (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})`}</strong><small>${bn ? "৫০,০০০ পূর্বে থেকে ২০২৬" : "50k BP to 2026 CE"}</small></div></a>
@@ -1235,13 +1265,118 @@
   /* ---------- CUSTOM PRINTABLE PDF SYLLABUS & TEACHER'S GUIDE ---------- */
   function sylWeekLabel(idx, pacing, outLang) {
     const bn = outLang === "bn";
-    if (pacing === "self") return bn ? `পাঠ ${idx + 1}` : `Unit ${idx + 1}`;
-    if (pacing === "4w") return bn ? `সেশন ${Math.min(4, Math.floor(idx / 2) + 1)}` : `Session ${Math.min(4, Math.floor(idx / 2) + 1)}`;
+    if (pacing === "self") return bn ? `পাঠ ${bnDigits(idx + 1)}` : `Unit ${idx + 1}`;
+    if (pacing === "4w") return bn ? `সেশন ${bnDigits(Math.min(4, Math.floor(idx / 2) + 1))}` : `Session ${Math.min(4, Math.floor(idx / 2) + 1)}`;
     if (pacing === "14w") {
       const wk = Math.min(14, Math.round((idx * 13) / Math.max(1, (state.syllabusPreset.selected.length || 1) - 1)) + 1);
-      return bn ? `সপ্তাহ ${wk}` : `Week ${wk}`;
+      return bn ? `সপ্তাহ ${bnDigits(wk)}` : `Week ${wk}`;
     }
-    return bn ? `সপ্তাহ ${idx + 1}` : `Week ${idx + 1}`;
+    return bn ? `সপ্তাহ ${bnDigits(idx + 1)}` : `Week ${idx + 1}`;
+  }
+
+  function getSylPacks() {
+    const all = LESSONS.map((l) => l.slug);
+    return [
+      {
+        id: "reader",
+        title: { bn: "দ্রুত পাঠ প্যাক", en: "Quick Reader" },
+        sub: { bn: "সংক্ষিপ্ত সার · কুইজ ছাড়া", en: "Story summary · no quiz" },
+        badge: { bn: "সাধারণ", en: "Light" },
+        cfg: {
+          mode: "curious",
+          audience: "general",
+          pacing: "self",
+          template: "academic",
+          selected: all.slice(),
+          include: {
+            cover: true, facts: true, prose: true, daily: false,
+            voice: true, conflicts: true, teacherGuide: false, quiz: false,
+            answerKey: false, readings: true, glossary: false, myNotes: false,
+          },
+        },
+      },
+      {
+        id: "teacher",
+        title: { bn: "শিক্ষক ও শ্রেণিকক্ষ", en: "Classroom & Teacher" },
+        sub: { bn: "পূর্ণ পাঠ · প্রশ্ন ও উত্তরমালা", en: "Full guide · prompts & key" },
+        badge: { bn: "প্রস্তাবিত", en: "Popular" },
+        cfg: {
+          mode: "deepdive",
+          audience: "school",
+          pacing: "9w",
+          template: "broadsheet",
+          selected: all.slice(),
+          include: {
+            cover: true, facts: true, prose: true, daily: false,
+            voice: true, conflicts: true, teacherGuide: true, quiz: true,
+            answerKey: true, readings: true, glossary: true, myNotes: false,
+          },
+        },
+      },
+      {
+        id: "worksheet",
+        title: { bn: "কুইজ ওয়ার্কশিট", en: "Quiz Worksheet" },
+        sub: { bn: "কালি-সাশ্রয়ী · উত্তরমালা ছাড়া", en: "Ink-saver · student copy" },
+        badge: { bn: "প্রিন্ট", en: "Student" },
+        cfg: {
+          mode: "curious",
+          audience: "school",
+          pacing: "9w",
+          template: "worksheet",
+          selected: all.slice(),
+          include: {
+            cover: false, facts: true, prose: false, daily: false,
+            voice: false, conflicts: false, teacherGuide: false, quiz: true,
+            answerKey: false, readings: false, glossary: false, myNotes: false,
+          },
+        },
+      },
+      {
+        id: "seminar",
+        title: { bn: "বিশ্ববিদ্যালয় সেমিনার", en: "University Seminar" },
+        sub: { bn: "গবেষণা স্তর · ১৪ সপ্তাহ", en: "Research depth · 14 weeks" },
+        badge: { bn: "গভীর", en: "Seminar" },
+        cfg: {
+          mode: "scholarly",
+          audience: "university",
+          pacing: "14w",
+          template: "academic",
+          selected: all.slice(),
+          include: {
+            cover: true, facts: true, prose: true, daily: true,
+            voice: true, conflicts: true, teacherGuide: true, quiz: true,
+            answerKey: true, readings: true, glossary: true, myNotes: true,
+          },
+        },
+      },
+    ];
+  }
+
+  function detectActivePack(cfg, packs) {
+    for (const pk of packs) {
+      const p = pk.cfg;
+      const audMatch = cfg.audience === p.audience || (pk.id === "teacher" && cfg.audience === "general");
+      if (
+        cfg.mode === p.mode &&
+        audMatch &&
+        cfg.pacing === p.pacing &&
+        cfg.template === p.template &&
+        Object.keys(p.include).every((k) => Boolean(cfg.include[k]) === Boolean(p.include[k]))
+      ) {
+        return pk.id;
+      }
+    }
+    return "";
+  }
+
+  function sylEstimateText(selectedSlugs, bn) {
+    const mins = LESSONS.filter((l) => selectedSlugs.includes(l.slug)).reduce(
+      (sum, l) => sum + (parseInt(String((l.readTime && l.readTime.en) || ""), 10) || 0),
+      0
+    );
+    if (!mins) return "";
+    if (bn) return `~${bnDigits(mins)} মি.`;
+    return `~${mins} min`;
   }
 
   function bilingualText(obj, outLang) {
@@ -1303,10 +1438,11 @@
       : "An evidence-first, multi-perspective course packet on Bengal & Bangladesh";
 
     if (!selectedLessons.length) {
-      return `<div class="syl-cover"><h1>${esc(docTitle)}</h1><p>${bn ? "অনুগ্রহ করে বাম পাশের তালিকা থেকে অন্তত একটি অধ্যায় নির্বাচন করুন।" : "Please select at least one chapter from the controls panel to generate your printable syllabus."}</p></div>`;
+      return `<div class="syl-cover"><h1>${esc(docTitle)}</h1><p>${bn ? "অনুগ্রহ করে সেটিংস থেকে অন্তত একটি অধ্যায় নির্বাচন করুন।" : "Please select at least one chapter from Settings to generate your printable syllabus."}</p></div>`;
     }
 
     const answerKeyEntries = [];
+    const yrStr = String(new Date().getFullYear());
 
     const coverHTML = cfg.include.cover
       ? `
@@ -1317,10 +1453,10 @@
         <div class="syl-meta-grid">
           <div><b>${bn ? "প্রতিষ্ঠান:" : "Institution:"}</b> ${esc(cfg.institution || (bn ? "স্বাধীন পাঠ / শ্রেণিকক্ষ" : "Independent / Open Classroom"))}</div>
           <div><b>${bn ? "শিক্ষক / পাঠক:" : "Instructor / Reader:"}</b> ${esc(cfg.instructor || (bn ? "নির্ধারিত নয়" : "Self-directed"))}</div>
-          <div><b>${bn ? "মেয়াদ:" : "Term / Dates:"}</b> ${esc(cfg.term || "2026")}</div>
+          <div><b>${bn ? "মেয়াদ:" : "Term / Dates:"}</b> ${esc(cfg.term || (bn ? bnDigits(yrStr) : yrStr))}</div>
           <div><b>${bn ? "পর্যায়:" : "Audience:"}</b> ${esc(audienceLabel)}</div>
           <div><b>${bn ? "পাঠের স্তর:" : "Reading Mode:"}</b> ${esc(t(modeObj.label, bn ? "bn" : "en"))}</div>
-          <div><b>${bn ? "সূচি:" : "Pacing:"}</b> ${esc(pacingLabel)} (${selectedLessons.length} ${bn ? "অধ্যায়" : "chapters"})</div>
+          <div><b>${bn ? "সূচি:" : "Pacing:"}</b> ${esc(pacingLabel)} (${bn ? bnDigits(selectedLessons.length) : selectedLessons.length} ${bn ? "অধ্যায়" : "chapters"})</div>
         </div>
         ${cfg.welcome.trim() ? `<p style="margin:14px 0 0;font-size:13px;white-space:pre-wrap;">${esc(cfg.welcome)}</p>` : ""}
         <div class="syl-method">
@@ -1337,7 +1473,7 @@
                 (L, i) => `
               <tr>
                 <td><strong>${esc(sylWeekLabel(i, cfg.pacing, outLang))}</strong></td>
-                <td>${L.num}. ${bilingualText(L.title, outLang)}</td>
+                <td>${bn ? bnDigits(L.num) : L.num}. ${bilingualText(L.title, outLang)}</td>
                 <td>${esc(t(L.period, bn ? "bn" : "en"))}</td>
                 <td>${esc(t(L.readTime, bn ? "bn" : "en"))}</td>
               </tr>`
@@ -1414,7 +1550,7 @@
             ${L.quiz
               .map((item, qi) => {
                 answerKeyEntries.push({
-                  mod: L.num,
+                  mod: bn ? bnDigits(L.num) : L.num,
                   qNum: qi + 1,
                   ans: letters[item.answer] || String(item.answer + 1),
                   explain: t(item.explain, bn ? "bn" : "en"),
@@ -1422,7 +1558,7 @@
                 const blankLines = cfg.template === "worksheet"
                   ? `<div class="syl-write-lines"><span>${bn ? "উত্তর / ব্যাখ্যা:" : "Answer / Reasoning:"}</span><i></i><i></i></div>`
                   : "";
-                return `<div class="syl-q-item"><strong>${qi + 1}.</strong> ${bilingualText(item.q, outLang)}
+                return `<div class="syl-q-item"><strong>${bn ? bnDigits(qi + 1) : qi + 1}.</strong> ${bilingualText(item.q, outLang)}
                   <ol class="syl-q-opts">${item.options.map((opt) => `<li>${bilingualText(opt, outLang)}</li>`).join("")}</ol>
                   ${blankLines}
                 </div>`;
@@ -1440,7 +1576,7 @@
         return `
         <section class="syl-mod">
           <div class="syl-mod-head">
-            <span class="syl-mod-kicker">${esc(wk)} · ${bn ? "অধ্যায়" : "Module"} ${L.num} · ${esc(t(L.period, bn ? "bn" : "en"))}</span>
+            <span class="syl-mod-kicker">${esc(wk)} · ${bn ? "অধ্যায়" : "Module"} ${bn ? bnDigits(L.num) : L.num} · ${esc(t(L.period, bn ? "bn" : "en"))}</span>
             <span style="font-size:11px;color:#574c40;">${esc(t(L.readTime, bn ? "bn" : "en"))}</span>
           </div>
           <h2>${bilingualText(L.title, outLang)}</h2>
@@ -1475,7 +1611,7 @@
             <p style="font-size:11.6px;color:#574c40;margin:0 0 10px;">${bn ? "শিক্ষার্থীদের হাতে কেবল ওয়ার্কশিট দিতে চাইলে প্রিন্ট করার সময় এই শেষ পৃষ্ঠাটি বাদ দিন।" : "Tip: exclude this final page when printing student-only worksheets."}</p>
             ${answerKeyEntries
               .map(
-                (a) => `<div class="syl-key-item"><strong>Module ${a.mod}, Q${a.qNum}: ${a.ans}</strong>, ${esc(a.explain)}</div>`
+                (a) => `<div class="syl-key-item"><strong>${bn ? `অধ্যায় ${a.mod}, প্রশ্ন ${bnDigits(a.qNum)}: ${a.ans}` : `Module ${a.mod}, Q${a.qNum}: ${a.ans}`}</strong>, ${esc(a.explain)}</div>`
               )
               .join("")}
           </section>`
@@ -1511,6 +1647,33 @@
     const bn = state.lang === "bn";
     const cfg = sanitizeSyllabus(state.syllabusPreset);
     state.syllabusPreset = cfg;
+    const packs = getSylPacks();
+    const activePack = detectActivePack(cfg, packs);
+    const fmtNum = (n) => (bn ? bnDigits(n) : String(n));
+    const badgeText = () => {
+      const est = sylEstimateText(cfg.selected, bn);
+      return `${fmtNum(cfg.selected.length)}/${fmtNum(LESSONS.length)} ${bn ? "অধ্যায় নির্বাচিত" : "chapters selected"}${est ? ` · ${est}` : ""}`;
+    };
+    const renderNotesInputsHTML = () => {
+      const selLessons = LESSONS.filter((l) => cfg.selected.includes(l.slug));
+      if (!selLessons.length) {
+        return `<p class="syl-empty-hint">${bn ? "অধ্যায় নির্বাচন করলে এখানে প্রতিটি অধ্যায়ের আলাদা শিক্ষক নোট যোগ করতে পারবেন।" : "Select chapters above to add optional per-chapter instructor notes."}</p>`;
+      }
+      return selLessons
+        .map(
+          (L) => `<div class="syl-note-row">
+            <label for="sNote_${L.slug}">${fmtNum(L.num)}. ${esc(t(L.title))}</label>
+            <input class="syl-note-input" id="sNote_${L.slug}" type="text" data-modnote="${L.slug}" value="${esc(cfg.customNotes[L.slug] || "")}" placeholder="${bn ? "ঐচ্ছিক শিক্ষক নোট..." : "Optional instructor note..."}" />
+          </div>`
+        )
+        .join("");
+    };
+    const langChoices = [
+      ["match", bn ? "বর্তমান ভাষা" : "Match Site"],
+      ["en", "English"],
+      ["bn", "বাংলা"],
+      ["both", bn ? "দ্বিভাষিক" : "EN + বাংলা"],
+    ];
 
     const app = $("#app");
     app.innerHTML = `
@@ -1521,127 +1684,290 @@
             ${bn ? "কাস্টম প্রিন্টযোগ্য PDF পাঠ্যক্রম ও শিক্ষক সহায়িকা" : "Custom Printable PDF Syllabus & Teacher's Guide"}
           </h1>
           <p class="sec-sub">${bn
-            ? "নিজের পছন্দমতো অধ্যায়, ভাষা (EN / বাংলা / উভয়ই), পাঠের স্তর, আলোচনা প্রশ্ন ও উত্তরমালাসহ কুইজ বেছে নিয়ে সঙ্গে সঙ্গে A4 PDF হিসেবে প্রিন্ট বা HTML ডাউনলোড করুন।"
-            : "Choose chapters, language (EN, বাংলা, or bilingual), reading depth, discussion prompts, and printable quizzes with an optional separate answer key, then save straight to A4 PDF or download as standalone HTML."}</p>
+            ? "একটি রেডি প্যাক বেছে নিন, প্রয়োজনে ভাষা ও অধ্যায় পাল্টে নিন, তারপর সঙ্গে সঙ্গে A4 PDF হিসেবে প্রিন্ট বা HTML ডাউনলোড করুন।"
+            : "Pick a ready pack, tweak language or chapters, and save straight to A4 PDF or HTML."}</p>
         </div>
 
         <div class="syl-toolbar">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-sm btn-ghost" href="${p}index.html#/">${bn ? "← পাঠক্রমে ফিরুন" : "← Back to Home"}</a>
+          <div class="syl-toolbar-btns">
+            <a class="btn btn-sm btn-ghost" href="${p}index.html#/">${bn ? "← নীড়পাতায় ফিরুন" : "← Back to Home"}</a>
             <button type="button" class="btn btn-sm btn-primary" id="sylPrintBtn">${bn ? "প্রিন্ট / PDF সংরক্ষণ" : "Print / Save as PDF"}</button>
-            <button type="button" class="btn btn-sm btn-ghost" id="sylDownloadBtn">${bn ? "HTML প্যাক ডাউনলোড" : "Download HTML Packet"}</button>
-            <button type="button" class="btn btn-sm btn-ghost" id="sylSaveBtn">${bn ? "প্রিসেট ব্রাউজারে সেভ" : "Save Preset"}</button>
+            <button type="button" class="btn btn-sm btn-ghost" id="sylDownloadBtn">${bn ? "HTML ডাউনলোড" : "Download HTML"}</button>
           </div>
-          <span style="font-size:12px;color:var(--muted);" id="sylCountBadge">${cfg.selected.length}/${LESSONS.length} ${bn ? "অধ্যায় নির্বাচিত" : "chapters selected"}</span>
+          <span class="syl-count-badge" id="sylCountBadge">${badgeText()}</span>
         </div>
 
-        <div class="syl-layout">
+        <section class="syl-packs-bar" aria-label="${bn ? "রেডি প্যাক নির্বাচন" : "Ready-made packet presets"}">
+          <div class="syl-packs-label">${bn ? "ধাপ ১: এক ক্লিকে রেডি প্যাক বেছে নিন" : "Step 1: Pick a one-click ready pack"}</div>
+          <div class="syl-packs-grid">
+            ${packs
+              .map(
+                (pk) => `<button type="button" class="syl-pack ${activePack === pk.id ? "active" : ""}" data-pack="${pk.id}" aria-pressed="${activePack === pk.id}">
+                  <span class="syl-pack-top"><strong>${esc(t(pk.title))}</strong><em>${esc(t(pk.badge))}</em></span>
+                  <small>${esc(t(pk.sub))}</small>
+                </button>`
+              )
+              .join("")}
+          </div>
+        </section>
+
+        <div class="syl-mobile-tabs" role="tablist" aria-label="${bn ? "সেটিংস ও প্রিভিউ" : "Settings and preview"}">
+          <button type="button" role="tab" data-syltab="settings" aria-selected="${sylMobileTab === "settings"}" class="${sylMobileTab === "settings" ? "active" : ""}">
+            ${bn ? "সেটিংস" : "Settings"}
+          </button>
+          <button type="button" role="tab" data-syltab="preview" aria-selected="${sylMobileTab === "preview"}" class="${sylMobileTab === "preview" ? "active" : ""}">
+            ${bn ? "প্রিভিউ" : "Preview"} (<span id="sylTabCount">${fmtNum(cfg.selected.length)}</span>)
+          </button>
+        </div>
+
+        <div class="syl-layout is-tab-${sylMobileTab}" id="sylLayout">
           <aside class="syl-controls" aria-label="${bn ? "পাঠ্যক্রম সেটিংস" : "Syllabus configuration"}">
             <div class="syl-sec">
-              <h4>${bn ? "১. কোর্স ও কভার তথ্য" : "1. Course & Cover Info"}</h4>
-              <div class="syl-field"><label for="syTitle">${bn ? "কোর্স / শিরোনাম" : "Title"}</label><input id="syTitle" type="text" value="${esc(cfg.title)}" placeholder="${bn ? "যেমন: বাংলার ইতিহাস সেমিনার" : "e.g. Modern Bengal History Seminar"}" /></div>
-              <div class="syl-field"><label for="syInst">${bn ? "প্রতিষ্ঠান (ঐচ্ছিক)" : "Institution (optional)"}</label><input id="syInst" type="text" value="${esc(cfg.institution)}" placeholder="e.g. Dhaka University / Study Circle" /></div>
-              <div class="syl-field"><label for="syInstr">${bn ? "শিক্ষক / পাঠক" : "Instructor / Reader"}</label><input id="syInstr" type="text" value="${esc(cfg.instructor)}" placeholder="Name" /></div>
-              <div class="syl-field"><label for="syTerm">${bn ? "মেয়াদ / তারিখ" : "Term / Dates"}</label><input id="syTerm" type="text" value="${esc(cfg.term)}" placeholder="Spring 2027" /></div>
-              <div class="syl-field"><label>${bn ? "প্রিন্ট টেমপ্লেট (৩টি ধরন)" : "Print Template (3 Layouts)"}</label>
-                <div class="tpl-picker" role="radiogroup" aria-label="${bn ? "প্রিন্ট টেমপ্লেট" : "Print template"}">
-                  <button type="button" class="tpl-opt ${cfg.template === "broadsheet" ? "active" : ""}" data-tpl="broadsheet" role="radio" aria-checked="${cfg.template === "broadsheet"}">
-                    <strong>${bn ? "১. ব্রডশিট" : "1. Broadsheet"}</strong>
-                    <small>${bn ? "ঐতিহ্যবাহী সেরিফ" : "Heritage Serif"}</small>
-                  </button>
-                  <button type="button" class="tpl-opt ${cfg.template === "academic" ? "active" : ""}" data-tpl="academic" role="radio" aria-checked="${cfg.template === "academic"}">
-                    <strong>${bn ? "২. একাডেমিক" : "2. Academic"}</strong>
-                    <small>${bn ? "আধুনিক ক্লিন" : "Modern Clean"}</small>
-                  </button>
-                  <button type="button" class="tpl-opt ${cfg.template === "worksheet" ? "active" : ""}" data-tpl="worksheet" role="radio" aria-checked="${cfg.template === "worksheet"}">
-                    <strong>${bn ? "৩. ওয়ার্কশিট" : "3. Worksheet"}</strong>
-                    <small>${bn ? "কালি-সাশ্রয়ী খাতা" : "Write-in Ink-Saver"}</small>
-                  </button>
-                </div>
-              </div>
-              <div class="syl-field"><label for="syLang">${bn ? "PDF ভাষা" : "Document Language"}</label>
-                <select id="syLang">
-                  <option value="match" ${cfg.lang === "match" ? "selected" : ""}>${bn ? "বর্তমান ভাষা অনুসরণ" : "Match UI Language"}</option>
-                  <option value="en" ${cfg.lang === "en" ? "selected" : ""}>English</option>
-                  <option value="bn" ${cfg.lang === "bn" ? "selected" : ""}>বাংলা (Bangla)</option>
-                  <option value="both" ${cfg.lang === "both" ? "selected" : ""}>Bilingual (EN + বাংলা)</option>
-                </select>
-              </div>
-              <div class="syl-field"><label for="syMode">${bn ? "পাঠের স্তর" : "Reading Mode"}</label>
-                <select id="syMode">
-                  ${SITE.modes.map((m) => `<option value="${m.id}" ${cfg.mode === m.id ? "selected" : ""}>${esc(t(m.label))}</option>`).join("")}
-                </select>
-              </div>
-              <div class="syl-field"><label for="syAud">${bn ? "উদ্দিষ্ট পাঠক" : "Audience"}</label>
-                <select id="syAud">
-                  <option value="general" ${cfg.audience === "general" ? "selected" : ""}>${bn ? "সাধারণ পাঠক" : "General Reader"}</option>
-                  <option value="school" ${cfg.audience === "school" ? "selected" : ""}>${bn ? "স্কুল / কলেজ" : "High School / College"}</option>
-                  <option value="university" ${cfg.audience === "university" ? "selected" : ""}>${bn ? "বিশ্ববিদ্যালয় সেমিনার" : "University Seminar"}</option>
-                </select>
-              </div>
-              <div class="syl-field"><label for="syPace">${bn ? "সময়সূচি" : "Schedule Pacing"}</label>
-                <select id="syPace">
-                  <option value="self" ${cfg.pacing === "self" ? "selected" : ""}>${bn ? "স্ব-গতি (Units)" : "Self-Paced (Units)"}</option>
-                  <option value="4w" ${cfg.pacing === "4w" ? "selected" : ""}>${bn ? "৪-সেশন কোর্স" : "4-Session Crash"}</option>
-                  <option value="9w" ${cfg.pacing === "9w" ? "selected" : ""}>${bn ? "৯-সপ্তাহ" : "9-Week Term"}</option>
-                  <option value="14w" ${cfg.pacing === "14w" ? "selected" : ""}>${bn ? "১৪-সপ্তাহ সেমিস্টার" : "14-Week Semester"}</option>
-                </select>
-              </div>
-              <div class="syl-field"><label for="syWelcome">${bn ? "ভূমিকা / নির্দেশনা (ঐচ্ছিক)" : "Welcome / Assignment Note"}</label><textarea id="syWelcome" placeholder="${bn ? "শিক্ষার্থীদের জন্য নির্দেশনা..." : "Instructions, grading weights, or reading tips..."}">${esc(cfg.welcome)}</textarea></div>
-            </div>
-
-            <div class="syl-sec">
-              <h4>${bn ? "২. অধ্যায় নির্বাচন (০১–০৯)" : "2. Select Chapters (01–09)"}</h4>
-              <div class="syl-quick-btns">
-                <button type="button" data-qsel="all">${bn ? "সব ৯" : "All 9"}</button>
-                <button type="button" data-qsel="early">01–03</button>
-                <button type="button" data-qsel="colonial">04–06</button>
-                <button type="button" data-qsel="modern">07–09</button>
-                <button type="button" data-qsel="none">${bn ? "বাতিল" : "Clear"}</button>
-              </div>
-              <div class="syl-checks">
-                ${LESSONS.map((L) => {
-                  const on = cfg.selected.includes(L.slug);
-                  return `<div>
-                    <label class="syl-chk"><input type="checkbox" data-modchk="${L.slug}" ${on ? "checked" : ""} /><span><strong>${L.num}.</strong> ${esc(t(L.title))}</span></label>
-                    ${on ? `<input class="syl-note-input" type="text" data-modnote="${L.slug}" value="${esc(cfg.customNotes[L.slug] || "")}" placeholder="${bn ? "ঐচ্ছিক শিক্ষক নোট..." : "Optional instructor note..."}" />` : ""}
-                  </div>`;
-                }).join("")}
-              </div>
-            </div>
-
-            <div class="syl-sec">
-              <h4>${bn ? "৩. কোন অংশগুলো থাকবে" : "3. Sections to Include"}</h4>
-              <div class="syl-checks">
-                ${[
-                  ["cover", bn ? "কভার পৃষ্ঠা ও সূচিপত্র" : "Cover Page & TOC"],
-                  ["facts", bn ? "এক নজরে তথ্য ছক" : "Quick Facts Table"],
-                  ["prose", bn ? "পূর্ণ পাঠ (বাদ দিলে কেবল সারসংক্ষেপ)" : "Full Prose (unchecked = outline only)"],
-                  ["daily", bn ? "দৈনন্দিন জীবন বক্স" : "Daily Life Highlights"],
-                  ["voice", bn ? "প্রাথমিক সূত্রের ভাষ্য" : "Primary Voices"],
-                  ["conflicts", bn ? "বিতর্ক যাচাই বক্সসমূহ" : "Conflict Check Tables"],
-                  ["teacherGuide", bn ? "শিক্ষক সহায়িকা ও আলোচনা প্রশ্ন" : "Teacher Discussion Prompts"],
-                  ["quiz", bn ? "প্রিন্টযোগ্য কুইজ ওয়ার্কশিট" : "Printable Quiz Worksheets"],
-                  ["answerKey", bn ? "আলাদা পৃষ্ঠায় উত্তরমালা" : "Separate Answer Key Appendix"],
-                  ["readings", bn ? "মুক্ত পাঠের তালিকা" : "Open-Access Bibliography"],
-                  ["glossary", bn ? "পরিশিষ্ট: মূল পরিভাষা" : "Glossary Appendix"],
-                  ["myNotes", bn ? "আমার সংরক্ষিত নোট যুক্ত করুন" : "Include My Saved Study Notes"],
-                ]
+              <h4>${bn ? "১. PDF ভাষা" : "1. Document Language"}</h4>
+              <div class="syl-lang-seg" role="radiogroup" aria-label="${bn ? "PDF ভাষা" : "Document language"}">
+                ${langChoices
                   .map(
-                    ([k, label]) =>
-                      `<label class="syl-chk"><input type="checkbox" data-inc="${k}" ${cfg.include[k] ? "checked" : ""} /><span>${label}</span></label>`
+                    ([val, label]) => `<button type="button" class="syl-pill-btn ${cfg.lang === val ? "active" : ""}" data-sylang="${val}" role="radio" aria-checked="${cfg.lang === val}">${label}</button>`
                   )
                   .join("")}
               </div>
             </div>
+
+            <div class="syl-sec">
+              <h4>${bn ? "২. ডিজাইন টেমপ্লেট" : "2. Design Template"}</h4>
+              <div class="tpl-picker" role="radiogroup" aria-label="${bn ? "প্রিন্ট টেমপ্লেট" : "Print template"}">
+                <button type="button" class="tpl-opt ${cfg.template === "broadsheet" ? "active" : ""}" data-tpl="broadsheet" role="radio" aria-checked="${cfg.template === "broadsheet"}">
+                  <span class="tpl-swatch sw-broadsheet" aria-hidden="true"></span>
+                  <strong>${bn ? "ব্রডশিট" : "Broadsheet"}</strong>
+                  <small>${bn ? "ঐতিহ্যবাহী" : "Serif"}</small>
+                </button>
+                <button type="button" class="tpl-opt ${cfg.template === "academic" ? "active" : ""}" data-tpl="academic" role="radio" aria-checked="${cfg.template === "academic"}">
+                  <span class="tpl-swatch sw-academic" aria-hidden="true"></span>
+                  <strong>${bn ? "একাডেমিক" : "Academic"}</strong>
+                  <small>${bn ? "আধুনিক ক্লিন" : "Modern"}</small>
+                </button>
+                <button type="button" class="tpl-opt ${cfg.template === "worksheet" ? "active" : ""}" data-tpl="worksheet" role="radio" aria-checked="${cfg.template === "worksheet"}">
+                  <span class="tpl-swatch sw-worksheet" aria-hidden="true"></span>
+                  <strong>${bn ? "ওয়ার্কশিট" : "Worksheet"}</strong>
+                  <small>${bn ? "কালি-সাশ্রয়ী" : "Ink-saver"}</small>
+                </button>
+              </div>
+            </div>
+
+            <div class="syl-sec">
+              <div class="syl-sec-head">
+                <h4>${bn ? "৩. অধ্যায় নির্বাচন" : "3. Chapters"}</h4>
+                <span class="syl-mini-count" id="sylSideCount">${fmtNum(cfg.selected.length)}/${fmtNum(LESSONS.length)}</span>
+              </div>
+              <div class="syl-quick-btns">
+                <button type="button" data-qsel="all">${bn ? "সব ৯" : "All 9"}</button>
+                <button type="button" data-qsel="early">${bn ? "০১–০৩" : "01–03"}</button>
+                <button type="button" data-qsel="colonial">${bn ? "০৪–০৬" : "04–06"}</button>
+                <button type="button" data-qsel="modern">${bn ? "০৭–০৯" : "07–09"}</button>
+                <button type="button" data-qsel="none">${bn ? "বাতিল" : "Clear"}</button>
+              </div>
+              <div class="syl-checks syl-chap-list">
+                ${LESSONS.map((L) => {
+                  const on = cfg.selected.includes(L.slug);
+                  return `<label class="syl-chk"><input type="checkbox" data-modchk="${L.slug}" ${on ? "checked" : ""} /><span><strong>${fmtNum(L.num)}.</strong> ${esc(t(L.title))}</span></label>`;
+                }).join("")}
+              </div>
+            </div>
+
+            <details class="syl-more" id="sylMoreDetails" ${sylMoreOpen ? "open" : ""}>
+              <summary>
+                <strong>${bn ? "আরও কাস্টমাইজ করুন" : "More customization"}</strong>
+                <small>${bn ? "কভার তথ্য, পাঠের স্তর, অংশ ও শিক্ষক নোট" : "Cover info, depth, sections & notes"}</small>
+              </summary>
+              <div class="syl-more-body">
+                <div class="syl-subsec">
+                  <h5>${bn ? "কভার তথ্য (ঐচ্ছিক)" : "Cover Details (optional)"}</h5>
+                  <div class="syl-field"><label for="syTitle">${bn ? "কোর্স / শিরোনাম" : "Title"}</label><input id="syTitle" type="text" value="${esc(cfg.title)}" placeholder="${bn ? "যেমন: বাংলার ইতিহাস সেমিনার" : "e.g. Modern Bengal History Seminar"}" /></div>
+                  <div class="syl-field"><label for="syInst">${bn ? "প্রতিষ্ঠান" : "Institution"}</label><input id="syInst" type="text" value="${esc(cfg.institution)}" placeholder="${bn ? "যেমন: ঢাকা বিশ্ববিদ্যালয় / পাঠচক্র" : "e.g. Dhaka University / Study Circle"}" /></div>
+                  <div class="syl-field"><label for="syInstr">${bn ? "শিক্ষক / পাঠক" : "Instructor / Reader"}</label><input id="syInstr" type="text" value="${esc(cfg.instructor)}" placeholder="${bn ? "শিক্ষক বা পাঠকের নাম" : "Name"}" /></div>
+                  <div class="syl-field"><label for="syTerm">${bn ? "মেয়াদ / তারিখ" : "Term / Dates"}</label><input id="syTerm" type="text" value="${esc(cfg.term)}" placeholder="${bn ? "যেমন: বসন্ত ২০২৭" : "e.g. Spring 2027"}" /></div>
+                  <div class="syl-field"><label for="syWelcome">${bn ? "ভূমিকা / নির্দেশনা" : "Welcome / Assignment Note"}</label><textarea id="syWelcome" placeholder="${bn ? "শিক্ষার্থীদের জন্য নির্দেশনা..." : "Instructions, grading weights, or reading tips..."}">${esc(cfg.welcome)}</textarea></div>
+                </div>
+
+                <div class="syl-subsec">
+                  <h5>${bn ? "পাঠের স্তর ও সময়সূচি" : "Depth, Audience & Pacing"}</h5>
+                  <div class="syl-field"><label for="syMode">${bn ? "পাঠের স্তর" : "Reading Mode"}</label>
+                    <select id="syMode">
+                      ${SITE.modes.map((m) => `<option value="${m.id}" ${cfg.mode === m.id ? "selected" : ""}>${esc(t(m.label))}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div class="syl-field"><label for="syAud">${bn ? "উদ্দিষ্ট পাঠক" : "Audience"}</label>
+                    <select id="syAud">
+                      <option value="general" ${cfg.audience === "general" ? "selected" : ""}>${bn ? "সাধারণ পাঠক" : "General Reader"}</option>
+                      <option value="school" ${cfg.audience === "school" ? "selected" : ""}>${bn ? "স্কুল / কলেজ" : "High School / College"}</option>
+                      <option value="university" ${cfg.audience === "university" ? "selected" : ""}>${bn ? "বিশ্ববিদ্যালয় সেমিনার" : "University Seminar"}</option>
+                    </select>
+                  </div>
+                  <div class="syl-field"><label for="syPace">${bn ? "সময়সূচি" : "Schedule Pacing"}</label>
+                    <select id="syPace">
+                      <option value="self" ${cfg.pacing === "self" ? "selected" : ""}>${bn ? "স্ব-গতি (পাঠ)" : "Self-Paced (Units)"}</option>
+                      <option value="4w" ${cfg.pacing === "4w" ? "selected" : ""}>${bn ? "৪-সেশন কোর্স" : "4-Session Crash"}</option>
+                      <option value="9w" ${cfg.pacing === "9w" ? "selected" : ""}>${bn ? "৯-সপ্তাহ" : "9-Week Term"}</option>
+                      <option value="14w" ${cfg.pacing === "14w" ? "selected" : ""}>${bn ? "১৪-সপ্তাহ সেমিস্টার" : "14-Week Semester"}</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="syl-subsec">
+                  <h5>${bn ? "কোন অংশগুলো থাকবে" : "Sections to Include"}</h5>
+                  <div class="syl-checks">
+                    ${[
+                      ["cover", bn ? "কভার পৃষ্ঠা ও সূচিপত্র" : "Cover Page & TOC"],
+                      ["facts", bn ? "এক নজরে তথ্য ছক" : "Quick Facts Table"],
+                      ["prose", bn ? "পূর্ণ পাঠ (বাদ দিলে সারসংক্ষেপ)" : "Full Prose (unchecked = outline only)"],
+                      ["daily", bn ? "দৈনন্দিন জীবন বক্স" : "Daily Life Highlights"],
+                      ["voice", bn ? "প্রাথমিক সূত্রের ভাষ্য" : "Primary Voices"],
+                      ["conflicts", bn ? "বিতর্ক যাচাই বক্সসমূহ" : "Conflict Check Tables"],
+                      ["teacherGuide", bn ? "শিক্ষক সহায়িকা ও আলোচনা প্রশ্ন" : "Teacher Discussion Prompts"],
+                      ["quiz", bn ? "প্রিন্টযোগ্য কুইজ ওয়ার্কশিট" : "Printable Quiz Worksheets"],
+                      ["answerKey", bn ? "আলাদা পৃষ্ঠায় উত্তরমালা" : "Separate Answer Key Appendix"],
+                      ["readings", bn ? "মুক্ত পাঠের তালিকা" : "Open-Access Bibliography"],
+                      ["glossary", bn ? "পরিশিষ্ট: মূল পরিভাষা" : "Glossary Appendix"],
+                      ["myNotes", bn ? "আমার সংরক্ষিত নোট যুক্ত করুন" : "Include My Saved Study Notes"],
+                    ]
+                      .map(
+                        ([k, label]) =>
+                          `<label class="syl-chk"><input type="checkbox" data-inc="${k}" ${cfg.include[k] ? "checked" : ""} /><span>${label}</span></label>`
+                      )
+                      .join("")}
+                  </div>
+                </div>
+
+                <div class="syl-subsec">
+                  <h5>${bn ? "অধ্যায়ভিত্তিক শিক্ষক নোট" : "Per-Chapter Instructor Notes"}</h5>
+                  <div id="sylNotesWrap">${renderNotesInputsHTML()}</div>
+                </div>
+
+                <div class="syl-subsec syl-preset-actions">
+                  <button type="button" class="btn btn-sm btn-ghost" id="sylSaveBtn">${bn ? "প্রিসেট ব্রাউজারে সেভ" : "Save Preset"}</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="sylResetBtn">${bn ? "ডিফল্ট সেটিংস" : "Reset Defaults"}</button>
+                  <small>${bn ? "সব পরিবর্তন স্বয়ংক্রিয়ভাবে ব্রাউজারে সংরক্ষিত হয়।" : "Changes auto-save in your browser."}</small>
+                </div>
+              </div>
+            </details>
+
+            <button type="button" class="btn btn-primary syl-mobile-preview-cta" data-syltab="preview">
+              ${bn ? "প্রিভিউ দেখুন ও PDF করুন →" : "Preview & Save PDF →"}
+            </button>
           </aside>
 
-          <div class="syl-paper tpl-${cfg.template}" id="sylPreview" aria-live="polite">
-            ${generateSyllabusPaperHTML(cfg)}
+          <div class="syl-paper-col">
+            <div class="syl-paper tpl-${cfg.template}" id="sylPreview" aria-live="polite">
+              ${generateSyllabusPaperHTML(cfg)}
+            </div>
           </div>
         </div>
         ${window.FBC_EXT && window.FBC_EXT.renderExploreStrip ? window.FBC_EXT.renderExploreStrip(state, esc, p) : ""}
       </div>`;
+
+    const syncPackHighlight = () => {
+      const cur = detectActivePack(cfg, packs);
+      app.querySelectorAll("[data-pack]").forEach((btn) => {
+        const on = btn.dataset.pack === cur;
+        btn.classList.toggle("active", on);
+        btn.setAttribute("aria-pressed", String(on));
+      });
+    };
+
+    const paintPreview = () => {
+      const box = $("#sylPreview");
+      if (box) {
+        box.className = `syl-paper tpl-${cfg.template}`;
+        box.innerHTML = generateSyllabusPaperHTML(cfg);
+      }
+      const badge = $("#sylCountBadge");
+      if (badge) badge.textContent = badgeText();
+      const sideCnt = $("#sylSideCount");
+      if (sideCnt) sideCnt.textContent = `${fmtNum(cfg.selected.length)}/${fmtNum(LESSONS.length)}`;
+      const tabCnt = $("#sylTabCount");
+      if (tabCnt) tabCnt.textContent = fmtNum(cfg.selected.length);
+      syncPackHighlight();
+      state.syllabusPreset = cfg;
+      saveStore();
+    };
+    const paintDebounced = () => {
+      if (sylRenderTimer) clearTimeout(sylRenderTimer);
+      sylRenderTimer = setTimeout(paintPreview, 120);
+    };
+
+    const bindModNotes = () => {
+      app.querySelectorAll("[data-modnote]").forEach((inp) =>
+        inp.addEventListener("input", () => {
+          cfg.customNotes[inp.dataset.modnote] = inp.value.slice(0, 500);
+          paintDebounced();
+        })
+      );
+    };
+    const refreshNotesWrap = () => {
+      const wrap = $("#sylNotesWrap");
+      if (!wrap) return;
+      wrap.innerHTML = renderNotesInputsHTML();
+      bindModNotes();
+    };
+    const syncChapterChecks = () => {
+      app.querySelectorAll("[data-modchk]").forEach((chk) => {
+        chk.checked = cfg.selected.includes(chk.dataset.modchk);
+      });
+      refreshNotesWrap();
+    };
+
+    const moreEl = $("#sylMoreDetails");
+    if (moreEl) {
+      moreEl.addEventListener("toggle", () => {
+        sylMoreOpen = moreEl.open;
+      });
+    }
+
+    app.querySelectorAll("[data-syltab]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const next = btn.dataset.syltab === "preview" ? "preview" : "settings";
+        sylMobileTab = next;
+        const lay = $("#sylLayout");
+        if (lay) lay.className = `syl-layout is-tab-${sylMobileTab}`;
+        app.querySelectorAll(".syl-mobile-tabs [data-syltab]").forEach((tab) => {
+          const on = tab.dataset.syltab === next;
+          tab.classList.toggle("active", on);
+          tab.setAttribute("aria-selected", String(on));
+        });
+        if (lay && window.innerWidth <= 1080) {
+          lay.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      })
+    );
+
+    app.querySelectorAll("[data-pack]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        const pk = packs.find((x) => x.id === btn.dataset.pack);
+        if (!pk) return;
+        cfg.mode = pk.cfg.mode;
+        cfg.audience = pk.cfg.audience;
+        cfg.pacing = pk.cfg.pacing;
+        cfg.template = pk.cfg.template;
+        cfg.selected = pk.cfg.selected.slice();
+        cfg.include = Object.assign({}, pk.cfg.include);
+        state.syllabusPreset = cfg;
+        saveStore();
+        renderSyllabus(p);
+        showToast(bn ? `‘${pk.title.bn}’ প্যাক চালু হয়েছে` : `${pk.title.en} pack applied`);
+      })
+    );
+
+    app.querySelectorAll("[data-sylang]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        cfg.lang = btn.dataset.sylang;
+        app.querySelectorAll("[data-sylang]").forEach((x) => {
+          const on = x.dataset.sylang === cfg.lang;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-checked", String(on));
+        });
+        paintPreview();
+      })
+    );
 
     app.querySelectorAll("[data-tpl]").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -1654,21 +1980,6 @@
         paintPreview();
       })
     );
-    const paintPreview = () => {
-      const box = $("#sylPreview");
-      if (box) {
-        box.className = `syl-paper tpl-${cfg.template}`;
-        box.innerHTML = generateSyllabusPaperHTML(cfg);
-      }
-      const badge = $("#sylCountBadge");
-      if (badge) badge.textContent = `${cfg.selected.length}/${LESSONS.length} ${bn ? "অধ্যায় নির্বাচিত" : "chapters selected"}`;
-      state.syllabusPreset = cfg;
-      saveStore();
-    };
-    const paintDebounced = () => {
-      if (sylRenderTimer) clearTimeout(sylRenderTimer);
-      sylRenderTimer = setTimeout(paintPreview, 120);
-    };
 
     const bindVal = (id, key) => {
       const el = $(id);
@@ -1686,7 +1997,6 @@
     bindVal("#syInst", "institution");
     bindVal("#syInstr", "instructor");
     bindVal("#syTerm", "term");
-    bindVal("#syLang", "lang");
     bindVal("#syMode", "mode");
     bindVal("#syAud", "audience");
     bindVal("#syPace", "pacing");
@@ -1700,9 +2010,8 @@
         else if (g === "colonial") cfg.selected = LESSONS.slice(3, 6).map((l) => l.slug);
         else if (g === "modern") cfg.selected = LESSONS.slice(6, 9).map((l) => l.slug);
         else cfg.selected = [];
-        state.syllabusPreset = cfg;
-        saveStore();
-        renderSyllabus(p);
+        syncChapterChecks();
+        paintPreview();
       })
     );
     app.querySelectorAll("[data-modchk]").forEach((chk) =>
@@ -1710,17 +2019,11 @@
         const slug = chk.dataset.modchk;
         if (chk.checked && !cfg.selected.includes(slug)) cfg.selected.push(slug);
         if (!chk.checked) cfg.selected = cfg.selected.filter((x) => x !== slug);
-        state.syllabusPreset = cfg;
-        saveStore();
-        renderSyllabus(p);
+        refreshNotesWrap();
+        paintPreview();
       })
     );
-    app.querySelectorAll("[data-modnote]").forEach((inp) =>
-      inp.addEventListener("input", () => {
-        cfg.customNotes[inp.dataset.modnote] = inp.value.slice(0, 500);
-        paintDebounced();
-      })
-    );
+    bindModNotes();
     app.querySelectorAll("[data-inc]").forEach((chk) =>
       chk.addEventListener("change", () => {
         cfg.include[chk.dataset.inc] = chk.checked;
@@ -1735,6 +2038,12 @@
       state.syllabusPreset = cfg;
       saveStore();
       showToast(bn ? "পাঠ্যক্রম প্রিসেট ব্রাউজারে সেভ হয়েছে" : "Syllabus preset saved in browser");
+    });
+    $("#sylResetBtn").addEventListener("click", () => {
+      state.syllabusPreset = defaultSyllabusPreset();
+      saveStore();
+      renderSyllabus(p);
+      showToast(bn ? "ডিফল্ট সেটিংস ফিরিয়ে আনা হয়েছে" : "Reset to default settings");
     });
     $("#sylDownloadBtn").addEventListener("click", () => {
       const body = generateSyllabusPaperHTML(cfg);
@@ -1755,6 +2064,7 @@ ${O}style>
   .syl-method, .syl-bq { margin: 12px 0; padding: 8px 12px; background: #f7f3ea; border-left: 3px solid #1e4d3b; font-size: 12.6px; }
   .syl-toc, .syl-facts { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 12px; }
   .syl-toc th, .syl-toc td { border-bottom: 1px solid #dfd7c7; padding: 5px 8px; text-align: left; }
+  .syl-toc td:first-child { white-space: nowrap; }
   .syl-facts td { border: 1px solid #d5cbb8; padding: 4px 8px; }
   .syl-facts td:first-child { font-weight: 700; width: 32%; background: #f9f6f0; }
   .syl-mod { margin-top: 24px; padding-top: 14px; border-top: 2px solid #1c1712; }
@@ -2493,6 +2803,10 @@ ${O}/html>`;
       renderProgress(prefix);
       return;
     }
+    if (pageType === "inquiries" && window.FBC_INQ) {
+      window.FBC_INQ.renderInquiries($("#app"), { prefix, state });
+      return;
+    }
     if (["sources", "themes", "atlas", "people", "glossary", "timeline"].includes(pageType) && window.FBC_EXT) {
       window.FBC_EXT.renderView(pageType, { prefix, state, t, esc, showToast });
       return;
@@ -2503,6 +2817,12 @@ ${O}/html>`;
     }
 
     const h = location.hash;
+    if (h === "#/inquiries" && window.FBC_INQ) {
+      window.FBC_INQ.renderInquiries($("#app"), { prefix, state });
+      currentView = "inquiries";
+      if (!force) window.scrollTo({ top: 0, behavior: "instant" });
+      return;
+    }
     const extMatch = h.match(/^#\/(sources|themes|atlas|people|glossary|timeline)(?:\/([a-z0-9-]+))?$/i);
     if (extMatch && window.FBC_EXT) {
       window.FBC_EXT.renderView(extMatch[1].toLowerCase(), { prefix, state, t, esc, showToast, sub: extMatch[2] || "" });

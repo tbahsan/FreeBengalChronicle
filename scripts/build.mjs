@@ -2,7 +2,7 @@
 /* ============================================================
    Free Bengal Chronicle, Zero-Dependency Static Builder (v2.0)
    Generates standalone HTML pages (SEO + OpenGraph + JSON-LD + PWA),
-   404.html, lessons/*.html, and sitemap.xml (19 URLs).
+   404.html, lessons/*.html, and sitemap.xml (20 URLs).
    Usage: node scripts/build.mjs
    ============================================================ */
 
@@ -39,6 +39,7 @@ const sitemapUrls = [
   `${SITE_URL}/people.html`,
   `${SITE_URL}/glossary.html`,
   `${SITE_URL}/timeline.html`,
+  `${SITE_URL}/inquiries.html`,
 ];
 
 const extraPages = [
@@ -50,6 +51,7 @@ const extraPages = [
   { file: "people.html", page: "people", title: "Key Biographical Profiles (36) · Free Bengal Chronicle", desc: "Concise bilingual profiles of 36 major historical figures across Bengal & Bangladesh with competing legacy notes." },
   { file: "glossary.html", page: "glossary", title: "Expanded History Glossary (64 Terms) · Free Bengal Chronicle", desc: "Searchable bilingual glossary of 64 essential Bengal & Bangladesh historical terms." },
   { file: "timeline.html", page: "timeline", title: "Cross-Era Master Timeline (50,000 BP to 2026) · Free Bengal Chronicle", desc: "Filterable bilingual timeline unifying politics, economy, culture, river shifts, and marginalized histories across 52 milestones." },
+  { file: "inquiries.html", page: "inquiries", title: "Fact-Check & Evidence Bank (258 Inquiries) · Free Bengal Chronicle", desc: "240 + 18 cross-checked Bangla inquiries with counter-evidence, verified Dec 2026 tables (ASK, ICJ, Ganges Treaty), and 7 archival scan plates." },
 ];
 
 const headMeta = (title, desc, canonical, prefix, ogType = "website", jsonLd = null) => `
@@ -99,6 +101,9 @@ for (const ep of extraPages) {
   <script src="./data/site.js"></script>
   <script src="./data/lessons.js"></script>
   <script src="./data/encyclopedia.js"></script>
+  <script src="./data/inquiries.js"></script>
+  <script src="./data/inquiries-en.js"></script>
+  <script src="./assets/inquiries-ui.js"></script>
   <script src="./assets/encyclopedia-ui.js"></script>
   <script src="./assets/app.js"></script>
 </body>

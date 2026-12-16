@@ -1,5 +1,5 @@
-/* Free Bengal Chronicle: Lightweight Offline-First Service Worker (v3.0) */
-const CACHE_NAME = "fbc-v3-20261215";
+/* Free Bengal Chronicle: Offline-First Service Worker (v3.2.2) */
+const CACHE_NAME = "fbc-v3.2.2-20261216";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,10 @@ const CORE_ASSETS = [
   "./people.html",
   "./glossary.html",
   "./timeline.html",
+  "./inquiries.html",
+  "./assets/inquiries-ui.js",
+  "./data/inquiries.js",
+  "./data/inquiries-en.js",
   "./syllabus.html",
   "./progress.html",
   "./404.html",
@@ -43,6 +47,22 @@ self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   const url = new URL(event.request.url);
   if (url.origin !== self.location.origin) return;
+  const isDocOrCode = /\.(html|js|css|json|webmanifest)(\?|$)/i.test(url.pathname + url.search) || url.pathname.endsWith("/");
+  if (isDocOrCode) {
+    // Network-first so users always see the latest deployed UI/content when online
+    event.respondWith(
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match(event.request).then((c) => c || caches.match("./index.html")))
+    );
+    return;
+  }
   event.respondWith(
     caches.match(event.request).then((cached) => {
       const net = fetch(event.request)
@@ -53,7 +73,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => cached || caches.match("./index.html"));
+        .catch(() => cached);
       return cached || net;
     })
   );

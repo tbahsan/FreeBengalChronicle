@@ -1,6 +1,6 @@
 name: Improve Bangla (বাংলা) or English Translation
 description: Suggest clearer, more natural, or more accurate academic phrasing in either language.
-title: "[Translation] Module XX — Short note"
+title: "[Translation] Module XX: Short note"
 labels: ["translation", "bn"]
 body:
   - type: input

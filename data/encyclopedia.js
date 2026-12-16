@@ -1,4 +1,4 @@
-/* Free Bengal Chronicle: Bilingual Encyclopedia DB (20 Sources, 5 Themes, 64 Glossary, 36 People, 52 Timeline) */
+/* Free Bengal Chronicle: Bilingual Encyclopedia DB (21 Sources, 5 Themes, 64 Glossary, 36 People, 52 Timeline) */
 window.ENCYCLOPEDIA = {
   "lastVerified": "2026-12-15",
   "primarySources": [
@@ -601,6 +601,36 @@ window.ENCYCLOPEDIA = {
         "bn": "যা বাদ পড়েছে: ৬ নম্বর অনুচ্ছেদে নাগরিকদের কেবল ‘বাঙালি’ হিসেবে সংজ্ঞায়িত করায় চাকমা, মারমা, সাঁওতাল ও গারোসহ আদিবাসী জনগোষ্ঠী বাদ পড়ে যায়। আবার তিন বছরের মাথায় ১৯৭৫ সালের চতুর্থ সংশোধনী বহুদলীয় সংসদীয় ব্যবস্থা বদলে দেয়।"
       },
       "sourceUrl": "https://en.wikipedia.org/wiki/Constitution_of_Bangladesh"
+    },
+    {
+      "id": "bolts-1772-p194",
+      "era": "1772 CE",
+      "module": "04-plassey-colonial-extraction-and-revolts",
+      "author": {
+        "en": "William Bolts (Former Company Servant)",
+        "bn": "উইলিয়াম বোল্টস (প্রাক্তন কোম্পানি কর্মকর্তা)"
+      },
+      "work": {
+        "en": "Considerations on India Affairs, Vol. 1, p. 194 (Direct Scan Verified)",
+        "bn": "Considerations on India Affairs, খণ্ড ১, পৃষ্ঠা ১৯৪ (মূল স্ক্যান যাচাইকৃত)"
+      },
+      "excerptType": {
+        "en": "Printed 1772 original page scan (verified paraphrase + key phrase)",
+        "bn": "১৭৭২ সালের মুদ্রিত পৃষ্ঠার সরাসরি স্ক্যান ও মূল বক্তব্য"
+      },
+      "excerpt": {
+        "en": "Bolts reports that 'the winders of raw silk, called Nagaads ... instances have been known of their cutting off their thumbs, to prevent their being forced to wind silk.' On the same page he describes gomastas fining, flogging, and confining local weavers.",
+        "bn": "বোল্টস লিখেছেন: কাঁচা রেশম গোটানো কিছু ‘নাগাদ’ শ্রমিক বাধ্যতামূলক কাজ এড়াতে নিজেদের বৃদ্ধাঙ্গুলি কেটে ফেলেছিলেন। একই পৃষ্ঠায় তিনি গোমস্তাদের হাতে স্থানীয় তাঁতিদের বন্দি, জরিমানা ও প্রহারের অভিযোগও তুলে ধরেন।"
+      },
+      "context": {
+        "en": "Frequently misquoted online as proof that the British 'cut off every Dhaka muslin weaver's thumbs.' Checking the actual 1772 page shows coerced self-mutilation among raw-silk winders, NOT a blanket order mutilating all Dhaka muslin artisans.",
+        "bn": "ইন্টারনেটে এটিকে প্রায়ই ‘ইংরেজরা ঢাকার সব মসলিন তাঁতির আঙুল কেটে দেয়’ এই দাবির প্রমাণ হিসেবে উদ্ধৃত করা হয়। সরাসরি ১৭৭২ সালের মূল পৃষ্ঠা দেখলে স্পষ্ট হয় এটি কাঁচা রেশম শ্রমিকদের বাধ্যতামূলক শ্রম এড়ানোর ঘটনা, সর্বজনীন মসলিন তাঁতি নিধনের নির্দেশ নয়।"
+      },
+      "missingOrWrong": {
+        "en": "Source bias check: William Bolts was a disgruntled ex-East India Company servant embroiled in bitter commercial disputes with Company directors in London. His account is vital evidence of coercion, yet scholars read it alongside independent revenue, guild, and market records.",
+        "bn": "উৎসের পক্ষপাত: উইলিয়াম বোল্টস নিজেই কোম্পানির পরিচালকদের সাথে তীব্র বাণিজ্যিক বিরোধে জড়িত ছিলেন। জবরদস্তির প্রমাণ হিসেবে বইটি গুরুত্বপূর্ণ হলেও ইতিহাসবিদেরা এটিকে অন্যান্য বাণিজ্যিক ও রাজস্ব নথির পাশাপাশি যাচাই করেন।"
+      },
+      "sourceUrl": "https://books.google.com/books?id=98lNAAAAMAAJ&pg=PA194"
     }
   ],
   "themes": [
