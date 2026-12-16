@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Free Bengal Chronicle — Zero-Dependency Static Builder (v2.0)
+   Free Bengal Chronicle, Zero-Dependency Static Builder (v2.0)
    Generates standalone HTML pages (SEO + OpenGraph + JSON-LD + PWA),
    404.html, lessons/*.html, and sitemap.xml (19 URLs).
    Usage: node scripts/build.mjs
@@ -47,15 +47,16 @@ const extraPages = [
   { file: "sources.html", page: "sources", title: "Primary Source Reading Room · Free Bengal Chronicle", desc: "Annotated historical excerpts paired side-by-side with what each author got wrong or left out." },
   { file: "themes.html", page: "themes", title: "Women, Indigenous, West Bengal, Culture & Rivers · Free Bengal Chronicle", desc: "Five deep thematic companions covering women's history, indigenous & Dalit voices, West Bengal vs. Bangladesh, script/craft, and river ecology." },
   { file: "atlas.html", page: "atlas", title: "Interactive Historical Atlas & Map Slider · Free Bengal Chronicle", desc: "Compare João de Barros (1550), James Rennell (1776), 1905 Partition, 1947 Radcliffe, 1971 Sectors SVG, and modern satellite views." },
-  { file: "people.html", page: "people", title: "Key Biographical Profiles (24) · Free Bengal Chronicle", desc: "Concise bilingual profiles of 24 major historical figures across Bengal & Bangladesh with competing legacy notes." },
-  { file: "glossary.html", page: "glossary", title: "Expanded History Glossary (50 Terms) · Free Bengal Chronicle", desc: "Searchable bilingual glossary of 50 essential Bengal & Bangladesh historical terms." },
-  { file: "timeline.html", page: "timeline", title: "Cross-Era Master Timeline (50,000 BP – 2026) · Free Bengal Chronicle", desc: "Filterable bilingual timeline unifying politics, economy, culture, river shifts, and marginalized histories across 38 milestones." },
+  { file: "people.html", page: "people", title: "Key Biographical Profiles (36) · Free Bengal Chronicle", desc: "Concise bilingual profiles of 36 major historical figures across Bengal & Bangladesh with competing legacy notes." },
+  { file: "glossary.html", page: "glossary", title: "Expanded History Glossary (64 Terms) · Free Bengal Chronicle", desc: "Searchable bilingual glossary of 64 essential Bengal & Bangladesh historical terms." },
+  { file: "timeline.html", page: "timeline", title: "Cross-Era Master Timeline (50,000 BP to 2026) · Free Bengal Chronicle", desc: "Filterable bilingual timeline unifying politics, economy, culture, river shifts, and marginalized histories across 52 milestones." },
 ];
 
 const headMeta = (title, desc, canonical, prefix, ogType = "website", jsonLd = null) => `
-  <meta name="theme-color" content="#1e4d3b" />
+  <meta name="theme-color" content="#123428" />
   <link rel="manifest" href="${prefix}manifest.webmanifest" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='6' width='20' height='20' transform='rotate(45 16 16)' fill='%231e4d3b' stroke='%239b3d26' stroke-width='3'/%3E%3Crect x='13' y='13' width='6' height='6' transform='rotate(45 16 16)' fill='%23f7f2e7'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="${prefix}assets/favicon.svg" />
+  <link rel="shortcut icon" href="${prefix}assets/favicon.svg" />
   <meta name="description" content="${esc(desc)}" />
   <meta property="og:site_name" content="Free Bengal Chronicle · মুক্ত বাংলার ইতিবৃত্ত" />
   <meta property="og:title" content="${esc(title)}" />
@@ -134,7 +135,7 @@ for (const L of LESSONS) {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>${esc(L.title.en)} · Free Bengal Chronicle / মুক্ত বাংলার ইতিবৃত্ত</title>${headMeta(`${L.title.en} — Free Bengal Chronicle`, L.subtitle.en, url, "../", "article", ld)}
+  <title>${esc(L.title.en)} · Free Bengal Chronicle / মুক্ত বাংলার ইতিবৃত্ত</title>${headMeta(`${L.title.en}, Free Bengal Chronicle`, L.subtitle.en, url, "../", "article", ld)}
 </head>
 <body data-page="lesson" data-prefix="../" data-lang="en">
   <a class="skip-link" href="#app">Skip to main content</a>

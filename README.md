@@ -1,95 +1,127 @@
-# Free Bengal Chronicle · মুক্ত বাংলার ইতিবৃত্ত
+<p align="center">
+  <img src="./assets/readme-banner.svg" alt="Free Bengal Chronicle: মুক্ত বাংলার ইতিবৃত্ত Banner" width="100%" />
+</p>
 
-An open-access, bilingual (**English + বাংলা**), multi-perspective history **teaching platform & interactive encyclopedia** on Bengal and Bangladesh — designed for curious readers, students, educators, and researchers, and built to run free and offline-ready on **GitHub Pages**.
+<p align="center">
+  <a href="https://tbahsan.github.io/FreeBengalChronicle/"><img src="https://img.shields.io/badge/Live_Site-GitHub_Pages-123428?style=for-the-badge" alt="Live Site" /></a>
+  <img src="https://img.shields.io/badge/Version-3.0-9b3d26?style=for-the-badge" alt="Version 3.0" />
+  <img src="https://img.shields.io/badge/Languages-EN_%7C_%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-1e4d3b?style=for-the-badge" alt="Languages EN and Bangla" />
+  <img src="https://img.shields.io/badge/License-MIT_%7C_CC_BY--SA_4.0-5c4e3e?style=for-the-badge" alt="Licenses" />
+</p>
 
-> *"Winners write chronicles. Evidence teaches history."*  
-> *"বিজয়ীরা ইতিহাস লেখে। প্রমাণ ইতিহাস শেখায়।"*
-
----
-
-## Core Platform Features (v2.0)
-
-- **3 Selectable Reading Modes (9/9 EN & BN Strictly Scaled):**
-  1. **Curious Reader** (`সহজ পাঠ`) — clear, story-first narrative, daily life & myth-checks.
-  2. **Narrative + Deep Dive** (`মূল গল্প + গভীর পাঠ`) — deeper context with expandable evidence & debate panels.
-  3. **University Historiography** (`বিশ্ববিদ্যালয় ইতিহাসতত্ত্ব`) — competing scholarly schools, source criticism, sampling limits, and primary citations.
-- **Bilingual Throughout:** Full **English & বাংলা** toggle across UI, roadmap, all 9 lessons, 13 primary sources, 5 thematic deep dives, 24 biographies, 50 glossary terms, 38 timeline milestones, and quizzes.
-- **Research Transparency Tools:**
-  - Exportable **APA 7 / Chicago / BibTeX** citations on every lesson (`❝ Cite`), plus GitHub's native `CITATION.cff`.
-  - **`Verified` dates** (Module `09`: `2026-12-15`, Modules `01–08`: `2026-12-01`) and collapsible **`What changed / disputed numbers`** changelogs.
-  - Inline clickable glossary tooltips (`.g-term` → popover), reading progress bar, Jump-to-Section TOC, text-size toggle (`A− / A / A+`), zoomable map/SVG lightbox (`75%–350%`), and keyboard shortcuts (`Ctrl+K` or `/` search · `?` shortcuts · `Esc` close).
-- **Offline-First PWA & SEO:** Installable via `manifest.webmanifest` + `sw.js`, custom `404.html`, `robots.txt`, OpenGraph/Twitter meta tags, JSON-LD `LearningResource` / `Course` schema, and `sitemap.xml` (`19` URLs).
+<p align="center">
+  <strong>An open-access, bilingual (English &amp; Bangla) history curriculum and research archive for Bengal &amp; Bangladesh, from c. 50,000 BP to December 2026.</strong><br/>
+  বাংলা ও বাংলাদেশের প্রমাণভিত্তিক, দ্বিভাষিক মুক্ত ইতিহাস পাঠ্যক্রম ও গবেষণা সংগ্রহশালা (খ্রিস্টপূর্ব ৫০,০০০ থেকে ডিসেম্বর ২০২৬)।
+</p>
 
 ---
 
-## Live Pages & Interactive Modules
+## Live Links & Quick Access
 
-| Page / Route | Contents |
-|---|---|
-| `index.html` (`#/`) | Broadsheet Bento landing page, 8-era Timeline Ribbon, 7-item Encyclopedia Hub, 9-module grid, 16 `#voices` cards |
-| `lessons/01–09*.html` | 9 complete bilingual 3-mode modules (`50,000 BP – 2026 CE`) |
-| `sources.html` (`#/sources`) | **Primary Source Reading Room** — 13 excerpts side-by-side with *"What was wrong / left out"* |
-| `timeline.html` (`#/timeline`) | **Cross-Era Master Timeline** — 38 filterable milestones (`Politics`, `Economy`, `Culture`, `Rivers`, `Women & Margins`) |
-| `themes.html` (`#/themes`) | **5 Under-Covered Deep Dives** — Women, Indigenous/Dalit, West Bengal & diaspora comparison table, Script/Craft/Architecture, River shifts & climate |
-| `atlas.html` (`#/atlas`) | **Interactive Historical Atlas Slider** — split-curtain & opacity-blend comparison (`1550 Barros → 1776 Rennell → 1905 → 1947 → 1971 Sectors SVG → Modern Satellite`) |
-| `people.html` (`#/people`) | **Key Biographical Profiles** — 24 standalone cards with contested-legacy notes |
-| `glossary.html` (`#/glossary`) | **Expanded Glossary** — 50 searchable bilingual terms auto-linked inside lesson prose |
-| `reference.html` | **Companion Research Library** — `239` curated resources (`149` free), `15` archival map plates, `67` Muslim historians/philosophers/Sufis, DNA & economic tables |
-| `syllabus.html` (`#/syllabus`) | **Custom Printable PDF Syllabus & Teacher's Guide Builder** |
-| `progress.html` (`#/progress`) | **Browser Study Desk & JSON Backup** (`fbc_state_v2`, auto-migrating `bhl_state_v1`) |
-| `404.html` | Custom GitHub Pages fallback index |
+- **Website:** [tbahsan.github.io/FreeBengalChronicle](https://tbahsan.github.io/FreeBengalChronicle/)
+- **Primary Source Reading Room (20 sources, paginated):** [sources.html](https://tbahsan.github.io/FreeBengalChronicle/sources.html)
+- **Interactive Map Comparison Atlas (drag, zoom &amp; pan):** [atlas.html](https://tbahsan.github.io/FreeBengalChronicle/atlas.html)
+- **Printable PDF Syllabus Builder (3 templates):** [syllabus.html](https://tbahsan.github.io/FreeBengalChronicle/syllabus.html)
+- **Study Desk &amp; JSON Backup:** [progress.html](https://tbahsan.github.io/FreeBengalChronicle/progress.html)
+- **Companion Library (239 sources, 15 maps, 67 profiles):** [reference.html](https://tbahsan.github.io/FreeBengalChronicle/reference.html)
 
 ---
 
-## Complete 9-Module Curriculum (`01–09` Live)
+## What is inside v3.0
 
-1. **01 — Deep Time, Delta Rivers & Bengali DNA** (`50,000 BP – 400 BCE`)
-2. **02 — Wari-Bateshwar, Gangaridai & Ancient Empires** (`400 BCE – 1204 CE`)
-3. **03 — Sultanate, Sufis & Mughal Wealth — Was Bengal the Richest?** (`1204 – 1757 CE`)
-4. **04 — Plassey, Diwani, Permanent Settlement & Early Revolts** (`1757 – 1857 CE`)
-5. **05 — Bengal Renaissance, 1905 Partition & 1943 Famine** (`1857 – 1947 CE`)
-6. **06 — Partition, 1952 Language Movement & 'Two Economies'** (`1947 – 1970 CE`)
-7. **07 — The Liberation War: Frontlines, Diplomacy & Memories** (`1971 CE`)
-8. **08 — Rebuilding Bangladesh: Famine, Democracy, RMG & CHT** (`1972 – 2023 CE`)
-9. **09 — July 2024, Reform Debates & LDC Deferral to 2029** (`2024 – 2026 CE`)
+| Collection | Count | Highlights |
+| :--- | ---: | :--- |
+| **Interactive Modules** | `9` | 3 reading depths (`Curious` / `Deep Dive` / `Scholarly`), 6 Quick Facts, 6 dated Key Events, Missing Angles cards, Primary Voices, Competing Viewpoints, and Quizzes |
+| **Primary Sources** | `20` | Annotated excerpts paired side-by-side with *"What was wrong / left out"*, filterable by chapter and paginated at **5 per page** |
+| **Biographical Profiles** | `36` | Concise EN/BN profiles from Atisha Dipankara and Sher Shah Suri to Taramon Bibi, Jahanara Imam, and 2026 figures, each with contested-legacy notes |
+| **Glossary Terms** | `64` | Searchable definitions that auto-link inside lesson prose for instant tap/click popovers without losing your spot |
+| **Master Timeline** | `52` | Filterable cross-era spine linking politics, economy, culture, rivers &amp; climate, and marginalized history |
+| **Deep Thematic Guides** | `5` | Women's history, Indigenous &amp; Dalit threads, West Bengal vs. Bangladesh, Scripts &amp; Crafts, and River Ecology |
+| **Companion Library** | `239` | `149` open-access resources, `15` archival maps + `3` bespoke SVG plates, and `67` historian/philosopher/Sufi entries with Bangla UI localization &amp; pagination |
 
 ---
 
-## Build, Verify & Publish to GitHub Pages
+## How to Use (ব্যবহার নির্দেশিকা)
 
-Repository: **`https://github.com/tbahsan/FreeBengalChronicle`**  
-Live URL: **`https://tbahsan.github.io/FreeBengalChronicle/`**
+### English Quick Guide
+1. **Pick Language &amp; Depth:** Use the sticky top bar to switch `EN` / `বাংলা`, toggle Parchment Light vs. Sundarbans Dark theme, and choose your reading depth (`Curious`, `Deep Dive`, or `Scholarly`).
+2. **Explore Primary Sources (`sources.html`):** Filter by chapter or search keywords; browse **5 sources per page** using the pagination controls.
+3. **Compare Historical Maps (`atlas.html`):**
+   - Pick any two plates (`1550`, `1776 Rennell`, `1905`, `1947`, `1971 Sectors SVG`, `Modern Satellite`).
+   - **Drag directly inside the map** with mouse or touch to slide the divider.
+   - Use `+` / `−` buttons or the **mouse wheel** to zoom up to `400%`. Switch to **Pan Map** (or hold `Shift` while dragging) to explore rivers and borders side by side.
+4. **Build Custom PDFs (`syllabus.html`):** Select chapters, audience, pacing, and one of **3 print templates**:
+   - **1. Broadsheet:** Heritage double-rule serif course packet.
+   - **2. Academic:** Clean teal-bordered seminar packet.
+   - **3. Worksheet:** Ink-saving monochrome classroom sheet with write-in blank answer lines.
+5. **Save Progress Privately (`progress.html`):** Reading progress, bookmarks, notes, and quiz scores live inside your browser (`localStorage`). Use **Export JSON** / **Import JSON** to back up or move across devices. No account or backend needed.
+6. **Keyboard Shortcuts:** Press `Ctrl+K` or `/` to open global offline search, `?` for shortcuts help, and `Esc` to close any modal.
+
+### বাংলায় সংক্ষিপ্ত ব্যবহারবিধি
+১. **ভাষা ও পাঠের স্তর:** উপরের বার থেকে `বাংলা` / `EN`, হালকা/গাঢ় থিম এবং `সহজ পাঠ`, `গভীর পাঠ` বা `গবেষণা` স্তর নির্বাচন করুন।
+২. **প্রাথমিক উৎসকক্ষ:** ২০টি ঐতিহাসিক দলিল প্রতি পৃষ্ঠায় ৫টি করে সাজানো হয়েছে। লেখক কী বাদ দিয়েছেন তা উদ্ধৃতির পাশেই যুক্ত আছে।
+৩. **মানচিত্র তুলনা (অ্যাটলাস):** মাউস বা আঙুল সরাসরি মানচিত্রের ভেতরে চেপে বাম-ডানে টেনে ১৭৭৬ ও আধুনিক বদ্বীপের পরিবর্তন দেখুন। `+`/`−` বোতাম বা মাউসের চাকা দিয়ে জুম করে ‘মানচিত্র সরান (Pan)’ মোডে সূক্ষ্ম নদী ও সীমান্ত দেখুন।
+৪. **প্রিন্টযোগ্য PDF পাঠ্যক্রম:** **৩টি প্রিন্ট টেমপ্লেট** (`ব্রডশিট`, `একাডেমিক`, `ওয়ার্কশিট`) থেকে পছন্দ বেছে সরাসরি A4 PDF বা HTML ডাউনলোড করুন।
+৫. **গ্রন্থাগার ও বাংলা কার্ড:** `reference.html` পৃষ্ঠায় গ্রন্থাগার (২৩৯), মানচিত্র (১৫) ও মনীষীদের (৬৭) তালিকা পেজিনেশন ও বাংলা বিভাগ-পরিচিতিসহ পাওয়া যাবে।
+৬. **ব্যক্তিগত পড়ার ডেস্ক:** কোনো লগইন ছাড়াই আপনার অগ্রগতি, কুইজ স্কোর, বুকমার্ক ও নোট ব্রাউজারে সেভ থাকে। JSON এক্সপোর্ট/ইমপোর্ট করে অন্য ডিভাইসেও নিতে পারবেন।
+
+---
+
+## Editorial Philosophy
+
+No single court chronicle, colonial ledger, official census, or economic model is treated as unquestionable gospel. Every module pairs surviving primary evidence with what it omits, and places competing interpretations side by side so readers can judge history independently.
+
+---
+
+## Local Development &amp; Verification
+
+Zero npm packages or bundlers are required. You only need Python 3 (for a local server) and Node.js 18+ (for building static HTMLs and running CI checks).
 
 ```bash
-# Build all standalone pages, JSON-LD, 404.html, and sitemap.xml (Node 18+)
+# 1. Regenerate standalone HTML pages & sitemap.xml
 node scripts/build.mjs
 
-# Run automated CI integrity gate (syntax, EN/BN scaling, local links, safety, PWA files)
+# 2. Run automated integrity checks (syntax, monotonicity, links, zero em-dashes)
 node scripts/verify.mjs
 
-# Preview locally
+# 3. Preview locally
 python3 -m http.server 8080
 ```
 
-GitHub Actions (`.github/workflows/pages.yml`) automatically runs **both `scripts/build.mjs` and `scripts/verify.mjs`** on every push to `main` before deploying to GitHub Pages.
+### Repository Structure
 
-## Key Data Files
+```text
+FreeBengalChronicle/
+├── index.html, reference.html, syllabus.html, progress.html
+├── sources.html, themes.html, atlas.html, people.html, glossary.html, timeline.html
+├── lessons/               # 9 standalone SEO-ready chapter pages (01 to 09)
+├── assets/
+│   ├── app.js             # Router, 3-template PDF builder, Study Desk, paginated Reference
+│   ├── encyclopedia-ui.js # Paginated Sources, drag/zoom Atlas, Search, Glossary popovers
+│   ├── styles.css         # Parchment/Sundarbans themes, logo animation, responsive layouts
+│   ├── favicon.svg        # Jamdani diamond SVG favicon
+│   └── readme-banner.svg  # GitHub README banner
+├── data/
+│   ├── site.js            # UI strings, Voices & caveats
+│   ├── lessons.js         # 9 deepened EN/BN lessons (Facts, Key Events, Missing Angles)
+│   ├── encyclopedia.js    # 20 sources, 5 themes, 64 terms, 36 people, 52 timeline events
+│   └── archive.js         # 239 library resources, 15 historical maps, 67 profiles
+├── maps/                  # 15 archival JPEG plates + 3 bespoke SVG plates
+├── scripts/
+│   ├── build.mjs          # Zero-dependency static builder
+│   └── verify.mjs         # Automated CI integrity & zero em-dash verifier
+└── .github/workflows/pages.yml
+```
 
-- `data/site.js` — Bilingual UI strings, 3-mode definitions, 16 homepage `#voices` cards, legacy 8-term syllabus glossary
-- `data/lessons.js` — All 9 bilingual 3-mode lessons, `shortTitle`, `lastVerified`, `changelog`, debates, quizzes, readings
-- `data/encyclopedia.js` — `13` primary sources, `5` thematic companions, `50` glossary terms, `24` biographies, `38` timeline milestones
-- `data/archive.js` — Companion `239`-entry bibliography (`149` free), `15` archival map records, `67`-entry scholarly directory
-- `assets/encyclopedia-ui.js` — Search (`Ctrl+K`/`/`), glossary tooltips, citation modal, reading bar, font-size toggle, lightbox, shortcuts (`?`), SW registration, and all 6 encyclopedia views (`sources`, `themes`, `atlas`, `people`, `glossary`, `timeline`)
+### GitHub Pages Note (SHA-256 Repositories)
 
-## Licensing
+If your GitHub repository uses SHA-256 object format, standard `actions/checkout@v4` may exit with error `128`. This repository's `.github/workflows/pages.yml` uses a native shallow `git clone --depth=1 --branch` step so Pages deploys reliably on both SHA-1 and SHA-256 repositories.
 
-- **Code (`assets/`, `scripts/`, `sw.js`, HTML templates):** **MIT License** (`LICENSE-CODE`)
-- **Original lesson text, encyclopedia prose & SVG plates (`plate-07`, `plate-08`, `plate-09`):** **CC BY-SA 4.0** (`LICENSE-CONTENT`)
-- **Historical raster map plates (`maps/*.jpg`):** Individual attributions documented in [`IMAGE_CREDITS.md`](./IMAGE_CREDITS.md).
+---
 
-## Credits & AI Disclosure
+## Credits, Licenses &amp; AI Disclosure
 
-- **Concept, Direction & Maintenance:** [Tasneem Bin Ahsan (তাছনীম বিন আহসান)](https://github.com/tbahsan)
-- **AI Disclosure:** Built with AI assistance for drafting, bilingual formatting, verification tooling, and code, under human direction and review. Please cross-check key claims against primary sources and report any error via GitHub Issues.
-
-Related open-source projects: [TariqhNama](https://github.com/tbahsan/TariqhNama) · [AkhirahArchive](https://github.com/tbahsan/AkhirahArchive)
+- **Concept, Direction &amp; Maintenance:** [Tasneem Bin Ahsan](https://github.com/tbahsan) (তাছনীম বিন আহসান)
+- **Sibling Open Projects:** [TariqhNama](https://github.com/tbahsan/TariqhNama) · [AkhirahArchive](https://github.com/tbahsan/AkhirahArchive)
+- **Licenses:** Code under **MIT** (`LICENSE-CODE`); original educational prose under **CC BY-SA 4.0** (`LICENSE-CONTENT`). Archival maps and historical credits are documented in [`IMAGE_CREDITS.md`](./IMAGE_CREDITS.md) and [`SOURCES.md`](./SOURCES.md).
+- **AI Disclosure:** Artificial intelligence assisted with drafting, bilingual formatting, and code under human direction, curation, and review. Always cross-check disputed historical facts against primary archives and open an Issue for corrections.

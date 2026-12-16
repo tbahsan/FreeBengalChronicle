@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* ============================================================
-   Free Bengal Chronicle — Automated Integrity Verifier (CI Gate)
+   Free Bengal Chronicle, Automated Integrity Verifier (CI Gate)
    Checks: JS syntax, EN/BN completeness, 9/9 EN & BN mode scaling,
    local HTML links, literal HTML doc-tag safety, sitemap count.
    Usage: node scripts/verify.mjs
@@ -99,10 +99,33 @@ ok(`Checked ${linkCount} local refs across ${htmlFiles.length} HTML files`);
 const sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 const smCount = (sm.match(/<loc>/g) || []).length;
 if (smCount < 19) fail(`Expected >=19 URLs in sitemap.xml, got ${smCount}`);
-for (const req of [".nojekyll", "manifest.webmanifest", "sw.js", "robots.txt", "CITATION.cff", "404.html", "LICENSE-CODE", "LICENSE-CONTENT"]) {
+for (const req of [".nojekyll", "manifest.webmanifest", "sw.js", "robots.txt", "CITATION.cff", "404.html", "LICENSE-CODE", "LICENSE-CONTENT", "assets/favicon.svg", "assets/readme-banner.svg"]) {
   if (!fs.existsSync(path.join(ROOT, req))) fail(`Missing required file: ${req}`);
 }
-ok(`Sitemap (${smCount} URLs) & all repo metadata/PWA files present`);
+ok(`Sitemap (${smCount} URLs) & all repo metadata/PWA/branding assets present`);
+
+// 7. Zero em-dash (\u2014) policy across all text assets
+const textExts = new Set([".html", ".js", ".mjs", ".css", ".svg", ".md"]);
+function walk(dir) {
+  const out = [];
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (entry.name === ".git" || entry.name === "node_modules") continue;
+    const full = path.join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...walk(full));
+    else if (textExts.has(path.extname(entry.name))) out.push(full);
+  }
+  return out;
+}
+let emTotal = 0;
+for (const f of walk(ROOT)) {
+  const txt = fs.readFileSync(f, "utf8");
+  const hits = (txt.match(/\u2014/g) || []).length;
+  if (hits > 0) {
+    fail(`Found ${hits} em-dash(es) in ${path.relative(ROOT, f)}`);
+    emTotal += hits;
+  }
+}
+if (emTotal === 0) ok("Zero em-dash (U+2014) policy passed across entire repository");
 
 if (failures > 0) {
   console.error(`\nVerification FAILED (${failures} issue${failures === 1 ? "" : "s"})`);

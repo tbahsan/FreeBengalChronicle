@@ -400,7 +400,7 @@ section[id], div[id] { scroll-margin-top: 74px; }
 }
 .sec-sub { color: var(--ink-2); margin: 6px 0 0; max-width: 720px; font-size: 14.6px; }
 
-/* ---------- Curriculum Grid (Split Live vs Planned — Zero Orphan Gaps) ---------- */
+/* ---------- Curriculum Grid (Split Live vs Planned, Zero Orphan Gaps) ---------- */
 .road-live-grid {
   display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px;
 }
@@ -618,7 +618,7 @@ body[data-lang="bn"] .lesson-prose p { font-size: 18px; line-height: 1.85; }
 }
 .voice-quote cite { font-size: 12.8px; font-style: normal; color: var(--muted); font-weight: 600; }
 
-/* Conflict Check — Double-Ruled Editorial Spread */
+/* Conflict Check, Double-Ruled Editorial Spread */
 .conflict-box {
   margin: 30px 0; background: var(--card); border-radius: var(--radius);
   border-top: 3px double var(--line); border-bottom: 3px double var(--line);
@@ -773,7 +773,7 @@ details.deep-dive .dd-body { padding: 14px 18px 16px; font-size: 14.5px; color: 
 .map-card h4 { margin: 4px 0; font-size: 17px; }
 .map-card p { margin: 0; font-size: 12.8px; color: var(--ink-2); }
 
-/* ---------- Footer — Archival Broadsheet Colophon ---------- */
+/* ---------- Footer, Archival Broadsheet Colophon ---------- */
 .site-foot {
   margin-top: 44px; background: var(--bg-2);
   border-top: 3px double var(--line);
@@ -1567,3 +1567,306 @@ body[data-lang="bn"] .foot-mission { hyphens: none; line-height: 1.72; }
   .tl-dot { display: none; }
 }
 
+
+/* =====================================================================
+   v3.0 Upgrades: Logo Spin, Pagination, Atlas Drag/Zoom,
+   3 Print Templates, Simplified Desk, Explore Cards & Lesson Depth
+   ===================================================================== */
+
+/* 1. Gentle spinning animation on .diamond-mark logo */
+@keyframes diamondSlowSpin {
+  0% { transform: rotate(45deg); }
+  100% { transform: rotate(405deg); }
+}
+.diamond-mark {
+  animation: diamondSlowSpin 22s linear infinite;
+  transform-origin: center center;
+  will-change: transform;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--terra-solid) 30%, transparent);
+}
+.brand:hover .diamond-mark,
+.foot-brand:hover .diamond-mark {
+  animation-duration: 3.5s;
+}
+.diamond-mark i {
+  border-radius: 1px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .diamond-mark { animation: none; transform: rotate(45deg); }
+}
+
+/* 2. Pagination controls (Sources & Reference) */
+.pager-meta-row {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap; margin: 14px 0 16px;
+}
+.pager {
+  display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap;
+}
+.pager-nums { display: inline-flex; align-items: center; gap: 4px; }
+.pager-btn, .pager-num {
+  border: 1.5px solid var(--line-soft);
+  background: var(--card); color: var(--ink);
+  font-size: 12.2px; font-weight: 700;
+  padding: 5px 11px; border-radius: var(--radius);
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+}
+.pager-num { min-width: 32px; padding: 5px 8px; text-align: center; }
+.pager-btn:hover:not(:disabled), .pager-num:hover:not(.active) {
+  border-color: var(--terra); color: var(--terra);
+}
+.pager-num.active {
+  background: var(--green); border-color: var(--green); color: #fff;
+}
+.pager-btn:disabled { opacity: 0.42; cursor: not-allowed; }
+.pager-gap { font-size: 12px; color: var(--muted); padding: 0 4px; }
+
+/* 3. Interactive Atlas Drag/Zoom/Pan Stage */
+.atlas-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  flex-wrap: wrap; margin: 10px 0 12px;
+}
+.atlas-zoom-bar {
+  display: inline-flex; align-items: center; gap: 4px;
+  border: 1.5px solid var(--line-soft); border-radius: var(--radius);
+  background: var(--card); padding: 2px;
+}
+.atlas-zoom-bar button {
+  border: 0; background: transparent; color: var(--ink);
+  font-size: 13px; font-weight: 800; padding: 4px 10px; border-radius: calc(var(--radius) - 2px);
+}
+.atlas-zoom-bar button:hover { background: var(--bg-2); color: var(--terra); }
+.atlas-zoom-bar span {
+  font-size: 12px; font-weight: 700; min-width: 44px; text-align: center; color: var(--muted);
+}
+.atlas-stage {
+  position: relative; width: 100%; overflow: hidden;
+  border: 2px solid var(--line); border-radius: var(--radius);
+  background: #141715;
+  touch-action: none; user-select: none;
+  aspect-ratio: 16 / 10; min-height: 360px; max-height: 70vh;
+}
+.atlas-stage.is-slide { cursor: ew-resize; }
+.atlas-stage.is-pan { cursor: grab; }
+.atlas-stage.is-pan:active { cursor: grabbing; }
+.atlas-viewport {
+  position: absolute; inset: 0;
+  transform-origin: center center;
+  will-change: transform;
+}
+.atlas-viewport .atlas-img {
+  width: 100%; height: 100%; object-fit: contain; display: block;
+  pointer-events: none; user-select: none;
+}
+.atlas-viewport .atlas-overlay {
+  position: absolute; inset: 0;
+}
+.atlas-line {
+  position: absolute; top: 0; bottom: 0; width: 3px; margin-left: -1.5px;
+  background: #f7f2e7; box-shadow: 0 0 8px rgba(0, 0, 0, 0.7);
+  z-index: 6; cursor: ew-resize; display: flex; align-items: center; justify-content: center;
+}
+.atlas-handle {
+  flex: 0 0 38px; min-width: 38px; width: 38px; height: 38px; border-radius: 999px;
+  background: var(--terra-solid); color: #fff; border: 2.5px solid #f7f2e7;
+  display: grid; place-items: center; font-size: 15px; font-weight: 800;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  pointer-events: auto;
+}
+.atlas-corner {
+  position: absolute; top: 10px; z-index: 5;
+  padding: 4px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700;
+  background: rgba(15, 22, 18, 0.76); color: #f7f2e7;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  pointer-events: none; max-width: 44%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.atlas-corner-l { left: 10px; }
+.atlas-corner-r { right: 10px; }
+
+/* 4. Syllabus 3 Print Templates */
+.tpl-picker {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+}
+.tpl-opt {
+  text-align: left; padding: 8px 8px;
+  border: 1.5px solid var(--line-soft); border-radius: var(--radius);
+  background: var(--bg); color: var(--ink);
+  transition: border-color 0.14s, background 0.14s;
+}
+.tpl-opt strong { display: block; font-size: 11.4px; line-height: 1.2; }
+.tpl-opt small { display: block; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.tpl-opt:hover { border-color: var(--terra); }
+.tpl-opt.active {
+  border-color: var(--green); background: var(--green-soft);
+}
+[data-theme="dark"] .tpl-opt.active { border-color: #7ce2d4; }
+
+.syl-paper.tpl-academic {
+  font-family: "Inter", "Hind Siliguri", system-ui, sans-serif;
+  border: 1.5px solid #164e44;
+}
+.syl-paper.tpl-academic .syl-cover {
+  border-top: 6px solid #123428; border-bottom: 1.5px solid #9db8ae;
+  background: #f3f7f5; padding: 22px 18px;
+}
+.syl-paper.tpl-academic .syl-cover-kicker,
+.syl-paper.tpl-academic .syl-mod-kicker { color: #123428; }
+.syl-paper.tpl-academic .syl-mod { border-top: 1.5px solid #a7c2b7; }
+.syl-paper.tpl-academic .syl-bq,
+.syl-paper.tpl-academic .syl-method { background: #ecf4f1; border-left: 4px solid #123428; }
+.syl-paper.tpl-academic .syl-voice { background: #f6faf8; border-left: 3px solid #2e7b68; }
+
+.syl-paper.tpl-worksheet {
+  font-family: system-ui, "Noto Sans Bengali", sans-serif;
+  border: 1.5px solid #222; color: #111;
+}
+.syl-paper.tpl-worksheet .syl-cover {
+  border: 2px solid #111; background: #fff; page-break-after: auto;
+}
+.syl-paper.tpl-worksheet .syl-cover-kicker,
+.syl-paper.tpl-worksheet .syl-mod-kicker { color: #111; }
+.syl-paper.tpl-worksheet .syl-bq,
+.syl-paper.tpl-worksheet .syl-method,
+.syl-paper.tpl-worksheet .syl-voice,
+.syl-paper.tpl-worksheet .syl-teacher {
+  background: #fff; border: 1px solid #444; border-left: 3px solid #111;
+}
+.syl-write-lines { margin-top: 6px; font-size: 11px; color: #333; }
+.syl-write-lines i { display: block; height: 22px; border-bottom: 1px dotted #666; }
+
+/* 5. Simplified Study Desk */
+.desk-stats-clean {
+  gap: 10px;
+}
+.desk-row-clean .desk-row-main { gap: 4px; }
+.desk-mini-bar {
+  height: 5px; width: 100%; max-width: 240px; border-radius: 999px;
+  background: var(--bg-2); overflow: hidden; margin: 4px 0 3px;
+}
+.desk-mini-bar span {
+  display: block; height: 100%; background: var(--green); border-radius: 999px;
+}
+.desk-danger-details {
+  margin-top: 14px; padding-top: 10px; border-top: 1px dashed var(--line-soft);
+}
+.desk-danger-details summary {
+  cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted);
+}
+.desk-danger-details summary:hover { color: var(--terra); }
+
+/* 6. Promoted Explore & Tools Cards Band */
+.explore-band {
+  margin: 26px 0 8px;
+  padding: 18px 20px;
+  background: var(--card);
+  border: 1.5px solid var(--line-soft);
+  border-top: 3px solid var(--green);
+  border-radius: var(--radius);
+}
+.explore-band-head {
+  display: flex; align-items: baseline; justify-content: space-between; gap: 10px;
+  flex-wrap: wrap; margin-bottom: 14px;
+}
+.explore-band-head strong {
+  font-family: "Newsreader", "Noto Serif Bengali", Georgia, serif;
+  font-size: 19px; color: var(--ink);
+}
+.explore-band-head span {
+  font-size: 12.6px; color: var(--muted);
+}
+.explore-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  gap: 10px;
+}
+.explore-card {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 11px 12px;
+  background: var(--bg);
+  border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius);
+  color: var(--ink) !important; text-decoration: none !important;
+  text-align: left;
+  transition: transform 0.14s, border-color 0.14s, background 0.14s;
+}
+.explore-card-btn { width: 100%; cursor: pointer; }
+.explore-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--terra);
+  background: var(--bg-2);
+}
+.ec-ico {
+  width: 30px; height: 30px; border-radius: 6px;
+  background: var(--green-soft); color: var(--green);
+  display: grid; place-items: center; font-size: 14px; font-weight: 800; flex-shrink: 0;
+}
+[data-theme="dark"] .ec-ico { color: #7ce2d4; }
+.explore-card strong { display: block; font-size: 13px; line-height: 1.25; }
+.explore-card small { display: block; font-size: 11.4px; color: var(--muted); margin-top: 2px; line-height: 1.3; }
+
+/* 7. Deepened Lesson Key Dates & Missing Angles + Localized Archive Note */
+.lesson-events-box, .lesson-angles-box {
+  margin: 22px 0; padding: 18px 20px;
+  background: var(--card); border: 1.5px solid var(--line-soft);
+  border-radius: var(--radius);
+}
+.lesson-events-box { border-left: 4px solid var(--green); }
+.lesson-angles-box { border-left: 4px solid var(--terra-solid); background: var(--bg-2); }
+.lesson-events-box h3, .lesson-angles-box h3 { margin: 0 0 12px; font-size: 18px; }
+.lesson-events-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px;
+}
+.lev-item {
+  padding: 10px 12px; background: var(--bg);
+  border: 1px solid var(--line-soft); border-radius: 6px;
+}
+.lev-date {
+  display: inline-block; font-size: 11px; font-weight: 800;
+  color: var(--terra); margin-bottom: 4px;
+}
+.lev-item p { margin: 0; font-size: 13px; line-height: 1.42; color: var(--ink-2); }
+.lesson-angles-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px;
+}
+.lang-card {
+  padding: 12px 14px; background: var(--card);
+  border: 1px solid var(--line-soft); border-radius: 6px;
+}
+.lang-card h4 { margin: 0 0 5px; font-size: 15px; color: var(--green); }
+[data-theme="dark"] .lang-card h4 { color: #7ce2d4; }
+.lang-card p { margin: 0; font-size: 13.2px; line-height: 1.5; color: var(--ink-2); }
+
+.bn-archive-note {
+  margin-bottom: 12px; padding: 9px 14px;
+  border-left: 3px solid var(--green);
+  background: var(--green-soft); color: var(--ink);
+  font-size: 12.8px; border-radius: 0 var(--radius) var(--radius) 0;
+}
+.res-bn-note {
+  font-size: 11.4px; font-weight: 700; color: var(--green);
+  margin: 2px 0 6px;
+}
+[data-theme="dark"] .res-bn-note { color: #7ce2d4; }
+
+.empty-note {
+  padding: 28px; text-align: center; color: var(--muted);
+  border: 1.5px dashed var(--line-soft); border-radius: var(--radius);
+}
+
+@media (max-width: 680px) {
+  .tpl-picker { grid-template-columns: 1fr; }
+  .explore-cards { grid-template-columns: 1fr 1fr; }
+  .atlas-stage { aspect-ratio: 4 / 3; min-height: 260px; }
+}
+@media (max-width: 440px) {
+  .explore-cards { grid-template-columns: 1fr; }
+}
+@media print {
+  .explore-band, .pager, .atlas-toolbar { display: none !important; }
+}
+.res-bn-desc { font-size: 13px; line-height: 1.55; color: var(--ink-2); margin: 4px 0 6px; }
+.res-en-more { margin: 4px 0 10px; font-size: 12px; color: var(--muted); }
+.res-en-more summary { cursor: pointer; font-weight: 700; color: var(--green); }
+[data-theme="dark"] .res-en-more summary { color: #7ce2d4; }
+.res-en-more p { margin: 6px 0 0; font-size: 12.2px; color: var(--muted); padding-left: 8px; border-left: 2px solid var(--line-soft); }

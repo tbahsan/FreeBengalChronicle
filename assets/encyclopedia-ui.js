@@ -44,6 +44,36 @@
     return progBarEl;
   }
 
+  function renderExploreStrip(state, esc, prefix) {
+    const bn = state.lang === "bn";
+    const p = prefix || "./";
+    const enc = window.ENCYCLOPEDIA || {};
+    const psN = (enc.primarySources || []).length || 20;
+    const tlN = (enc.timeline || []).length || 52;
+    const ppN = (enc.people || []).length || 36;
+    const glN = (enc.glossary || []).length || 64;
+    const cards = [
+      { href: `${p}index.html#/sources`, icon: "❝", t: bn ? `মূল উৎসকক্ষ (${psN})` : `Primary Sources (${psN})`, d: bn ? "প্রতি পৃষ্ঠায় ৫টি ও সমালোচনা" : "Paginated excerpts & caveats" },
+      { href: `${p}index.html#/atlas`, icon: "◧", t: bn ? "মানচিত্র তুলনা (অ্যাটলাস)" : "Atlas Map Slider", d: bn ? "ড্র্যাগ, জুম ও প্যান করুন" : "Drag, zoom & pan plates" },
+      { href: `${p}index.html#/timeline`, icon: "⎯", t: bn ? `কালরেখা (${tlN})` : `Master Timeline (${tlN})`, d: bn ? "৫০,০০০ পূর্বে থেকে ২০২৬" : "50k BP to 2026 CE" },
+      { href: `${p}index.html#/themes`, icon: "◈", t: bn ? "বিশেষ অধ্যায় (৫)" : "Deep Themes (5)", d: bn ? "নারী · আদিবাসী · নদী" : "Women · Indigenous · WB" },
+      { href: `${p}index.html#/people`, icon: "◉", t: bn ? `ব্যক্তিত্ব (${ppN})` : `Biographies (${ppN})`, d: bn ? "মূল্যায়ন ও বিতর্কসহ" : "Profiles & debates" },
+      { href: `${p}index.html#/glossary`, icon: "Aa", t: bn ? `পরিভাষা (${glN})` : `Glossary (${glN})`, d: bn ? "খোঁজার সুবিধা ও ব্যাখ্যা" : "Searchable definitions" },
+      { href: `${p}index.html#/syllabus`, icon: "⎙", t: bn ? "PDF পাঠ্যক্রম ও গাইড" : "PDF Syllabus Builder", d: bn ? "৩টি প্রিন্ট টেমপ্লেট" : "3 print templates" },
+      { href: `${p}index.html#/progress`, icon: "▦", t: bn ? "পড়ার ডেস্ক ও ব্যাকআপ" : "Study Desk & Backup", d: bn ? "নোট, স্কোর ও JSON" : "Notes, scores & JSON" },
+      { href: `${p}reference.html`, icon: "▤", t: bn ? "গ্রন্থাগার ও মানচিত্র" : "Library & Maps", d: bn ? "বাংলা-সমর্থিত কার্ড ও পেজিং" : "Paginated 239 sources" }
+    ];
+    return `<section class="explore-band" aria-label="${bn ? "অন্বেষণ ও টুলস" : "Explore and tools"}">
+      <div class="explore-band-head">
+        <strong>${bn ? "আরও অন্বেষণ ও কার্যকরী টুলস" : "Explore More & Research Tools"}</strong>
+        <span>${bn ? "এক ক্লিকেই মূল উৎস, মানচিত্র তুলনা, কালরেখা ও PDF পাঠ্যক্রমে যান" : "Jump directly into primary sources, map comparison, timelines & PDF builders"}</span>
+      </div>
+      <div class="explore-cards">
+        ${cards.map((c) => `<a class="explore-card" href="${c.href}"><span class="ec-ico" aria-hidden="true">${c.icon}</span><div><strong>${esc(c.t)}</strong><small>${esc(c.d)}</small></div></a>`).join("")}
+      </div>
+    </section>`;
+  }
+
   /* ---------- 2. Inline Glossary Auto-Linker + Tooltip Popover ---------- */
   function closePopover() {
     if (activePopover) {
@@ -64,7 +94,7 @@
         <button type="button" class="g-pop-x" aria-label="Close">×</button>
       </div>
       <p>${esc(t(termObj.def))}</p>
-      <a href="#/glossary" class="g-pop-link">${bn ? "সব ৫০টি পরিভাষা দেখুন →" : "Browse all 50 glossary terms →"}</a>`;
+      <a href="#/glossary" class="g-pop-link">${bn ? `সব ${(window.ENCYCLOPEDIA?.glossary||[]).length}টি পরিভাষা দেখুন →` : `Browse all ${(window.ENCYCLOPEDIA?.glossary||[]).length} glossary terms →`}</a>`;
     document.body.appendChild(pop);
     activePopover = pop;
 
@@ -191,7 +221,7 @@
         const sel = window.getSelection();
         sel.removeAllRanges();
         sel.addRange(range);
-        showToast(bn ? "টেক্সট নির্বাচন করা হয়েছে — Ctrl+C চাপুন" : "Selected — press Ctrl+C");
+        showToast(bn ? "টেক্সট নির্বাচন করা হয়েছে, Ctrl+C চাপুন" : "Selected, press Ctrl+C");
       }
     });
     $("#citeCloseBtn").addEventListener("click", () => back.remove());
@@ -213,7 +243,7 @@
 
     // Assign section IDs cleanly for TOC jumping
     const daily = $(".daily-box", shell);
-    const voice = $(".voice-box", shell);
+    const voice = $(".voice-box, .voice-quote", shell);
     const conflict = $(".conflict-sec, .conflicts-wrap", shell) || [...shell.querySelectorAll("section")].find((s) => /Competing|বিতর্ক|দৃষ্টিভঙ্গি/.test(s.textContent));
     const deepBox = $(".deep-dive-box", shell);
     const quizBox = $(".quiz-box", shell);
@@ -236,10 +266,10 @@
     const curMins = Math.max(2, Math.round(curWords / 180));
     const modeLabel =
       state.mode === "curious"
-        ? bn ? "সহজ পাঠ — গল্পভিত্তিক ভূমিকা" : "Curious Reader — story-first overview"
+        ? bn ? "সহজ পাঠ, গল্পভিত্তিক ভূমিকা" : "Curious Reader, story-first overview"
         : state.mode === "deepdive"
-        ? bn ? "গভীর পাঠ — কারণ, সমাজ ও প্রমাণ" : "Deep Dive — causes, marginalized threads & evidence"
-        : bn ? "গবেষণা — ইতিহাসতত্ত্ব, সূত্র-পক্ষপাত ও বিতর্ক" : "Scholarly — historiography, provenance & disputes";
+        ? bn ? "গভীর পাঠ, কারণ, সমাজ ও প্রমাণ" : "Deep Dive, causes, marginalized threads & evidence"
+        : bn ? "গবেষণা, ইতিহাসতত্ত্ব, সূত্র-পক্ষপাত ও বিতর্ক" : "Scholarly, historiography, provenance & disputes";
 
     const bar = document.createElement("div");
     bar.className = "lesson-meta-bar";
@@ -304,6 +334,36 @@
     // Inline glossary tooltips inside lesson prose
     if (prose) linkGlossaryInProse(prose, state, t, esc);
 
+    // Deepened v3.0 Key Events Timeline & Missing Angles inside every lesson
+    if (Array.isArray(L.keyEvents) && L.keyEvents.length && !$(".lesson-events-box", shell)) {
+      const evBox = document.createElement("section");
+      evBox.className = "lesson-events-box";
+      evBox.id = "sec-events";
+      evBox.innerHTML = `
+        <h3>${bn ? "গুরুত্বপূর্ণ তারিখ ও ঘটনাপ্রবাহ" : "Key Dates & Milestones"}</h3>
+        <div class="lesson-events-grid">
+          ${L.keyEvents.map((ev) => `<div class="lev-item"><span class="lev-date">${esc(ev.d)}</span><p>${esc(t(ev.t))}</p></div>`).join("")}
+        </div>`;
+      if (daily && daily.parentElement) daily.parentElement.insertBefore(evBox, daily);
+    }
+    if (Array.isArray(L.missingAngles) && L.missingAngles.length && !$(".lesson-angles-box", shell)) {
+      const angBox = document.createElement("section");
+      angBox.className = "lesson-angles-box";
+      angBox.id = "sec-angles";
+      angBox.innerHTML = `
+        <h3>${bn ? "প্রচলিত পাঠ্যবইয়ে যা প্রায়ই বাদ পড়ে" : "Often Missed in Standard Textbooks"}</h3>
+        <div class="lesson-angles-grid">
+          ${L.missingAngles.map((a) => `<article class="lang-card"><h4>${esc(t(a.h))}</h4><p>${esc(t(a.b))}</p></article>`).join("")}
+        </div>`;
+      if (voice && voice.parentElement) voice.parentElement.insertBefore(angBox, voice.nextSibling);
+    }
+    const footEl = $(".lesson-foot", shell);
+    if (footEl && !$(".explore-band", shell)) {
+      const wrap = document.createElement("div");
+      wrap.innerHTML = renderExploreStrip(state, esc, prefix);
+      if (wrap.firstElementChild) footEl.parentElement.insertBefore(wrap.firstElementChild, footEl.nextSibling);
+    }
+
     // Research Transparency: "What changed / disputed numbers" drawer before footer
     const foot = $(".lesson-foot", shell);
     if (foot && Array.isArray(L.changelog) && L.changelog.length > 0 && !$(".changelog-box", shell)) {
@@ -329,7 +389,7 @@
     if (str.length <= max) return str;
     const cut = str.slice(0, max);
     const idx = cut.lastIndexOf(" ");
-    return (idx > 48 ? cut.slice(0, idx) : cut).replace(/[.,;:—-]+$/, "") + "…";
+    return (idx > 48 ? cut.slice(0, idx) : cut).replace(/[.,;:, -]+$/, "") + "…";
   };
 
   /* ---------- 5. Zoomable Map Lightbox ---------- */
@@ -394,7 +454,7 @@
         out.push({
           type: "Primary Source",
           title: `${t(ps.author)} (${ps.era})`,
-          sub: `${t(ps.work)} — ${trimWords(t(ps.missingOrWrong), 108)}`,
+          sub: `${t(ps.work)}, ${trimWords(t(ps.missingOrWrong), 108)}`,
           href: `#/sources`
         });
       });
@@ -402,7 +462,7 @@
         out.push({
           type: "Biography",
           title: `${t(pp.name)} (${pp.dates})`,
-          sub: `${t(pp.role)} — ${trimWords(t(pp.bio), 108)}`,
+          sub: `${t(pp.role)}, ${trimWords(t(pp.bio), 108)}`,
           href: `#/people`
         });
       });
@@ -436,7 +496,7 @@
         out.push({
           type: r.free ? "Open Source" : "Library",
           title: r.t,
-          sub: `${r.a || ""} ${r.y || ""} — ${trimWords(r.d || "", 108)}`,
+          sub: `${r.a || ""} ${r.y || ""}, ${trimWords(r.d || "", 108)}`,
           href: r.u,
           ext: true
         });
@@ -509,25 +569,54 @@
   function renderSources(app, { state, t, esc }) {
     const bn = state.lang === "bn";
     const items = (window.ENCYCLOPEDIA && window.ENCYCLOPEDIA.primarySources) || [];
-    app.innerHTML = `
-      <div class="wrap enc-wrap">
-        <div class="sec-head" style="margin-top:6px;">
-          <div>
-            <span class="sec-kicker">${bn ? "পাঠ্যকক্ষ · মূল দলিল" : "On-Site Reading Room · Primary Texts"}</span>
-            <h1>${bn ? "প্রাথমিক উৎস ও সমালোচনা পাঠকক্ষ" : "Primary Source Reading Room"}</h1>
-            <p class="sec-sub">${bn ? "প্রতিটি উদ্ধৃতি বা মূল সারসংক্ষেপের পাশে লেখা আছে ‘লেখক কী বাদ দিয়েছেন বা কোথায় পক্ষপাত ছিল’—যাতে শিক্ষার্থীরা কোনো একক সূত্রকে অন্ধভাবে না ধরে।" : "Every passage sits side-by-side with “What this author got wrong / left out” — teaching readers to interrogate primary records instead of treating them as neutral truth."}</p>
-          </div>
-          <a class="btn btn-sm btn-ghost" href="#/">${bn ? "← হোমে ফিরুন" : "← Back Home"}</a>
-        </div>
-        <div class="ps-list">
-          ${items
-            .map(
-              (ps) => `
-            <article class="ps-card">
+    const lessons = window.LESSONS || [];
+    const PER_PAGE = 5;
+    let page = 1;
+    let modFilter = "all";
+    let query = "";
+
+    const eraOpts = [...new Set(items.map((x) => (x.module || "").slice(0, 2)).filter(Boolean))].sort();
+    const resolveMod = (m) => lessons.find((l) => l.slug === m || l.num === m);
+
+    const paint = () => {
+      const q = query.trim().toLowerCase();
+      const filtered = items.filter((ps) => {
+        if (modFilter !== "all" && (ps.module || "").slice(0, 2) !== modFilter) return false;
+        if (!q) return true;
+        return `${ps.era} ${ps.author.en} ${ps.author.bn} ${ps.work.en} ${ps.work.bn} ${ps.excerpt.en} ${ps.excerpt.bn} ${ps.missingOrWrong.en} ${ps.missingOrWrong.bn}`.toLowerCase().includes(q);
+      });
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
+      if (page > totalPages) page = totalPages;
+      const start = (page - 1) * PER_PAGE;
+      const slice = filtered.slice(start, start + PER_PAGE);
+
+      const pagerHTML = totalPages > 1
+        ? `<div class="pager" role="navigation" aria-label="${bn ? "পৃষ্ঠা পরিবর্তন" : "Pagination"}">
+            <button type="button" class="pager-btn" data-pg="${page - 1}" ${page <= 1 ? "disabled" : ""}>${bn ? "← পূর্ববর্তী" : "← Prev"}</button>
+            <div class="pager-nums">
+              ${Array.from({ length: totalPages }, (_, i) => i + 1).map((n) => `<button type="button" class="pager-num ${n === page ? "active" : ""}" data-pg="${n}" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`).join("")}
+            </div>
+            <button type="button" class="pager-btn" data-pg="${page + 1}" ${page >= totalPages ? "disabled" : ""}>${bn ? "পরবর্তী →" : "Next →"}</button>
+          </div>`
+        : "";
+
+      $("#psCount").textContent = filtered.length
+        ? (bn
+            ? `মোট ${filtered.length}টি উৎসের মধ্যে ${start + 1} থেকে ${Math.min(start + PER_PAGE, filtered.length)} নম্বর দেখানো হচ্ছে (পৃষ্ঠা ${page}/${totalPages})`
+            : `Showing ${start + 1} to ${Math.min(start + PER_PAGE, filtered.length)} of ${filtered.length} primary sources (Page ${page} of ${totalPages})`)
+        : (bn ? "কোনো উৎস পাওয়া যায়নি।" : "No matching primary sources.");
+
+      $("#psTopPager").innerHTML = pagerHTML;
+      $("#psBottomPager").innerHTML = pagerHTML;
+      $("#psList").innerHTML = slice.length
+        ? slice.map((ps) => {
+            const mod = resolveMod(ps.module);
+            const href = mod ? `#/lesson/${esc(mod.slug)}` : "#/timeline";
+            return `<article class="ps-card">
               <div class="ps-meta">
                 <span class="badge badge-live">${esc(ps.era)}</span>
                 <span>${esc(t(ps.excerptType))}</span>
-                <a href="#/lesson/${esc(ps.module)}">${bn ? "সংশ্লিষ্ট অধ্যায় →" : "Related chapter →"}</a>
+                <a href="${href}">${mod ? (bn ? `অধ্যায় ${esc(mod.num)} →` : `Module ${esc(mod.num)} →`) : (bn ? "কালরেখা →" : "Timeline →")}</a>
               </div>
               <h3>${esc(t(ps.author))}</h3>
               <div class="ps-work">${esc(t(ps.work))}</div>
@@ -545,11 +634,53 @@
               <div class="ps-foot">
                 <a href="${esc(ps.sourceUrl)}" target="_blank" rel="noopener">${bn ? "মূল / আর্কাইভ সূত্র ↗" : "Archive / Source ↗"}</a>
               </div>
-            </article>`
-            )
-            .join("")}
+            </article>`;
+          }).join("")
+        : `<div class="empty-note">${bn ? "আপনার অনুসন্ধানের সাথে কোনো উৎস মেলেনি।" : "No sources match this filter."}</div>`;
+
+      app.querySelectorAll("[data-pg]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const nextP = Number(btn.dataset.pg);
+          if (nextP < 1 || nextP > totalPages || nextP === page) return;
+          page = nextP;
+          paint();
+          $("#psCount").scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
+    };
+
+    app.innerHTML = `
+      <div class="wrap enc-wrap">
+        <div class="sec-head" style="margin-top:6px;">
+          <div>
+            <span class="sec-kicker">${bn ? `পাঠ্যকক্ষ · ${items.length}টি মূল দলিল (প্রতি পৃষ্ঠায় ৫টি)` : `On-Site Reading Room · ${items.length} Primary Texts (5 per page)`}</span>
+            <h1>${bn ? "প্রাথমিক উৎস ও সমালোচনা পাঠকক্ষ" : "Primary Source Reading Room"}</h1>
+            <p class="sec-sub">${bn ? "প্রতিটি উদ্ধৃতি বা মূল সারসংক্ষেপের পাশে লেখা আছে ‘লেখক কী বাদ দিয়েছেন বা কোথায় পক্ষপাত ছিল’ যাতে শিক্ষার্থীরা কোনো একক সূত্রকে অন্ধভাবে না ধরে।" : "Every passage sits side-by-side with 'What this author got wrong / left out', teaching readers to interrogate primary records instead of treating them as neutral truth."}</p>
+          </div>
+          <a class="btn btn-sm btn-ghost" href="#/">${bn ? "← হোমে ফিরুন" : "← Back Home"}</a>
         </div>
+        <div class="filter-bar">
+          <input type="search" id="psSearch" placeholder="${bn ? "লেখক, সাল বা দলিল খুঁজুন (যেমন: মহাস্থান, রবীন্দ্রনাথ, ১৯৪০)..." : "Search author, year, or topic (e.g. Mahasthan, Tagore, 1940)..."}" />
+          <select id="psModFilter" aria-label="${bn ? "অধ্যায় অনুযায়ী বাছাই" : "Filter by module"}">
+            <option value="all">${bn ? "সব অধ্যায়" : "All chapters"}</option>
+            ${eraOpts.map((num) => {
+              const l = lessons.find((x) => x.num === num);
+              return `<option value="${num}">${l ? `${num}. ${esc(t(l.shortTitle || l.title))}` : `Module ${num}`}</option>`;
+            }).join("")}
+          </select>
+        </div>
+        <div class="pager-meta-row">
+          <p class="lib-count" id="psCount" style="margin:0;"></p>
+          <div id="psTopPager"></div>
+        </div>
+        <div class="ps-list" id="psList"></div>
+        <div id="psBottomPager" style="margin-top:20px;"></div>
+        ${renderExploreStrip(state, esc, "./")}
       </div>`;
+
+    $("#psSearch").addEventListener("input", (e) => { query = e.target.value; page = 1; paint(); });
+    $("#psModFilter").addEventListener("change", (e) => { modFilter = e.target.value; page = 1; paint(); });
+    paint();
   }
 
   function renderThemes(app, { state, t, esc, sub }) {
@@ -565,7 +696,7 @@
             <div>
               <span class="sec-kicker">${bn ? "তুলনামূলক ও প্রান্তিক ধারা" : "Cross-Era Companions · 5 Deep Dives"}</span>
               <h1>${bn ? "নারী, আদিবাসী, পশ্চিমবঙ্গ, সংস্কৃতি ও নদী" : "Under-Covered Threads & Comparative Bengal"}</h1>
-              <p class="sec-sub">${bn ? "রাজনৈতিক পাঠ্যবইয়ে প্রায়ই বাদ পড়া পাঁচটি মূল ধারা—এক জায়গায়, সম্পূর্ণ দ্বিভাষিক ও প্রমাণভিত্তিক।" : "Five essential threads often sidelined in textbook chronicles — kept directly on-site in both English and Bangla."}</p>
+              <p class="sec-sub">${bn ? "রাজনৈতিক পাঠ্যবইয়ে প্রায়ই বাদ পড়া পাঁচটি মূল ধারা, এক জায়গায়, সম্পূর্ণ দ্বিভাষিক ও প্রমাণভিত্তিক।" : "Five essential threads often sidelined in textbook chronicles, kept directly on-site in both English and Bangla."}</p>
             </div>
             <a class="btn btn-sm btn-ghost" href="#/">${bn ? "← হোমে ফিরুন" : "← Back Home"}</a>
           </div>
@@ -622,6 +753,7 @@
             </div>
             <div class="v-caveat" style="margin-top:18px;">${esc(t(th.caveat))}</div>
           </article>
+          ${renderExploreStrip(state, esc, "./")}
         </div>`;
 
       app.querySelectorAll("[data-th]").forEach((b) =>
@@ -638,18 +770,22 @@
     const bn = state.lang === "bn";
     const p = prefix || "./";
     const plates = [
-      { id: "1550", label: bn ? "১৫৫০ — জোয়াও ডি ব্যারোস" : "1550 — João de Barros", src: `${p}maps/08-joao-de-barros-bengal-1550.jpg` },
-      { id: "1776", label: bn ? "১৭৭৬ — জেমস রেনেল (পুরনো ব্রহ্মপুত্র!)" : "1776 — James Rennell (Old Brahmaputra)", src: `${p}maps/10-james-rennell-bengal-bihar-1776.jpg` },
-      { id: "1905", label: bn ? "১৯০৫ — বঙ্গভঙ্গ মানচিত্র" : "1905 — First Partition of Bengal", src: `${p}maps/12-partition-of-bengal-1905.jpg` },
-      { id: "1947", label: bn ? "১৯৪৭ — র‍্যাডক্লিফ লাইন" : "1947 — Radcliffe Line Partition", src: `${p}maps/13-radcliffe-line-partition-1947.jpg` },
-      { id: "1971", label: bn ? "১৯৭১ — ১১টি সেক্টর (SVG)" : "1971 — 11 Liberation War Sectors (SVG)", src: `${p}maps/plate-07-1971-sectors.svg` },
-      { id: "modern", label: bn ? "আধুনিক — স্যাটেলাইট বদ্বীপ" : "Modern — Ganges Delta Satellite", src: `${p}maps/15-ganges-delta-satellite-modern.jpg` }
+      { id: "1550", label: bn ? "১৫৫০: জোয়াও ডি ব্যারোস" : "1550: Joao de Barros", src: `${p}maps/08-joao-de-barros-bengal-1550.jpg` },
+      { id: "1776", label: bn ? "১৭৭৬: জেমস রেনেল (পুরনো ব্রহ্মপুত্র)" : "1776: James Rennell (Old Brahmaputra)", src: `${p}maps/10-james-rennell-bengal-bihar-1776.jpg` },
+      { id: "1905", label: bn ? "১৯০৫: বঙ্গভঙ্গ মানচিত্র" : "1905: First Partition of Bengal", src: `${p}maps/12-partition-of-bengal-1905.jpg` },
+      { id: "1947", label: bn ? "১৯৪৭: র‍্যাডক্লিফ লাইন" : "1947: Radcliffe Line Partition", src: `${p}maps/13-radcliffe-line-partition-1947.jpg` },
+      { id: "1971", label: bn ? "১৯৭১: ১১টি সেক্টর (SVG)" : "1971: 11 Liberation War Sectors (SVG)", src: `${p}maps/plate-07-1971-sectors.svg` },
+      { id: "modern", label: bn ? "আধুনিক: স্যাটেলাইট বদ্বীপ" : "Modern: Ganges Delta Satellite", src: `${p}maps/15-ganges-delta-satellite-modern.jpg` }
     ];
 
     let leftId = "1776";
     let rightId = "modern";
-    let mode = "split"; // split | blend
+    let mode = "split";
     let pct = 50;
+    let zoom = 1;
+    let panX = 0;
+    let panY = 0;
+    let tool = "slide"; // "slide" | "pan"
 
     const paint = () => {
       const L = plates.find((x) => x.id === leftId) || plates[0];
@@ -659,8 +795,8 @@
           <div class="sec-head" style="margin-top:6px;">
             <div>
               <span class="sec-kicker">${bn ? "ইন্টারঅ্যাক্টিভ ঐতিহাসিক মানচিত্র তুলনা" : "Interactive Historical Atlas"}</span>
-              <h1>${bn ? "মানচিত্র তুলনা স্লাইডার (১৫৫০–আধুনিক)" : "Map Comparison Slider (1550–Modern)"}</h1>
-              <p class="sec-sub">${bn ? "স্লাইডার টেনে দেখুন কীভাবে ১৭৭৬ সালে রেনেলের মানচিত্রে থাকা পুরনো ব্রহ্মপুত্র ও তিস্তা আজকের যমুনায় সরে এসেছে, অথবা ১৯০৫ ও ১৯৪৭-এর সীমান্ত বদল!" : "Drag the curtain or blend opacity to compare João de Barros (1550), James Rennell (1776 — before the 1787 river shift!), 1905, 1947, 1971 sectors, and the modern delta satellite."}</p>
+              <h1>${bn ? "মানচিত্র তুলনা স্লাইডার (১৫৫০ থেকে আধুনিক)" : "Map Comparison Slider (1550 to Modern)"}</h1>
+              <p class="sec-sub">${bn ? "মানচিত্রের ভেতরেই মাউস বা আঙুল টেনে তুলনা করুন! জুম বোতাম বা মাউসের চাকা ঘুরিয়ে বড় করুন এবং প্যান মোডে দুটো মানচিত্র একসাথে সরিয়ে দেখুন।" : "Drag directly inside the map with mouse or touch to compare plates. Zoom with buttons or mouse wheel, and switch to Pan mode to inspect rivers and borders together."}</p>
             </div>
             <a class="btn btn-sm btn-ghost" href="#/">${bn ? "← হোমে ফিরুন" : "← Back Home"}</a>
           </div>
@@ -671,43 +807,154 @@
             <label><span>${bn ? "ডান / উপরের মানচিত্র:" : "Right / Overlay:"}</span>
               <select id="atlasR">${plates.map((x) => `<option value="${x.id}" ${x.id === rightId ? "selected" : ""}>${esc(x.label)}</option>`).join("")}</select>
             </label>
-            <div class="seg" role="group">
+            <div class="seg" role="group" aria-label="${bn ? "তুলনা ধরন" : "Comparison mode"}">
               <button type="button" data-amode="split" class="${mode === "split" ? "active" : ""}">${bn ? "পর্দা স্লাইডার" : "Split Curtain"}</button>
               <button type="button" data-amode="blend" class="${mode === "blend" ? "active" : ""}">${bn ? "স্বচ্ছ মিশ্রণ" : "Opacity Blend"}</button>
             </div>
           </div>
-          <div class="atlas-stage" id="atlasStage">
-            <img src="${L.src}" alt="${esc(L.label)}" class="atlas-img atlas-base" />
-            <div class="atlas-overlay" id="atlasOverlay" style="${mode === "split" ? `clip-path: inset(0 0 0 ${pct}%);` : `opacity:${pct / 100};`}">
-              <img src="${R.src}" alt="${esc(R.label)}" class="atlas-img" />
+
+          <div class="atlas-toolbar">
+            <div class="seg" role="group" aria-label="${bn ? "ড্র্যাগ মোড" : "Drag interaction"}">
+              <button type="button" data-atool="slide" class="${tool === "slide" ? "active" : ""}">↔ ${bn ? "স্লাইডার ড্র্যাগ" : "Drag Divider"}</button>
+              <button type="button" data-atool="pan" class="${tool === "pan" ? "active" : ""}">✥ ${bn ? "মানচিত্র সরান (Pan)" : "Pan Map"}</button>
             </div>
-            ${mode === "split" ? `<div class="atlas-line" id="atlasLine" style="left:${pct}%;"><span>↔</span></div>` : ""}
+            <div class="atlas-zoom-bar" role="group" aria-label="${bn ? "জুম নিয়ন্ত্রণ" : "Zoom controls"}">
+              <button type="button" id="atlasZoomOut" title="${bn ? "ছোট করুন" : "Zoom out"}">−</button>
+              <span id="atlasZoomPct">${Math.round(zoom * 100)}%</span>
+              <button type="button" id="atlasZoomIn" title="${bn ? "বড় করুন" : "Zoom in"}">+</button>
+              <button type="button" id="atlasZoomReset" title="${bn ? "রিসেট করুন" : "Reset zoom"}">${bn ? "রিসেট" : "Reset"}</button>
+            </div>
           </div>
+
+          <div class="atlas-stage ${tool === "pan" ? "is-pan" : "is-slide"}" id="atlasStage" tabindex="0" aria-label="${bn ? "মানচিত্র তুলনার ক্ষেত্র: ড্র্যাগ করে তুলনা করুন" : "Map comparison stage: drag to slide or pan"}">
+            <div class="atlas-viewport" id="atlasViewport" style="transform: translate(${panX}px, ${panY}px) scale(${zoom});">
+              <img src="${L.src}" alt="${esc(L.label)}" class="atlas-img atlas-base" draggable="false" />
+              <div class="atlas-overlay" id="atlasOverlay" style="${mode === "split" ? `clip-path: inset(0 0 0 ${pct}%);` : `opacity:${pct / 100};`}">
+                <img src="${R.src}" alt="${esc(R.label)}" class="atlas-img" draggable="false" />
+              </div>
+            </div>
+            ${mode === "split" ? `<div class="atlas-line" id="atlasLine" style="left:${pct}%;"><span class="atlas-handle">↔</span></div>` : ""}
+            <span class="atlas-corner atlas-corner-l">${esc(L.label)}</span>
+            <span class="atlas-corner atlas-corner-r">${esc(R.label)}</span>
+          </div>
+
           <div class="atlas-slider-row">
             <span>${esc(L.label)}</span>
             <input type="range" id="atlasRange" min="0" max="100" value="${pct}" aria-label="Compare maps slider" />
             <span>${esc(R.label)}</span>
           </div>
-          <p class="atlas-note">${bn ? "টিপস: প্রতিটি প্লেট আলাদা প্রজেকশন ও স্কেলে আঁকা—তাই ভৌগোলিক সাদৃশ্য ও ঐতিহাসিক ধারণার পরিবর্তন তুলনা করে পড়ুন। জুম করতে যেকোনো মানচিত্র কার্ডে ক্লিক করুন।" : "Note: Archival plates use different historical projections and scales — read them for shifting coastlines, river courses (like Rennell's pre-1787 Brahmaputra), and colonial border geometry."}</p>
+          <p class="atlas-note">${bn ? "টিপস: সরাসরি মানচিত্রের ওপর মাউস চেপে বা আঙুল ছুঁয়ে বাম-ডানে টানুন। জুম >১০০% হলে ‘মানচিত্র সরান (Pan)’ বা Shift+ড্র্যাগ ব্যবহার করে সূক্ষ্ম নদী ও সীমান্ত দেখুন।" : "Tip: Drag anywhere on the map to move the divider. Zoom past 100% using the buttons or mouse wheel, then switch to Pan mode (or hold Shift while dragging) to explore rivers and borders closely."}</p>
+          ${renderExploreStrip(state, esc, p)}
         </div>`;
 
-      $("#atlasL").addEventListener("change", (e) => { leftId = e.target.value; paint(); });
-      $("#atlasR").addEventListener("change", (e) => { rightId = e.target.value; paint(); });
-      app.querySelectorAll("[data-amode]").forEach((b) =>
-        b.addEventListener("click", () => { mode = b.dataset.amode; paint(); })
-      );
-      const range = $("#atlasRange");
+      const stage = $("#atlasStage");
+      const vp = $("#atlasViewport");
       const overlay = $("#atlasOverlay");
       const line = $("#atlasLine");
-      range.addEventListener("input", () => {
-        pct = Number(range.value);
+      const range = $("#atlasRange");
+      const zPct = $("#atlasZoomPct");
+
+      const clampPan = () => {
+        const rect = stage.getBoundingClientRect();
+        const maxX = Math.max(0, (rect.width * (zoom - 1)) / 2);
+        const maxY = Math.max(0, (rect.height * (zoom - 1)) / 2);
+        panX = Math.max(-maxX, Math.min(maxX, panX));
+        panY = Math.max(-maxY, Math.min(maxY, panY));
+      };
+
+      const applyTransform = () => {
+        clampPan();
+        vp.style.transform = `translate(${panX}px, ${panY}px) scale(${zoom})`;
+        zPct.textContent = `${Math.round(zoom * 100)}%`;
+        // Also convert screen divider pct to overlay clip-path in transformed viewport coords
         if (mode === "split") {
-          overlay.style.clipPath = `inset(0 0 0 ${pct}%)`;
+          const rect = stage.getBoundingClientRect();
+          const screenX = (pct / 100) * rect.width;
+          const localCenter = rect.width / 2;
+          const localX = localCenter + (screenX - localCenter - panX) / zoom;
+          const localPct = Math.max(0, Math.min(100, (localX / rect.width) * 100));
+          overlay.style.clipPath = `inset(0 0 0 ${localPct}%)`;
           if (line) line.style.left = `${pct}%`;
         } else {
           overlay.style.opacity = String(pct / 100);
         }
+      };
+
+      const setPct = (next) => {
+        pct = Math.max(0, Math.min(100, Math.round(next * 10) / 10));
+        range.value = String(Math.round(pct));
+        applyTransform();
+      };
+
+      const setZoom = (next) => {
+        zoom = Math.max(1, Math.min(4, Math.round(next * 20) / 20));
+        if (zoom === 1) { panX = 0; panY = 0; }
+        applyTransform();
+      };
+
+      $("#atlasL").addEventListener("change", (e) => { leftId = e.target.value; paint(); });
+      $("#atlasR").addEventListener("change", (e) => { rightId = e.target.value; paint(); });
+      app.querySelectorAll("[data-amode]").forEach((b) => b.addEventListener("click", () => { mode = b.dataset.amode; paint(); }));
+      app.querySelectorAll("[data-atool]").forEach((b) => b.addEventListener("click", () => { tool = b.dataset.atool; paint(); }));
+      $("#atlasZoomIn").addEventListener("click", () => setZoom(zoom + 0.35));
+      $("#atlasZoomOut").addEventListener("click", () => setZoom(zoom - 0.35));
+      $("#atlasZoomReset").addEventListener("click", () => { zoom = 1; panX = 0; panY = 0; pct = 50; range.value = "50"; applyTransform(); });
+      range.addEventListener("input", () => setPct(Number(range.value)));
+
+      let dragging = false;
+      let dragMode = "slide";
+      let startX = 0, startY = 0, startPX = 0, startPY = 0;
+
+      const onPointerDown = (e) => {
+        if (e.target.closest("button, select, input")) return;
+        dragging = true;
+        const onHandle = !!e.target.closest(".atlas-line");
+        dragMode = onHandle ? "slide" : (e.shiftKey || tool === "pan") && zoom > 1 ? "pan" : (tool === "pan" ? "pan" : "slide");
+        startX = e.clientX;
+        startY = e.clientY;
+        startPX = panX;
+        startPY = panY;
+        try { stage.setPointerCapture(e.pointerId); } catch {}
+        if (dragMode === "slide") {
+          const rect = stage.getBoundingClientRect();
+          setPct(((e.clientX - rect.left) / rect.width) * 100);
+        }
+        e.preventDefault();
+      };
+      const onPointerMove = (e) => {
+        if (!dragging) return;
+        if (dragMode === "pan") {
+          panX = startPX + (e.clientX - startX);
+          panY = startPY + (e.clientY - startY);
+          applyTransform();
+        } else {
+          const rect = stage.getBoundingClientRect();
+          setPct(((e.clientX - rect.left) / rect.width) * 100);
+        }
+      };
+      const onPointerUp = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        try { stage.releasePointerCapture(e.pointerId); } catch {}
+      };
+      stage.addEventListener("pointerdown", onPointerDown);
+      stage.addEventListener("pointermove", onPointerMove);
+      stage.addEventListener("pointerup", onPointerUp);
+      stage.addEventListener("pointercancel", onPointerUp);
+
+      stage.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        setZoom(zoom + (e.deltaY < 0 ? 0.25 : -0.25));
+      }, { passive: false });
+
+      stage.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowLeft") setPct(pct - 4);
+        else if (e.key === "ArrowRight") setPct(pct + 4);
+        else if (e.key === "+" || e.key === "=") setZoom(zoom + 0.25);
+        else if (e.key === "-") setZoom(zoom - 0.25);
       });
+
+      applyTransform();
     };
     paint();
   }
@@ -738,14 +985,15 @@
       <div class="wrap enc-wrap">
         <div class="sec-head" style="margin-top:6px;">
           <div>
-            <span class="sec-kicker">${bn ? "চরিতকোষ · ২৪ জন" : "Biographical Profiles · 24 Key Figures"}</span>
+            <span class="sec-kicker">${bn ? `চরিতকোষ · ${items.length} জন` : `Biographical Profiles · ${items.length} Key Figures`}</span>
             <h1>${bn ? "বাংলার প্রধান ঐতিহাসিক ব্যক্তিত্ব" : "Key Figures Across Eras"}</h1>
-            <p class="sec-sub">${bn ? "শের শাহ, ঈসা খাঁ ও সিরাজউদ্দৌলা থেকে বেগম রোকেয়া, ফজলুল হক, ভাসানী, মুজিব, জিয়া, খালেদা জিয়া, হাসিনা, ইউনূস ও তারেক রহমান—প্রত্যেকের সাথে ভিন্ন দৃষ্টিভঙ্গি ও বিতর্ক যুক্ত।" : "Concise bilingual reference cards for recurring figures from Sher Shah Suri to 2026 — each paired with how historians and critics contest their legacy."}</p>
+            <p class="sec-sub">${bn ? "শের শাহ, ঈসা খাঁ ও সিরাজউদ্দৌলা থেকে বেগম রোকেয়া, ফজলুল হক, ভাসানী, মুজিব, জিয়া, খালেদা জিয়া, হাসিনা, ইউনূস ও তারেক রহমান, প্রত্যেকের সাথে ভিন্ন দৃষ্টিভঙ্গি ও বিতর্ক যুক্ত।" : "Concise bilingual reference cards for recurring figures from Sher Shah Suri to 2026, each paired with how historians and critics contest their legacy."}</p>
           </div>
           <a class="btn btn-sm btn-ghost" href="#/">${bn ? "← হোমে ফিরুন" : "← Back Home"}</a>
         </div>
         <div class="filter-bar"><input type="search" id="peopleSearch" placeholder="${bn ? "নাম বা ভূমিকা খুঁজুন..." : "Filter by name, era, or role..."}" /></div>
         <div class="bio-grid" id="peopleGrid"></div>
+        ${renderExploreStrip(state, esc, "./")}
       </div>`;
     $("#peopleSearch").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); paint(); });
     paint();
@@ -769,14 +1017,15 @@
         <div class="sec-head" style="margin-top:6px;">
           <div>
             <span class="sec-kicker">${bn ? "শব্দকোষ ও পরিভাষা" : "Clickable Terminology Reference"}</span>
-            <h1>${bn ? "বাংলার ইতিহাস পরিভাষা (৫০টি শব্দ)" : "Expanded Bengal History Glossary (50 Terms)"}</h1>
-            <p class="sec-sub">${bn ? "প্রতিটি অধ্যায়ের মূল লেখায় এ শব্দগুলো ক্লিকযোগ্য—পড়া না ছেড়েই তাৎক্ষণিক ব্যাখ্যা পাওয়া যায়।" : "Every term below auto-links inside lesson paragraphs for instant hover/tap definitions without losing your reading spot."}</p>
+            <h1>${bn ? `বাংলার ইতিহাস পরিভাষা (${items.length}টি শব্দ)` : `Expanded Bengal History Glossary (${items.length} Terms)`}</h1>
+            <p class="sec-sub">${bn ? "প্রতিটি অধ্যায়ের মূল লেখায় এ শব্দগুলো ক্লিকযোগ্য, পড়া না ছেড়েই তাৎক্ষণিক ব্যাখ্যা পাওয়া যায়।" : "Every term below auto-links inside lesson paragraphs for instant hover/tap definitions without losing your reading spot."}</p>
           </div>
           <a class="btn btn-sm btn-ghost" href="#/">${bn ? "← হোমে ফিরুন" : "← Back Home"}</a>
         </div>
         <div class="filter-bar"><input type="search" id="glSearch" placeholder="${bn ? "পরিভাষা খুঁজুন (যেমন: জমিদার, টঙ্কা, তেভাগা, এলডিসি)..." : "Search terms (e.g. Zamindar, Tanka, Tebhaga, Birangona, LDC)..."}" /></div>
         <p class="lib-count" id="glCount"></p>
         <div class="gloss-grid" id="glGrid"></div>
+        ${renderExploreStrip(state, esc, "./")}
       </div>`;
     $("#glSearch").addEventListener("input", (e) => { q = e.target.value.trim().toLowerCase(); paint(); });
     paint();
@@ -803,7 +1052,7 @@
             <div>
               <span class="sec-kicker">${bn ? "৫০,০০০ খ্রিস্টপূর্ব – ২০২৬ খ্রিস্টাব্দ" : "50,000 BP – 2026 CE · Unified Spine"}</span>
               <h1>${bn ? "সমন্বিত ইতিহাস কালরেখা (" + events.length + "টি মাইলফলক)" : "Cross-Era Master Timeline (" + events.length + " Milestones)"}</h1>
-              <p class="sec-sub">${bn ? "রাজনীতি, অর্থনীতি, সংস্কৃতি, নদী-জলবায়ু ও প্রান্তিক জনগোষ্ঠীর ইতিহাস পাশাপাশি দেখুন—প্রতিটি ধাপ সংশ্লিষ্ট অধ্যায়ের সাথে যুক্ত।" : "Filter across politics, economy, culture, rivers & climate, and women/marginalized history — every event links directly to its lesson module."}</p>
+              <p class="sec-sub">${bn ? "রাজনীতি, অর্থনীতি, সংস্কৃতি, নদী-জলবায়ু ও প্রান্তিক জনগোষ্ঠীর ইতিহাস পাশাপাশি দেখুন, প্রতিটি ধাপ সংশ্লিষ্ট অধ্যায়ের সাথে যুক্ত।" : "Filter across politics, economy, culture, rivers & climate, and women/marginalized history, every event links directly to its lesson module."}</p>
             </div>
             <a class="btn btn-sm btn-ghost" href="#/">${bn ? "← হোমে ফিরুন" : "← Back Home"}</a>
           </div>
@@ -835,6 +1084,7 @@
               })
               .join("")}
           </div>
+          ${renderExploreStrip(state, esc, "./")}
         </div>`;
       app.querySelectorAll("[data-tlc]").forEach((b) =>
         b.addEventListener("click", () => {
@@ -937,5 +1187,5 @@
     });
   }
 
-  window.FBC_EXT = { enhanceLesson, renderView, openSearch, initGlobals };
+  window.FBC_EXT = { enhanceLesson, renderView, openSearch, initGlobals, renderExploreStrip };
 })();

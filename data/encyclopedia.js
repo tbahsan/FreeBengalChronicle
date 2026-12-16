@@ -1,4 +1,4 @@
-/* Free Bengal Chronicle — Bilingual Encyclopedia DB (Sources, Themes, 50 Glossary, 24 People, 38 Timeline) */
+/* Free Bengal Chronicle: Bilingual Encyclopedia DB (20 Sources, 5 Themes, 64 Glossary, 36 People, 52 Timeline) */
 window.ENCYCLOPEDIA = {
   "lastVerified": "2026-12-15",
   "primarySources": [
@@ -57,7 +57,7 @@ window.ENCYCLOPEDIA = {
         "bn": "৬৪৫ খ্রিস্টাব্দে ৬৫৭টি সংস্কৃত পুঁথি নিয়ে চীনে ফেরার আগে হিউয়েন সাঙ দেখান যে ঐক্যবদ্ধ ‘বাংলা’ গড়ে ওঠার বহু শতাব্দী আগেই এ ভূখণ্ড ছিল বহুকেন্দ্রিক।"
       },
       "missingOrWrong": {
-        "en": "What he got skewed: Xuanzang was an admirer of Emperor Harshavardhana (enemy of Shashanka of Gauda). Historians caution that his hostile portrait of Shashanka as a persecutor of Buddhists reflects sectarian and court rivalry rather than neutral reporting — archaeology at Karnasuvarna still shows thriving monasteries.",
+        "en": "What he got skewed: Xuanzang was an admirer of Emperor Harshavardhana (enemy of Shashanka of Gauda). Historians caution that his hostile portrait of Shashanka as a persecutor of Buddhists reflects sectarian and court rivalry rather than neutral reporting, archaeology at Karnasuvarna still shows thriving monasteries.",
         "bn": "সম্ভাব্য পক্ষপাত: হিউয়েন সাঙ গৌড়রাজ শশাঙ্কের প্রতিদ্বন্দ্বী সম্রাট হর্ষবর্ধনের পৃষ্ঠপোষকতায় ছিলেন। আধুনিক ইতিহাসবিদদের মতে, শশাঙ্ককে বৌদ্ধ-বিদ্বেষী হিসেবে তার তীব্র বর্ণনা নিরপেক্ষ প্রতিবেদনের বদলে রাজনৈতিক ও সাম্প্রদায়িক প্রতিদ্বন্দ্বিতার প্রভাবযুক্ত; কর্ণসুবর্ণের প্রত্নতত্ত্বে তখনো সচল বিহারের প্রমাণ মেলে।"
       },
       "sourceUrl": "https://en.banglapedia.org/index.php/Hiuen-Tsang"
@@ -79,16 +79,16 @@ window.ENCYCLOPEDIA = {
         "bn": "মূল উদ্ধৃতির অনুবাদ"
       },
       "excerpt": {
-        "en": "“Nowhere on earth have I seen any land where prices are lower than Bengal's… a vast country abounding in rice.” He noted 8 fat fowls for a silver dirham, 15 young pigeons per dirham, a fat ram for 2 dirhams, and 30 cubits of fine cotton cloth for 2 dinars — while also describing a fog-shrouded 'hell full of good things.'",
-        "bn": "“পৃথিবীর কোথাও আমি এমন দেশ দেখিনি যেখানে জিনিসপত্র বাংলার চেয়ে সস্তা… এটি ধানসমৃদ্ধ এক বিশাল দেশ।” তিনি লেখেন এক দিরহামে ৮টি মোটা মুরগি, ১৫টি কবুতর, ২ দিরহামে একটি মেষ ও ২ দিনারে ৩০ গজ মিহি সুতি কাপড় মিলত—আবার একই সঙ্গে কুয়াশাচ্ছন্ন আবহাওয়াকে তিনি বলেছেন ‘মঙ্গলময় দোজখ’।"
+        "en": "“Nowhere on earth have I seen any land where prices are lower than Bengal's… a vast country abounding in rice.” He noted 8 fat fowls for a silver dirham, 15 young pigeons per dirham, a fat ram for 2 dirhams, and 30 cubits of fine cotton cloth for 2 dinars, while also describing a fog-shrouded 'hell full of good things.'",
+        "bn": "“পৃথিবীর কোথাও আমি এমন দেশ দেখিনি যেখানে জিনিসপত্র বাংলার চেয়ে সস্তা… এটি ধানসমৃদ্ধ এক বিশাল দেশ।” তিনি লেখেন এক দিরহামে ৮টি মোটা মুরগি, ১৫টি কবুতর, ২ দিরহামে একটি মেষ ও ২ দিনারে ৩০ গজ মিহি সুতি কাপড় মিলত, আবার একই সঙ্গে কুয়াশাচ্ছন্ন আবহাওয়াকে তিনি বলেছেন ‘মঙ্গলময় দোজখ’।"
       },
       "context": {
         "en": "Visiting Chittagong, Sonargaon, and Sylhet (to meet Shah Jalal) during Fakhruddin Mubarak Shah's independent Sultanate, Ibn Battuta recorded a monetized export hub plugged into Indian Ocean trade.",
         "bn": "ফখরুদ্দিন মুবারক শাহের স্বাধীন সুলতানি আমলে চট্টগ্রাম, সোনারগাঁও ও সিলেটে (শাহ জালালের সঙ্গে সাক্ষাতে) ভ্রমণ করে তিনি ভারত মহাসাগরীয় বাণিজ্যের সাথে যুক্ত এক মুদ্রানির্ভর অর্থনীতির ছবি আঁকেন।"
       },
       "missingOrWrong": {
-        "en": "What he left out / got wrong: Ultra-low prices in silver dirhams favored wealthy foreign buyers — they tell us nothing about whether landless laborers or enslaved people had enough silver to buy that rice. Moreover, Ibn Battuta was dictating the Rihla from memory years later in Morocco; scholars dispute several exact route dates.",
-        "bn": "যা বাদ পড়েছে বা প্রশ্নবিদ্ধ: রুপার মুদ্রায় কম দাম বিদেশি ধনী ক্রেতাদের জন্য দারুণ ছিল—কিন্তু ভূমিহীন কৃষক বা দাসদের হাতে সেই চাল কেনার মতো মুদ্রা ছিল কি না, তা তিনি বলেননি। এছাড়া তিনি বহু বছর পর মরক্কোয় বসে স্মৃতি থেকে রিহলা লেখেন; ফলে কিছু তারিখ ও স্থানের ক্রম নিয়ে ইতিহাসবিদদের মতপার্থক্য আছে।"
+        "en": "What he left out / got wrong: Ultra-low prices in silver dirhams favored wealthy foreign buyers, they tell us nothing about whether landless laborers or enslaved people had enough silver to buy that rice. Moreover, Ibn Battuta was dictating the Rihla from memory years later in Morocco; scholars dispute several exact route dates.",
+        "bn": "যা বাদ পড়েছে বা প্রশ্নবিদ্ধ: রুপার মুদ্রায় কম দাম বিদেশি ধনী ক্রেতাদের জন্য দারুণ ছিল, কিন্তু ভূমিহীন কৃষক বা দাসদের হাতে সেই চাল কেনার মতো মুদ্রা ছিল কি না, তা তিনি বলেননি। এছাড়া তিনি বহু বছর পর মরক্কোয় বসে স্মৃতি থেকে রিহলা লেখেন; ফলে কিছু তারিখ ও স্থানের ক্রম নিয়ে ইতিহাসবিদদের মতপার্থক্য আছে।"
       },
       "sourceUrl": "https://en.banglapedia.org/index.php/Ibn_Battuta"
     },
@@ -110,15 +110,15 @@ window.ENCYCLOPEDIA = {
       },
       "excerpt": {
         "en": "Sailing as Arabic/Persian interpreter on Zheng He's Ming treasure fleets, Ma Huan described Bengal (Bang-ge-la) as a prosperous realm with walled Pandua, six varieties of fine cotton cloth, silk mulberry groves, bark-paper writing, sugar, ginger, and merchants who settled debts with silver tankas and cowrie shells.",
-        "bn": "চেং হ-র মিং নৌবহরে আরবি-ফার্সি দোভাষী হিসেবে ভ্রমণ করে মা হুয়ান বাংলাকে (বাং-গে-লা) এক সমৃদ্ধ রাজ্য হিসেবে বর্ণনা করেন—প্রাচীরঘেরা পান্ডুয়া, ছয় রকমের মিহি সুতি বস্ত্র, রেশম চাষ, গাছের ছালের কাগজ, চিনি, আদা এবং রুপার টঙ্কা ও কড়িতে লেনদেনকারী বণিকদের উল্লেখ করেন।"
+        "bn": "চেং হ-র মিং নৌবহরে আরবি-ফার্সি দোভাষী হিসেবে ভ্রমণ করে মা হুয়ান বাংলাকে (বাং-গে-লা) এক সমৃদ্ধ রাজ্য হিসেবে বর্ণনা করেন, প্রাচীরঘেরা পান্ডুয়া, ছয় রকমের মিহি সুতি বস্ত্র, রেশম চাষ, গাছের ছালের কাগজ, চিনি, আদা এবং রুপার টঙ্কা ও কড়িতে লেনদেনকারী বণিকদের উল্লেখ করেন।"
       },
       "context": {
         "en": "Written in Chinese independently of European or Persian chronicles, Ma Huan's report corroborates Bengal's early-15th-century textile exports and bilingual court diplomacy.",
         "bn": "ইউরোপীয় বা ফার্সি বিবরণী থেকে সম্পূর্ণ স্বাধীনভাবে চীনা ভাষায় লেখা মা হুয়ানের এ নথি ১৫শ শতকের বাংলার বস্ত্র রপ্তানি ও কূটনীতির গুরুত্বপূর্ণ সাক্ষ্য।"
       },
       "missingOrWrong": {
-        "en": "What he left out: Ma Huan only saw royal courts, port markets, and ambassadorial banquets around Chittagong and Pandua — not village tax burdens, tenancy, or frontier communities. Ming diplomatic records also flatten foreign kingdoms into 'tributary' language tailored for the Emperor in Beijing.",
-        "bn": "যা বাদ পড়েছে: মা হুয়ান কেবল চট্টগ্রাম ও পান্ডুয়ার রাজদরবার, বন্দরবাজার ও রাষ্ট্রীয় ভোজই দেখেছেন—গ্রামের খাজনার চাপ বা প্রান্তিক সমাজ নয়। মিং রাজসভার নথিতেও অন্যান্য স্বাধীন রাজ্যকে চীনা সম্রাটের চোখে ‘করদ রাজ্য’ ভাষায় উপস্থাপন করার প্রবণতা ছিল।"
+        "en": "What he left out: Ma Huan only saw royal courts, port markets, and ambassadorial banquets around Chittagong and Pandua, not village tax burdens, tenancy, or frontier communities. Ming diplomatic records also flatten foreign kingdoms into 'tributary' language tailored for the Emperor in Beijing.",
+        "bn": "যা বাদ পড়েছে: মা হুয়ান কেবল চট্টগ্রাম ও পান্ডুয়ার রাজদরবার, বন্দরবাজার ও রাষ্ট্রীয় ভোজই দেখেছেন, গ্রামের খাজনার চাপ বা প্রান্তিক সমাজ নয়। মিং রাজসভার নথিতেও অন্যান্য স্বাধীন রাজ্যকে চীনা সম্রাটের চোখে ‘করদ রাজ্য’ ভাষায় উপস্থাপন করার প্রবণতা ছিল।"
       },
       "sourceUrl": "https://en.banglapedia.org/index.php/Ma_Huan"
     },
@@ -147,8 +147,8 @@ window.ENCYCLOPEDIA = {
         "bn": "ঢাকা মুঘল রাজধানী হওয়ার (১৬০৮) প্রায় দুই দশক আগে আকবরের বাহিনীর বিরুদ্ধে ঈসা খাঁর প্রতিরোধকালে প্রথম ইংরেজ বণিক হিসেবে তিনি বাংলায় আসেন।"
       },
       "missingOrWrong": {
-        "en": "What he got wrong: Fitch casually wrote that locals 'eat no flesh, nor kill no beast' — likely generalizing Brahmanical/Vaishnava elite hosts around Sonargaon to a diverse Muslim-Hindu-Buddhist delta where fish and meat were common. He was also scouting commercial intelligence for future English trade monopolies.",
-        "bn": "ভ্রান্ত সাধারণীকরণ: ফিচ লিখেন যে এখানকার মানুষ ‘কোনো মাংস খায় না বা প্রাণী হত্যা করে না’—যা সম্ভবত কোনো নির্দিষ্ট ব্রাহ্মণ্য/বৈষ্ণব গোষ্ঠীকে দেখে পুরো মুসলিম-হিন্দু-বৌদ্ধ সমাজের ওপর চাপিয়ে দেওয়া। এছাড়া তার লেখায় ভবিষ্যৎ ইংরেজ বাণিজ্যের স্বার্থ-সন্ধানের দৃষ্টিভঙ্গি ছিল।"
+        "en": "What he got wrong: Fitch casually wrote that locals 'eat no flesh, nor kill no beast', likely generalizing Brahmanical/Vaishnava elite hosts around Sonargaon to a diverse Muslim-Hindu-Buddhist delta where fish and meat were common. He was also scouting commercial intelligence for future English trade monopolies.",
+        "bn": "ভ্রান্ত সাধারণীকরণ: ফিচ লিখেন যে এখানকার মানুষ ‘কোনো মাংস খায় না বা প্রাণী হত্যা করে না’, যা সম্ভবত কোনো নির্দিষ্ট ব্রাহ্মণ্য/বৈষ্ণব গোষ্ঠীকে দেখে পুরো মুসলিম-হিন্দু-বৌদ্ধ সমাজের ওপর চাপিয়ে দেওয়া। এছাড়া তার লেখায় ভবিষ্যৎ ইংরেজ বাণিজ্যের স্বার্থ-সন্ধানের দৃষ্টিভঙ্গি ছিল।"
       },
       "sourceUrl": "https://en.wikipedia.org/wiki/Ralph_Fitch"
     },
@@ -178,7 +178,7 @@ window.ENCYCLOPEDIA = {
       },
       "missingOrWrong": {
         "en": "What he got wrong / left out: Writing from Agra for Akbar's glory, Abu'l-Fazl portrayed Bengal as pacified imperial territory even while Bara-Bhuyan chiefs (Isa Khan, Musa Khan) actively fought Mughal armies for decades. He also recorded ideal tax assessments rather than actual cash collected after floods or rebellions.",
-        "bn": "যা বাদ পড়েছে: আগ্রায় বসে সম্রাটের স্তুতি লেখার সময় আবুল ফজল বাংলাকে ‘শান্ত মুঘল প্রদেশ’ হিসেবে দেখান—অথচ তখনো বারো-ভূঁইয়ারা (ঈসা খাঁ, মুসা খাঁ) দশকের পর দশক প্রতিরোধ যুদ্ধ চালাচ্ছিলেন। তার রাজস্বের অঙ্কগুলো ছিল খাতা-কলমের দাবি, বন্যা বা বিদ্রোহের বাস্তব আদায় নয়।"
+        "bn": "যা বাদ পড়েছে: আগ্রায় বসে সম্রাটের স্তুতি লেখার সময় আবুল ফজল বাংলাকে ‘শান্ত মুঘল প্রদেশ’ হিসেবে দেখান, অথচ তখনো বারো-ভূঁইয়ারা (ঈসা খাঁ, মুসা খাঁ) দশকের পর দশক প্রতিরোধ যুদ্ধ চালাচ্ছিলেন। তার রাজস্বের অঙ্কগুলো ছিল খাতা-কলমের দাবি, বন্যা বা বিদ্রোহের বাস্তব আদায় নয়।"
       },
       "sourceUrl": "https://en.banglapedia.org/index.php/Ain-i-Akbari"
     },
@@ -199,11 +199,11 @@ window.ENCYCLOPEDIA = {
         "bn": "তথ্যভিত্তিক সারসংক্ষেপ"
       },
       "excerpt": {
-        "en": "A Mughal junior officer fighting riverine wars across Bengal and Assam, Mirza Nathan chronicled armored war-boats (kosas/ghurabs), muddy monsoon sieges, Musa Khan's resistance, zamindar alliances, and desertions inside Mughal ranks — revealing how fragile imperial control actually was on the rivers.",
+        "en": "A Mughal junior officer fighting riverine wars across Bengal and Assam, Mirza Nathan chronicled armored war-boats (kosas/ghurabs), muddy monsoon sieges, Musa Khan's resistance, zamindar alliances, and desertions inside Mughal ranks, revealing how fragile imperial control actually was on the rivers.",
         "bn": "বাংলা ও আসামের নদীপথে যুদ্ধরত এক মুঘল সেনা কর্মকর্তা হিসেবে মির্জা নাথান যুদ্ধনৌকা (কোসা/ঘুরাব), বর্ষার কাদায় অবরোধ, মুসা খাঁর প্রতিরোধ, জমিদারদের জোট এবং মুঘল শিবিরের অভ্যন্তরীণ দলত্যাগের জীবন্ত বিবরণ দিয়েছেন।"
       },
       "context": {
-        "en": "Unlike polished imperial court histories, Nathan wrote from soggy river camps — making him a rare ground-level witness to the conquest of Dhaka and Bhati.",
+        "en": "Unlike polished imperial court histories, Nathan wrote from soggy river camps, making him a rare ground-level witness to the conquest of Dhaka and Bhati.",
         "bn": "রাজদরবারের সাজানো ইতিহাসের বদলে কাদামাখা নদীশিবির থেকে লেখা এ গ্রন্থ ঢাকা ও ভাটি অঞ্চলে মুঘল অভিযানের বিরল প্রত্যক্ষ সাক্ষ্য।"
       },
       "missingOrWrong": {
@@ -229,8 +229,8 @@ window.ENCYCLOPEDIA = {
         "bn": "নথিভুক্ত সরকারি ভাষ্য"
       },
       "excerpt": {
-        "en": "Reporting to London two years after the Great Bengal Famine of 1770, Governor Warren Hastings estimated that 'at least one-third of the inhabitants' of the province had perished — yet boasted that land revenue in 1771 had still exceeded pre-famine levels through ruthless collection and the 'najai' tax forcing survivors to pay for the dead.",
-        "bn": "ছিয়াত্তরের মন্বন্তরের (১৭৭০) দুই বছর পর লন্ডনে পাঠানো চিঠিতে গভর্নর ওয়ারেন হেস্টিংস স্বীকার করেন যে প্রদেশের ‘অন্তত এক-তৃতীয়াংশ অধিবাসী’ মারা গেছে—অথচ একই সঙ্গে গর্ব করেন যে কঠোর আদায় ও মৃতদের খাজনা জীবিতদের ওপর চাপিয়ে (নাজাই কর) ১৭৭১ সালেও রাজস্ব আদায় কমেনি।"
+        "en": "Reporting to London two years after the Great Bengal Famine of 1770, Governor Warren Hastings estimated that 'at least one-third of the inhabitants' of the province had perished, yet boasted that land revenue in 1771 had still exceeded pre-famine levels through ruthless collection and the 'najai' tax forcing survivors to pay for the dead.",
+        "bn": "ছিয়াত্তরের মন্বন্তরের (১৭৭০) দুই বছর পর লন্ডনে পাঠানো চিঠিতে গভর্নর ওয়ারেন হেস্টিংস স্বীকার করেন যে প্রদেশের ‘অন্তত এক-তৃতীয়াংশ অধিবাসী’ মারা গেছে, অথচ একই সঙ্গে গর্ব করেন যে কঠোর আদায় ও মৃতদের খাজনা জীবিতদের ওপর চাপিয়ে (নাজাই কর) ১৭৭১ সালেও রাজস্ব আদায় কমেনি।"
       },
       "context": {
         "en": "Even the Company's own governor admitted mass depopulation alongside unbroken tax extraction after assuming the Diwani (1765).",
@@ -238,7 +238,7 @@ window.ENCYCLOPEDIA = {
       },
       "missingOrWrong": {
         "en": "What modern historians check: Scholars caution that Hastings had political motives to blame the previous 'Dual System' under Reza Khan so London would grant him full direct control. Modern estimates of 1770 mortality vary widely (from ~1–2 million in conservative demographic models to 7–10 million in older estimates).",
-        "bn": "আধুনিক ইতিহাসবিদের সতর্কতা: পূর্ববর্তী দ্বৈত শাসনকে (রেজা খান) দোষ দিয়ে নিজের হাতে পূর্ণ ক্ষমতা আনার রাজনৈতিক উদ্দেশ্য হেস্টিংসের ছিল। আধুনিক গবেষকদের মধ্যে ১৭৭০-এর মৃতের সংখ্যা নিয়ে মতভেদ আছে—কেউ পুরনো হিসেবে ৭০–১০০ লাখ বললেও সাম্প্রতিক জনসংখ্যাতাত্ত্বিক মডেলগুলো তা আরও কম (১০–২০ লাখ বা আঞ্চলিক বৈষম্যসহ) দেখায়।"
+        "bn": "আধুনিক ইতিহাসবিদের সতর্কতা: পূর্ববর্তী দ্বৈত শাসনকে (রেজা খান) দোষ দিয়ে নিজের হাতে পূর্ণ ক্ষমতা আনার রাজনৈতিক উদ্দেশ্য হেস্টিংসের ছিল। আধুনিক গবেষকদের মধ্যে ১৭৭০-এর মৃতের সংখ্যা নিয়ে মতভেদ আছে, কেউ পুরনো হিসেবে ৭০–১০০ লাখ বললেও সাম্প্রতিক জনসংখ্যাতাত্ত্বিক মডেলগুলো তা আরও কম (১০–২০ লাখ বা আঞ্চলিক বৈষম্যসহ) দেখায়।"
       },
       "sourceUrl": "https://famineanddearth.exeter.ac.uk/"
     },
@@ -263,7 +263,7 @@ window.ENCYCLOPEDIA = {
         "bn": "“‘আমরা আমাদের পুরুষদের ঘরের ভেতর বন্দী করে রাখি।’ ‘ঠিক যেমন আমাদের জেনানায় রাখা হয়?’ ‘একদম তাই।’ ‘কী মজার!’ আমি হেসে ফেললাম… ‘এখন তারা পর্দাপ্রথায় অভ্যস্ত হয়ে অভিযোগ বন্ধ করেছে; জেনানার বদলে আমরা একে বলি মর্দানা।’”"
       },
       "context": {
-        "en": "Published in English in 1905 — ten years before Charlotte Perkins Gilman's Herland — Rokeya imagined 'Ladyland', a solar-powered, war-free utopia led by educated women scientists.",
+        "en": "Published in English in 1905, ten years before Charlotte Perkins Gilman's Herland, Rokeya imagined 'Ladyland', a solar-powered, war-free utopia led by educated women scientists.",
         "bn": "শার্লট পারকিন্স গিলম্যানের ‘হারল্যান্ড’-এর দশ বছর আগে ১৯০৫ সালে প্রকাশিত এ রূপকথায় রোকেয়া সৌরশক্তি-চালিত, যুদ্ধমুক্ত ও শিক্ষিত নারীদের পরিচালিত ‘লেডিল্যান্ড’ কল্পনা করেন।"
       },
       "missingOrWrong": {
@@ -328,7 +328,7 @@ window.ENCYCLOPEDIA = {
       },
       "missingOrWrong": {
         "en": "How historians debate it: Admirers hail it as strategic genius that mobilized mass civil disobedience without giving Pakistan a pretext to declare premature treason. Critics from left factions argue it stopped short of an immediate unilateral declaration of independence (UDI) and left activists unprepared for the 25 March crackdown.",
-        "bn": "ইতিহাসবিদদের বিতর্ক: সমর্থকদের মতে এটি ছিল কৌশলগত মাস্টারস্ট্রোক—আকস্মিক বিচ্ছিন্নতাবাদের অজুহাত না দিয়েই জনগণকে সংগঠিত করেছিল। বামপন্থী ও ভিন্নমতাবলম্বী সমালোচকদের মতে, সরাসরি একতরফা স্বাধীনতা ঘোষণা না করায় ২৫শে মার্চের সামরিক হামলার জন্য প্রস্তুতির ঘাটতি থেকে যায়।"
+        "bn": "ইতিহাসবিদদের বিতর্ক: সমর্থকদের মতে এটি ছিল কৌশলগত মাস্টারস্ট্রোক, আকস্মিক বিচ্ছিন্নতাবাদের অজুহাত না দিয়েই জনগণকে সংগঠিত করেছিল। বামপন্থী ও ভিন্নমতাবলম্বী সমালোচকদের মতে, সরাসরি একতরফা স্বাধীনতা ঘোষণা না করায় ২৫শে মার্চের সামরিক হামলার জন্য প্রস্তুতির ঘাটতি থেকে যায়।"
       },
       "sourceUrl": "https://www.tbsnews.net/bangladesh/historic-7-march-today-1086666"
     },
@@ -341,7 +341,7 @@ window.ENCYCLOPEDIA = {
         "bn": "আর্চার কে. ব্লাড ও ২৮ মার্কিন কনস্যুলেট কর্মকর্তা"
       },
       "work": {
-        "en": "Dissent Channel Cables — 'Selective Genocide' (27 Mar) & Blood Telegram (6 Apr 1971)",
+        "en": "Dissent Channel Cables, 'Selective Genocide' (27 Mar) & Blood Telegram (6 Apr 1971)",
         "bn": "‘সিলেক্টিভ জেনোসাইড’ বার্তা (২৭ মার্চ) ও ব্লাড টেলিগ্রাম (৬ এপ্রিল ১৯৭১)"
       },
       "excerptType": {
@@ -357,7 +357,7 @@ window.ENCYCLOPEDIA = {
         "bn": "ইয়াহিয়া খানের জান্তার প্রতি নিক্সন-কিসিঞ্জার প্রশাসনের শীতলযুদ্ধীয় সমর্থনের প্রতিবাদে ঢাকা কনস্যুলেটের ২৯ জন মার্কিন কর্মকর্তা এই বিরল ভিন্নমত তারবার্তা পাঠান।"
       },
       "missingOrWrong": {
-        "en": "What historians note: The cables are powerful eyewitness evidence of early targeting of Awami League supporters, students, university faculty, and Hindus — yet as diplomatic reports from Dhaka city, they could not yet measure rural atrocities nationwide or the later retaliatory violence against Urdu-speaking Biharis.",
+        "en": "What historians note: The cables are powerful eyewitness evidence of early targeting of Awami League supporters, students, university faculty, and Hindus, yet as diplomatic reports from Dhaka city, they could not yet measure rural atrocities nationwide or the later retaliatory violence against Urdu-speaking Biharis.",
         "bn": "ইতিহাসবিদের সতর্কতা: ঢাকায় ছাত্র, শিক্ষক, আওয়ামী লীগ সমর্থক ও হিন্দুদের ওপর পরিকল্পিত হামলার শক্তিশালী প্রত্যক্ষ দলিল হলেও, একটি শহরের কনস্যুলেট থেকে পাঠানো তারবার্তা হওয়ায় এতে সারা দেশের গ্রামাঞ্চলের ঘটনা কিংবা পরবর্তী সময়ে উর্দুভাষী বিহারিদের ওপর পাল্টা সহিংসতার পূর্ণ চিত্র ছিল না।"
       },
       "sourceUrl": "https://en.wikipedia.org/wiki/Blood_Telegram"
@@ -379,8 +379,8 @@ window.ENCYCLOPEDIA = {
         "bn": "যাচাইকৃত জাতিসংঘ প্রতিবেদনের মূল তথ্য"
       },
       "excerpt": {
-        "en": "OHCHR found reasonable grounds to believe that up to 1,400 people may have been killed between 1 July and 15 August 2024 — including 12–13% children and 44 police personnel — the vast majority shot by security forces, alongside documented post-5 August retaliatory killings and attacks targeting Awami League figures, police, and minority communities.",
-        "bn": "OHCHR-এর তদন্তে ১ জুলাই থেকে ১৫ আগস্ট ২০২৪-এর মধ্যে সর্বোচ্চ ১,৪০০ জন নিহত হওয়ার যুক্তিসঙ্গত প্রমাণ মিলেছে—যার মধ্যে ১২–১৩% শিশু ও ৪৪ জন পুলিশ সদস্য। অধিকাংশই নিরাপত্তা বাহিনীর গুলিতে নিহত; পাশাপাশি ৫ আগস্টের পর প্রতিশোধমূলক হত্যা এবং সংখ্যালঘু ও আওয়ামী লীগ সংশ্লিষ্টদের ওপর হামলার তথ্যও নথিভুক্ত হয়েছে।"
+        "en": "OHCHR found reasonable grounds to believe that up to 1,400 people may have been killed between 1 July and 15 August 2024, including 12–13% children and 44 police personnel, the vast majority shot by security forces, alongside documented post-5 August retaliatory killings and attacks targeting Awami League figures, police, and minority communities.",
+        "bn": "OHCHR-এর তদন্তে ১ জুলাই থেকে ১৫ আগস্ট ২০২৪-এর মধ্যে সর্বোচ্চ ১,৪০০ জন নিহত হওয়ার যুক্তিসঙ্গত প্রমাণ মিলেছে, যার মধ্যে ১২–১৩% শিশু ও ৪৪ জন পুলিশ সদস্য। অধিকাংশই নিরাপত্তা বাহিনীর গুলিতে নিহত; পাশাপাশি ৫ আগস্টের পর প্রতিশোধমূলক হত্যা এবং সংখ্যালঘু ও আওয়ামী লীগ সংশ্লিষ্টদের ওপর হামলার তথ্যও নথিভুক্ত হয়েছে।"
       },
       "context": {
         "en": "Commissioned at the interim government's invitation in 2024, this represents the most detailed independent international investigation of the uprising so far.",
@@ -391,6 +391,216 @@ window.ENCYCLOPEDIA = {
         "bn": "কেন এটি এখনো অন্তর্বর্তী হিসাব: OHCHR নিজেই ‘সর্বোচ্চ ১,৪০০’ সংখ্যাটিকে চূড়ান্ত ফরেনসিক তালিকা নয়, বরং সম্ভাব্য ঊর্ধ্বসীমা হিসেবে উল্লেখ করেছে। সরকারি গেজেট, হাসপাতালের নথি ও এনজিও তালিকার মধ্যে এখনো পার্থক্য রয়েছে এবং বিচারপ্রক্রিয়া ২০২৬ সালেও চলমান।"
       },
       "sourceUrl": "https://www.ohchr.org/en/press-releases/2025/02/bangladesh-un-report-finds-brutal-systematic-repression-protests-calls"
+    },
+    {
+      "id": "mahasthan-300bce",
+      "era": "c. 3rd c. BCE",
+      "module": "02-ancient-ports-and-empires",
+      "author": {
+        "en": "Mauryan Mahamatra (Pundranagara)",
+        "bn": "মৌর্য মহামাত্র (পুণ্ড্রনগর)"
+      },
+      "work": {
+        "en": "Mahasthan Brahmi Stone Inscription (6 lines, Prakrit)",
+        "bn": "মহাস্থান ব্রাহ্মী শিলালিপি (৬ লাইন, প্রাকৃত)"
+      },
+      "excerptType": {
+        "en": "Public-domain epigraphic translation (after D. R. Bhandarkar)",
+        "bn": "প্রাচীন শিলালিপির অনুবাদ (ডি. আর. ভাণ্ডারকর অনুসরণে)"
+      },
+      "excerpt": {
+        "en": "Order to the Mahamatra at Pundranagara: distribute paddy and gandaka coins from the royal granary and treasury to the Samvamgiya people during distress caused by flood, fire, or famine. When plenty returns, replenish the storehouse.",
+        "bn": "পুণ্ড্রনগরের মহামাত্রের প্রতি নির্দেশ: বন্যা, অগ্নিকাণ্ড বা দুর্ভিক্ষের মতো দুর্যোগে সংবঙ্গীয় জনগণের মধ্যে রাজকীয় শস্যাগার ও কোষাগার থেকে ধান ও গণ্ডক মুদ্রা বিতরণ করতে হবে। সুদিন ফিরলে সেই ভান্ডার পুনরায় পূর্ণ করতে হবে।"
+      },
+      "context": {
+        "en": "Discovered in 1931 at Mahasthangarh (Bogura), this 6-line limestone slab is Bengal's oldest deciphered writing, proving organized urban disaster relief existed in the delta over 2,300 years ago.",
+        "bn": "১৯৩১ সালে বগুড়ার মহাস্থানগড়ে আবিষ্কৃত এই ৬ লাইনের শিলালিপি বাংলা অঞ্চলের প্রাচীনতম পাঠোদ্ধারকৃত লেখ, যা ২,৩০০ বছর আগেও সংগঠিত দুর্যোগ ত্রাণব্যবস্থার প্রমাণ দেয়।"
+      },
+      "missingOrWrong": {
+        "en": "What it leaves out: A stone edict reveals administrative intent, not whether grain actually reached poorer non-urban families. It names an elite guild or clan (Samvamgiyas) without showing how enslaved or lower-caste laborers fared in famine.",
+        "bn": "যা বাদ পড়েছে: রাজকীয় নির্দেশ থেকে বোঝা যায় প্রশাসন কী করতে চেয়েছিল, কিন্তু প্রকৃতপক্ষে গ্রামের দরিদ্র বা প্রান্তিক শ্রমজীবীদের কাছে সেই শস্য পৌঁছেছিল কি না, তার কোনো স্বাধীন প্রমাণ এতে নেই।"
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/Early_Indian_epigraphy"
+    },
+    {
+      "id": "diodorus-gangaridai",
+      "era": "c. 1st c. BCE",
+      "module": "02-ancient-ports-and-empires",
+      "author": {
+        "en": "Diodorus Siculus (drawing on Megasthenes)",
+        "bn": "ডিওডোরাস সিকুলাস (মেগাস্থিনিস অনুসরণে)"
+      },
+      "work": {
+        "en": "Bibliotheca Historica (Book II & XVII)",
+        "bn": "বিবলিওথেকা হিস্টোরিকা (দ্বিতীয় ও সপ্তদশ খণ্ড)"
+      },
+      "excerptType": {
+        "en": "Structured paraphrase of classical Greek record",
+        "bn": "প্রাচীন গ্রিক বিবরণের সারসংক্ষেপ"
+      },
+      "excerpt": {
+        "en": "Beyond the Ganges dwells the nation of the Gangaridai, possessing a vast force of the largest war elephants. On learning of their strength and numbers, Alexander's exhausted troops refused to march farther east across the river.",
+        "bn": "গঙ্গার তীরে গঙ্গারিডাই জাতির বসবাস, যাদের কাছে রয়েছে বিপুল সংখ্যক বৃহৎ যুদ্ধহস্তী। তাদের শক্তি ও সংখ্যা সম্পর্কে জেনে আলেকজান্ডারের ক্লান্ত সৈন্যদল নদী পার হয়ে পূর্বদিকে আর অগ্রসর হতে অস্বীকার করে।"
+      },
+      "context": {
+        "en": "Classical Greek and Roman writers (Diodorus, Plutarch, Curtius) cite Gangaridai (linked archaeologically to Wari-Bateshwar and Chandraketugarh) as a formidable delta power in 326 BCE.",
+        "bn": "গ্রিক ও রোমান লেখকেরা (ডিওডোরাস, প্লুটার্ক, কার্টিয়াস) খ্রিস্টপূর্ব ৩২৬ অব্দে গঙ্গারিডাইকে একটি শক্তিশালী বদ্বীপ রাজ্য হিসেবে উল্লেখ করেছেন, যার প্রত্নতাত্ত্বিক যোগসূত্র ওয়ারী-বটেশ্বর ও চন্দ্রকেতুগড়ের সাথে পাওয়া যায়।"
+      },
+      "missingOrWrong": {
+        "en": "What was wrong or exaggerated: Greek authors never visited the eastern delta personally. Reported numbers (up to 4,000 war elephants) likely reflect rumors amplified by Macedonian soldiers eager to return home, not a verified military census.",
+        "bn": "অতিরঞ্জন ও সীমাবদ্ধতা: গ্রিক লেখকেরা কেউ সরাসরি পূর্ববাংলায় আসেননি। চার হাজার যুদ্ধহস্তীর মতো বিশাল সংখ্যা সম্ভবত ঘরে ফিরতে ব্যাকুল সৈন্যদের প্রচারিত জনশ্রুতির অতিরঞ্জন, কোনো যাচাইকৃত সেনা-গণনা নয়।"
+      },
+      "sourceUrl": "https://en.banglapedia.org/index.php/Archaeology"
+    },
+    {
+      "id": "sulaiman-ruhmi-851",
+      "era": "851 CE",
+      "module": "03-sultanate-sufis-and-mughal-wealth",
+      "author": {
+        "en": "Sulaiman al-Tajir (and Abu Zayd)",
+        "bn": "সুলাইমান আল-তাজির (ও আবু জায়েদ)"
+      },
+      "work": {
+        "en": "Akhbar al-Sin wa'l-Hind (Accounts of China & India)",
+        "bn": "আখবার আল-সিন ওয়াল-হিন্দ (চীন ও ভারতের বিবরণ)"
+      },
+      "excerptType": {
+        "en": "Structured summary / paraphrase of 9th-c. Arabic trade log",
+        "bn": "নবম শতকের আরবি বাণিজ্য বিবরণের সারসংক্ষেপ"
+      },
+      "excerpt": {
+        "en": "The kingdom of Ruhmi produces cotton cloth so impossibly fine and delicate that a full dress made of it can be passed through a signet ring. They trade using cowrie shells as currency and maintain armies with immense war elephants.",
+        "bn": "রুহমি রাজ্যে এমন অবিশ্বাস্য সূক্ষ্ম সুতিবস্ত্র তৈরি হয় যে একটি পুরো পোশাক একটি আংটির ভেতর দিয়ে গলিয়ে নেওয়া যায়। তারা বিনিময়ের মাধ্যম হিসেবে কড়ি ব্যবহার করে এবং তাদের বিশাল হস্তীবাহিনী রয়েছে।"
+      },
+      "context": {
+        "en": "Earliest surviving Arabic merchant reference to eastern Bengal (identified by many historians with Pala-era or southeastern Samatata/Harikela polities), predating the Bengal Sultanate by 350 years.",
+        "bn": "বাংলার সাথে আরব ও পারস্যের সমুদ্র-বাণিজ্যের প্রাচীনতম টিকে থাকা লিখিত সাক্ষ্য এটি, যা সুলতানি আমল শুরুর প্রায় ৩৫০ বছর আগেই পূর্ববাংলার মসলিন ও কড়ি অর্থনীতির কথা জানায়।"
+      },
+      "missingOrWrong": {
+        "en": "What it leaves out: Coastal merchant logs blend hearsay from ports across South Asia and rarely identify exact inland boundaries. Passing cloth through a ring describes elite royal grades, not everyday cotton worn by rural cultivators.",
+        "bn": "যা বাদ পড়েছে: উপকূলীয় বণিকদের বিবরণে শোনা কথা মিশে থাকে এবং এতে ভেতরের রাজ্যের সুনির্দিষ্ট সীমা স্পষ্ট নয়। আংটির ভেতর দিয়ে কাপড় যাওয়ার বিবরণ কেবল অভিজাত শ্রেণির অতিসূক্ষ্ম বস্ত্রের ক্ষেত্রে প্রযোজ্য ছিল।"
+      },
+      "sourceUrl": "https://en.banglapedia.org/index.php/Bangla_Literature"
+    },
+    {
+      "id": "nil-darpan-1860",
+      "era": "1860 CE",
+      "module": "04-plassey-colonial-extraction-and-revolts",
+      "author": {
+        "en": "Dinabandhu Mitra (English ed. via Rev. James Long)",
+        "bn": "দীনবন্ধু মিত্র (ইংরেজি প্রকাশনায় রেভ. জেমস লং)"
+      },
+      "work": {
+        "en": "Nil Darpan (The Indigo Planting Mirror)",
+        "bn": "নীল দর্পণ নাটক (ঢাকা, ১৮৬০)"
+      },
+      "excerptType": {
+        "en": "Context summary of landmark public-domain protest play",
+        "bn": "ঐতিহাসিক প্রতিবাদী নাটকের সারসংক্ষেপ"
+      },
+      "excerpt": {
+        "en": "Published anonymously in Dhaka in 1860, the play dramatizes how European indigo planters trapped Bengali ryots in fraudulent advances (dadon), seized fertile food-grain plots, flogged resisters, and used colonial courts to silence complaints.",
+        "bn": "১৮৬০ সালে ঢাকা থেকে বেনামে প্রকাশিত এই নাটকে দেখানো হয় কীভাবে ইউরোপীয় নীলকররা দাদন ও প্রতারণার ফাঁদে ফেলে কৃষকদের ধানজমি কেড়ে নিত, অত্যাচার চালাত এবং ঔপনিবেশিক আদালতের মাধ্যমে প্রতিবাদ দমন করত।"
+      },
+      "context": {
+        "en": "Rev. James Long was fined 1,000 rupees and jailed for one month by an all-white Calcutta jury for circulating its English translation (1861), directly spotlighting the 1859 to 1860 Indigo Revolt.",
+        "bn": "ইংরেজি অনুবাদ প্রচারের দায়ে শ্বেতাঙ্গ জুরি রেভারেন্ড জেমস লংকে ১,০০০ টাকা জরিমানা ও এক মাসের কারাদণ্ড দেয়; নাটকটি নীল বিদ্রোহকে (১৮৫৯ থেকে ১৮৬০) সর্বভারতীয় আলোচনায় নিয়ে আসে।"
+      },
+      "missingOrWrong": {
+        "en": "What it leaves out: As a sympathetic bhadralok playwright, Mitra frames peasants largely as tragic victims awaiting educated rescue, understating how rural women, Muslim villagers, and armed lathiyals organized grassroots resistance themselves.",
+        "bn": "যা বাদ পড়েছে: শিক্ষিত মধ্যবিত্ত দৃষ্টিভঙ্গিতে লেখা হওয়ায় কৃষকদের প্রায়ই অসহায় ভুক্তভোগী হিসেবে দেখানো হয়েছে; গ্রামীণ নারী ও লাঠিয়ালরা নিজেরা কীভাবে সক্রিয় প্রতিরোধ গড়ে তুলেছিল তা এখানে কম উঠে এসেছে।"
+      },
+      "sourceUrl": "https://en.banglapedia.org/index.php/Long,_Rev._James"
+    },
+    {
+      "id": "tagore-1919-letter",
+      "era": "31 May 1919",
+      "module": "05-renaissance-1905-partition-and-1943-famine",
+      "author": {
+        "en": "Rabindranath Tagore",
+        "bn": "রবীন্দ্রনাথ ঠাকুর"
+      },
+      "work": {
+        "en": "Letter to Viceroy Lord Chelmsford (Renouncing Knighthood)",
+        "bn": "ভাইসরয় লর্ড চেমসফোর্ডকে লেখা নাইটহুড ত্যাগের চিঠি"
+      },
+      "excerptType": {
+        "en": "Public-domain letter (short verified excerpt)",
+        "bn": "ঐতিহাসিক চিঠির সংক্ষিপ্ত উদ্ধৃতি"
+      },
+      "excerpt": {
+        "en": "The time has come when the badge of honour makes our shame glaring in their incongruous text of humiliation, and I, for my part, wish to stand shorn of all special distinctions, by the side of those of my countrymen who, for their so-called insignificance, are liable to suffer degradation not fit for human beings.",
+        "bn": "সময় এসেছে যখন সম্মানের এই পদক আমাদের অপমানের অসামঞ্জস্যপূর্ণ প্রেক্ষাপটে আমাদের লজ্জাকেই প্রকট করে তোলে; তাই আমি সব বিশেষ মর্যাদা ত্যাগ করে আমার সেইসব দেশবাসীর পাশে দাঁড়াতে চাই, যাদের কথিত নগণ্যতার কারণে মানুষের অযোগ্য লাঞ্ছনা সইতে হয়।"
+      },
+      "context": {
+        "en": "Written six weeks after the Jallianwala Bagh massacre in Amritsar (13 April 1919), Tagore renounced his 1915 British knighthood while prominent moderate leaders were still debating polite petitions.",
+        "bn": "১৯১৯ সালের ১৩ এপ্রিল জালিয়ানওয়ালাবাগ হত্যাকাণ্ডের ছয় সপ্তাহ পর রবীন্দ্রনাথ তার ১৯১৫ সালে পাওয়া ব্রিটিশ নাইটহুড খেতাব ত্যাগ করেন, যখন অনেক নেতা তখনও নম্র আবেদনপত্র নিয়ে বিতর্ক করছিলেন।"
+      },
+      "missingOrWrong": {
+        "en": "What critics note: Tagore's moral eloquence was iconic, yet critics from subaltern and East Bengal Muslim traditions note his estates in Shahzadpur/Shilaidaha operated inside the same zamindari rent structure that exploited rural tenants.",
+        "bn": "সমালোচকদের দৃষ্টিভঙ্গি: নৈতিক প্রতিবাদ হিসেবে এই চিঠি অনন্য হলেও সমালোচকেরা মনে করিয়ে দেন যে শিলাইদহ ও শাহজাদপুরে তাঁর নিজের জমিদারিও সেই একই চিরস্থায়ী বন্দোবস্ত কাঠামোর ওপর দাঁড়িয়ে ছিল।"
+      },
+      "sourceUrl": "https://timesofindia.indiatimes.com/india/jallianwala-bagh-massacre-104th-anniversary-revisiting-the-tragedy-and-its-aftermath/articleshow/99452520.cms"
+    },
+    {
+      "id": "lahore-res-1940",
+      "era": "23 Mar 1940",
+      "module": "05-renaissance-1905-partition-and-1943-famine",
+      "author": {
+        "en": "All-India Muslim League (moved by A. K. Fazlul Huq)",
+        "bn": "নিখিল ভারত মুসলিম লীগ (প্রস্তাবক: এ. কে. ফজলুল হক)"
+      },
+      "work": {
+        "en": "Lahore Resolution (Clause 2, plural 'Independent States')",
+        "bn": "লাহোর প্রস্তাব (দ্বিতীয় ধারা: বহুবচন 'স্বাধীন রাষ্ট্রসমূহ')"
+      },
+      "excerptType": {
+        "en": "Public-domain constitutional resolution (verified excerpt)",
+        "bn": "সাংবিধানিক প্রস্তাবের যাচাইকৃত উদ্ধৃতি"
+      },
+      "excerpt": {
+        "en": "Areas in which the Muslims are numerically in a majority as in the North-Western and Eastern Zones of India should be grouped to constitute 'Independent States' in which the constituent units shall be autonomous and sovereign.",
+        "bn": "ভারতের উত্তর-পশ্চিম ও পূর্বাঞ্চলের মতো যেসব ভৌগোলিক এলাকায় মুসলমানরা সংখ্যাগরিষ্ঠ, সেগুলোকে একত্রিত করে ‘স্বাধীন রাষ্ট্রসমূহ’ গঠন করতে হবে, যেখানে অঙ্গরাজ্যগুলো হবে স্বায়ত্তশাসিত ও সার্বভৌম।"
+      },
+      "context": {
+        "en": "Presented by Bengal Premier A. K. Fazlul Huq, the 1940 text explicitly spoke in the plural ('Independent States'). Only in April 1946 did the Delhi Convention amend it to a single state, sparking decades of East Bengal autonomy debates.",
+        "bn": "বাংলার প্রধানমন্ত্রী এ. কে. ফজলুল হক উত্থাপিত ১৯৪০ সালের মূল প্রস্তাবে স্পষ্টভাবে বহুবচনে ‘স্বাধীন রাষ্ট্রসমূহ’ লেখা ছিল। ১৯৪৬ সালের দিল্লি কনভেনশনে এটিকে একক রাষ্ট্রে বদলে দেওয়াই পরবর্তী স্বায়ত্তশাসন আন্দোলনের অন্যতম সূত্র হয়ে ওঠে।"
+      },
+      "missingOrWrong": {
+        "en": "What it leaves out: Invoking 'majority zones' glossed over massive Hindu, Sikh, Dalit, and indigenous populations inside Bengal and Punjab. Neither boundary maps nor realistic minority-security enforcement mechanisms were specified.",
+        "bn": "যা বাদ পড়েছে: ‘সংখ্যাগরিষ্ঠ অঞ্চল’ বললেও বাংলা ও পাঞ্জাবের বিপুল হিন্দু, শিখ, দলিত ও আদিবাসী জনগোষ্ঠীর বাস্তবতা এতে উপেক্ষিত ছিল। সুনির্দিষ্ট সীমানা বা সংখ্যালঘু সুরক্ষার কোনো বাস্তব কাঠামো এতে দেওয়া হয়নি।"
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/Lahore_Resolution"
+    },
+    {
+      "id": "bd-constitution-1972",
+      "era": "4 Nov 1972",
+      "module": "08-rebuilding-bangladesh-1972-2023",
+      "author": {
+        "en": "Constituent Assembly of Bangladesh",
+        "bn": "বাংলাদেশ গণপরিষদ"
+      },
+      "work": {
+        "en": "Constitution of the People's Republic of Bangladesh (Preamble)",
+        "bn": "গণপ্রজাতন্ত্রী বাংলাদেশের সংবিধান (প্রস্তাবনা, ১৯৭২)"
+      },
+      "excerptType": {
+        "en": "Structured summary of foundational constitutional text",
+        "bn": "মূল সংবিধানের চার মূলনীতির সারসংক্ষেপ"
+      },
+      "excerpt": {
+        "en": "Adopted in November 1972, the original preamble established four fundamental state principles: nationalism, socialism, democracy, and secularism, framing independence as a historic struggle for national liberation.",
+        "bn": "১৯৭২ সালের ৪ নভেম্বর গৃহীত মূল সংবিধানের প্রস্তাবনায় জাতীয়তাবাদ, সমাজতন্ত্র, গণতন্ত্র ও ধর্মনিরপেক্ষতা এই চারটিকে রাষ্ট্রের মূলনীতি হিসেবে ঘোষণা করা হয় এবং স্বাধীনতাকে জাতীয় মুক্তির ঐতিহাসিক সংগ্রাম বলে সংজ্ঞায়িত করা হয়।"
+      },
+      "context": {
+        "en": "Drafted within a year of liberation under Dr. Kamal Hossain's committee, the charter has been amended 17 times (through 2024), notably shifting provisions around secularism, state religion, executive power, and the caretaker government.",
+        "bn": "মুক্তিযুদ্ধের এক বছরের মধ্যেই ড. কামাল হোসেনের নেতৃত্বাধীন কমিটির মাধ্যমে রচিত এই সংবিধান এ পর্যন্ত ১৭ বার সংশোধিত হয়েছে, যেখানে ধর্মনিরপেক্ষতা, রাষ্ট্রধর্ম, নির্বাহী ক্ষমতা ও তত্ত্বাবধায়ক সরকার নিয়ে বড় পরিবর্তন এসেছে।"
+      },
+      "missingOrWrong": {
+        "en": "What was left out: Defining citizenship strictly as 'Bengali' (Article 6) alienated Chakma, Marma, Santal, Garo, and other indigenous communities, while the 1975 Fourth Amendment later replaced multi-party parliamentary rule within three years.",
+        "bn": "যা বাদ পড়েছে: ৬ নম্বর অনুচ্ছেদে নাগরিকদের কেবল ‘বাঙালি’ হিসেবে সংজ্ঞায়িত করায় চাকমা, মারমা, সাঁওতাল ও গারোসহ আদিবাসী জনগোষ্ঠী বাদ পড়ে যায়। আবার তিন বছরের মাথায় ১৯৭৫ সালের চতুর্থ সংশোধনী বহুদলীয় সংসদীয় ব্যবস্থা বদলে দেয়।"
+      },
+      "sourceUrl": "https://en.wikipedia.org/wiki/Constitution_of_Bangladesh"
     }
   ],
   "themes": [
@@ -406,7 +616,7 @@ window.ENCYCLOPEDIA = {
       },
       "lead": {
         "en": "Too many Bengal histories treat women as symbols (motherland, victim, ornament) instead of actors. Across reform schools, armed anti-colonialism, peasant uprisings, 1971, and garment factories, Bengali women repeatedly reshaped society.",
-        "bn": "অনেক ইতিহাসে নারীকে শুধু প্রতীক বা ভুক্তভোগী হিসেবে দেখানো হয়। শিক্ষাসংস্কার, সশস্ত্র উপনিবেশবিরোধী আন্দোলন, কৃষক বিদ্রোহ, ১৯৭১ এবং পোশাকশিল্প—প্রতিটি পর্বেই বাংলার নারীরা ইতিহাস গড়েছেন।"
+        "bn": "অনেক ইতিহাসে নারীকে শুধু প্রতীক বা ভুক্তভোগী হিসেবে দেখানো হয়। শিক্ষাসংস্কার, সশস্ত্র উপনিবেশবিরোধী আন্দোলন, কৃষক বিদ্রোহ, ১৯৭১ এবং পোশাকশিল্প, প্রতিটি পর্বেই বাংলার নারীরা ইতিহাস গড়েছেন।"
       },
       "sections": [
         {
@@ -425,7 +635,7 @@ window.ENCYCLOPEDIA = {
             "bn": "ঔপনিবেশিক প্রতিরোধ ও কৃষক আন্দোলন: প্রীতিলতা, তেভাগা ও ইলা মিত্র"
           },
           "p": {
-            "en": "Pritilata Waddedar (1911–1932) led the 1932 Pahartali European Club attack in Chattogram, becoming a symbol of militant anti-colonial resistance. In 1946–50, rural women formed frontline 'Nari Bahini' units in the Tebhaga sharecropper uprising — sounding conch shells and guarding harvests with brooms and sticks. Ila Mitra (1925–2002) led Santal and peasant fighters at Nachole (1950), enduring brutal police torture in East Pakistan jails before international outrage secured her 1954 medical parole.",
+            "en": "Pritilata Waddedar (1911–1932) led the 1932 Pahartali European Club attack in Chattogram, becoming a symbol of militant anti-colonial resistance. In 1946–50, rural women formed frontline 'Nari Bahini' units in the Tebhaga sharecropper uprising, sounding conch shells and guarding harvests with brooms and sticks. Ila Mitra (1925–2002) led Santal and peasant fighters at Nachole (1950), enduring brutal police torture in East Pakistan jails before international outrage secured her 1954 medical parole.",
             "bn": "প্রীতিলতা ওয়াদ্দেদার (১৯১১–১৯৩২) চট্টগ্রামের পাহাড়তলী ইউরোপিয়ান ক্লাব আক্রমণে নেতৃত্ব দেন (১৯৩২)। ১৯৪৬–৫০-এর তেভাগা আন্দোলনে গ্রামীণ নারীরা ‘নারী বাহিনী’ গড়ে শাঁখ বাজিয়ে ও ঝাঁটা-লাঠি হাতে ফসল রক্ষা করেন। ইলা মিত্র (১৯২৫–২০০২) নাচোলে সাঁওতাল ও কৃষকদের নেতৃত্ব দেন (১৯৫০) এবং পুলিশের চরম নির্যাতন সহ্য করেন।"
           }
         },
@@ -435,8 +645,8 @@ window.ENCYCLOPEDIA = {
             "bn": "১৯৭১ ও বীরাঙ্গনা সাক্ষ্য"
           },
           "p": {
-            "en": "Women fought as armed guerrillas, medics, spies, and couriers in 1971 — yet hundreds of thousands also survived wartime sexual violence by Pakistani forces and collaborators. While Sheikh Mujib bestowed the title 'Birangona' (War Heroine) intending honor, social stigma silenced most survivors for decades. Oral historians (Nilima Ibrahim, Nayanika Mookherjee, Yasmin Saikia) note that state narratives often praised 'martyrdom' while neglecting everyday rehabilitation.",
-            "bn": "১৯৭১ সালে নারীরা সরাসরি গেরিলা, চিকিৎসক ও বার্তাবাহক হিসেবে লড়েছেন; পাশাপাশি বহু নারী ভয়াবহ যৌন সহিংসতার শিকার হন। রাষ্ট্র তাদের ‘বীরাঙ্গনা’ উপাধি দিলেও সামাজিক কলঙ্কের ভয়ে বহু ভুক্তভোগী দশকের পর দশক নীরব থাকতে বাধ্য হন। নীলিমা ইব্রাহিম, নয়নিকা মুখার্জি ও ইয়াসমিন সাইকিয়ার মতো গবেষকরা দেখান—রাষ্ট্রীয় স্তুতি থাকলেও বাস্তব পুনর্বাসন ছিল অপ্রতুল।"
+            "en": "Women fought as armed guerrillas, medics, spies, and couriers in 1971, yet hundreds of thousands also survived wartime sexual violence by Pakistani forces and collaborators. While Sheikh Mujib bestowed the title 'Birangona' (War Heroine) intending honor, social stigma silenced most survivors for decades. Oral historians (Nilima Ibrahim, Nayanika Mookherjee, Yasmin Saikia) note that state narratives often praised 'martyrdom' while neglecting everyday rehabilitation.",
+            "bn": "১৯৭১ সালে নারীরা সরাসরি গেরিলা, চিকিৎসক ও বার্তাবাহক হিসেবে লড়েছেন; পাশাপাশি বহু নারী ভয়াবহ যৌন সহিংসতার শিকার হন। রাষ্ট্র তাদের ‘বীরাঙ্গনা’ উপাধি দিলেও সামাজিক কলঙ্কের ভয়ে বহু ভুক্তভোগী দশকের পর দশক নীরব থাকতে বাধ্য হন। নীলিমা ইব্রাহিম, নয়নিকা মুখার্জি ও ইয়াসমিন সাইকিয়ার মতো গবেষকরা দেখান, রাষ্ট্রীয় স্তুতি থাকলেও বাস্তব পুনর্বাসন ছিল অপ্রতুল।"
           }
         },
         {
@@ -445,14 +655,14 @@ window.ENCYCLOPEDIA = {
             "bn": "পোশাকশ্রমিক ও সমকালীন অর্থনীতি"
           },
           "p": {
-            "en": "From the 1980s onward, millions of young women migrating from rural villages staffed Bangladesh's $38.7B+ garment export sector — transforming household bargaining power, fertility rates, and female school enrollment. Yet low wages, unsafe factories (culminating in the 2013 Rana Plaza collapse, killing 1,134), and unequal union representation show why economic participation and dignity must be studied separately.",
+            "en": "From the 1980s onward, millions of young women migrating from rural villages staffed Bangladesh's $38.7B+ garment export sector, transforming household bargaining power, fertility rates, and female school enrollment. Yet low wages, unsafe factories (culminating in the 2013 Rana Plaza collapse, killing 1,134), and unequal union representation show why economic participation and dignity must be studied separately.",
             "bn": "১৯৮০-র দশক থেকে গ্রাম থেকে আসা লাখো নারী বাংলাদেশের পোশাকশিল্পকে (FY26-এ ৩৮.৭ বিলিয়ন ডলার) দাঁড় করিয়েছেন, যা পরিবারের অর্থনৈতিক ক্ষমতা ও নারীশিক্ষার হার বাড়িয়েছে। তবে কম মজুরি, অনিরাপদ কারখানা (২০১৩-র রানা প্লাজায় ১,১৩৪ জন নিহত) ও দুর্বল ট্রেড ইউনিয়ন অধিকার দেখিয়ে দেয় যে শ্রম-অংশগ্রহণ আর পূর্ণ মর্যাদা এক কথা নয়।"
           }
         }
       ],
       "caveat": {
-        "en": "Historiographical note: Class and caste shape whose voices survive — elite Dhaka/Kolkata letters (Rokeya, Lila Nag) are digitized and quoted, whereas rural Tebhaga, Birangona, and garment-worker accounts often survive only through oral interviews.",
-        "bn": "গবেষণা সতর্কতা: শ্রেণি ও বর্ণ নির্ধারণ করে কার কণ্ঠস্বর নথিতে টিকে থাকে—ঢাকা-কলকাতার অভিজাত নারীদের চিঠি সহজে পাওয়া গেলেও গ্রামীণ তেভাগা, বীরাঙ্গনা ও পোশাকশ্রমিকদের অভিজ্ঞতা টিকে আছে মূলত মৌখিক সাক্ষাৎকারে।"
+        "en": "Historiographical note: Class and caste shape whose voices survive, elite Dhaka/Kolkata letters (Rokeya, Lila Nag) are digitized and quoted, whereas rural Tebhaga, Birangona, and garment-worker accounts often survive only through oral interviews.",
+        "bn": "গবেষণা সতর্কতা: শ্রেণি ও বর্ণ নির্ধারণ করে কার কণ্ঠস্বর নথিতে টিকে থাকে, ঢাকা-কলকাতার অভিজাত নারীদের চিঠি সহজে পাওয়া গেলেও গ্রামীণ তেভাগা, বীরাঙ্গনা ও পোশাকশ্রমিকদের অভিজ্ঞতা টিকে আছে মূলত মৌখিক সাক্ষাৎকারে।"
       }
     },
     {
@@ -467,7 +677,7 @@ window.ENCYCLOPEDIA = {
       },
       "lead": {
         "en": "Bengal is never only Bengali-speaking or Delta-plain. Hills, tea gardens, river-gypsy fleets, Dalit agrarian reform, and post-1947 displaced Urdu-speaking camps all belong to the region's honest history.",
-        "bn": "বাংলা কেবল সমতলভূমি বা শুধু বাংলাভাষীদের ইতিহাস নয়। পাহাড়, চা-বাগান, বেদে নৌবহর, দলিত আন্দোলন এবং ১৯৪৭-পরবর্তী উর্দুভাষী ক্যাম্প—সবই এ ভূখণ্ডের অবিচ্ছেদ্য অংশ।"
+        "bn": "বাংলা কেবল সমতলভূমি বা শুধু বাংলাভাষীদের ইতিহাস নয়। পাহাড়, চা-বাগান, বেদে নৌবহর, দলিত আন্দোলন এবং ১৯৪৭-পরবর্তী উর্দুভাষী ক্যাম্প, সবই এ ভূখণ্ডের অবিচ্ছেদ্য অংশ।"
       },
       "sections": [
         {
@@ -496,8 +706,8 @@ window.ENCYCLOPEDIA = {
             "bn": "নমঃশূদ্র ও মতুয়া আন্দোলন (হরিচাঁদ ও গুরুচাঁদ ঠাকুর)"
           },
           "p": {
-            "en": "Originating around 1860 at Orakandi (Faridpur/Gopalganj), Harichand Thakur and his son Guruchand Thakur led one of South Asia's earliest organized Dalit liberation movements — preaching anti-caste dignity, literacy (Dr. C. S. Mead School, 1907), widow remarriage (1909), and staging an 1873 general strike refusing servitude to upper-caste landlords. Following 1947 and 1950 communal violence, many Matua Namashudras migrated to West Bengal (Thakurnagar), making them politically pivotal on both sides of the border.",
-            "bn": "প্রায় ১৮৬০ সালে ওড়াকান্দিতে (গোপালগঞ্জ) হরিচাঁদ ঠাকুর ও পরে তাঁর পুত্র গুরুচাঁদ ঠাকুর দক্ষিণ এশিয়ার অন্যতম প্রথম সংগঠিত দলিত আন্দোলন গড়ে তোলেন—বর্ণবৈষম্যের বিরোধিতা, শিক্ষা বিস্তার (১৯০৭), বিধবা বিবাহ (১৯০৯) এবং ১৮৭৩-এর জমিদারবিরোধী ধর্মঘট। ১৯৪৭ ও ১৯৫০-এর সহিংসতার পর বহু মতুয়া নমঃশূদ্র পশ্চিমবঙ্গের ঠাকুরনগরে পাড়ি জমান।"
+            "en": "Originating around 1860 at Orakandi (Faridpur/Gopalganj), Harichand Thakur and his son Guruchand Thakur led one of South Asia's earliest organized Dalit liberation movements, preaching anti-caste dignity, literacy (Dr. C. S. Mead School, 1907), widow remarriage (1909), and staging an 1873 general strike refusing servitude to upper-caste landlords. Following 1947 and 1950 communal violence, many Matua Namashudras migrated to West Bengal (Thakurnagar), making them politically pivotal on both sides of the border.",
+            "bn": "প্রায় ১৮৬০ সালে ওড়াকান্দিতে (গোপালগঞ্জ) হরিচাঁদ ঠাকুর ও পরে তাঁর পুত্র গুরুচাঁদ ঠাকুর দক্ষিণ এশিয়ার অন্যতম প্রথম সংগঠিত দলিত আন্দোলন গড়ে তোলেন, বর্ণবৈষম্যের বিরোধিতা, শিক্ষা বিস্তার (১৯০৭), বিধবা বিবাহ (১৯০৯) এবং ১৮৭৩-এর জমিদারবিরোধী ধর্মঘট। ১৯৪৭ ও ১৯৫০-এর সহিংসতার পর বহু মতুয়া নমঃশূদ্র পশ্চিমবঙ্গের ঠাকুরনগরে পাড়ি জমান।"
           }
         },
         {
@@ -506,7 +716,7 @@ window.ENCYCLOPEDIA = {
             "bn": "চা-শ্রমিক, উর্দুভাষী জনগোষ্ঠী ও বেদে সমাজ"
           },
           "p": {
-            "en": "In Sylhet's tea estates, descendants of 19th-century indentured laborers brought from Chhotanagpur, Bihar, and Odisha still face among Bangladesh's lowest daily wages and insecure land rights. Urdu-speaking ('Bihari'/Stranded Pakistani) communities — caught between Partition (1947), wartime collaboration accusations (1971), and statelessness — only won formal Bangladeshi citizenship recognition via a 2008 High Court ruling, with many still living in cramped urban camps. River-nomadic Bede communities continue to struggle for permanent addresses, schooling, and healthcare.",
+            "en": "In Sylhet's tea estates, descendants of 19th-century indentured laborers brought from Chhotanagpur, Bihar, and Odisha still face among Bangladesh's lowest daily wages and insecure land rights. Urdu-speaking ('Bihari'/Stranded Pakistani) communities, caught between Partition (1947), wartime collaboration accusations (1971), and statelessness, only won formal Bangladeshi citizenship recognition via a 2008 High Court ruling, with many still living in cramped urban camps. River-nomadic Bede communities continue to struggle for permanent addresses, schooling, and healthcare.",
             "bn": "সিলেটের চা-বাগানে ১৯শ শতকে বিহার-উড়িষ্যা-ছোটনাগপুর থেকে আনা শ্রমিকদের বংশধররা এখনো নিম্নতম মজুরি ও ভূমির অধিকারহীনতার মুখোমুখি। উর্দুভাষী (‘বিহারি’) জনগোষ্ঠী ১৯৪৭ ও ১৯৭১-এর জটিল ইতিহাসে রাষ্ট্রহীন হয়ে পড়েছিল; ২০০৮ সালের হাইকোর্টের রায়ে নাগরিকত্ব স্বীকৃতি মিললেও অনেকেই এখনো ঘনবসতিপূর্ণ ক্যাম্পে বাস করেন। নদীনির্ভর বেদে সমাজ এখনো স্থায়ী ঠিকানা, শিক্ষা ও স্বাস্থ্যসেবার সংকটে রয়েছে।"
           }
         }
@@ -527,8 +737,8 @@ window.ENCYCLOPEDIA = {
         "bn": "পশ্চিমবঙ্গ ও বিশ্বজুড়ে বাঙালি প্রবাস (১৯৪৭–২০২৬)"
       },
       "lead": {
-        "en": "Partition split one linguistic and riverine civilization into two states. Modules 06–09 focus heavily on East Pakistan/Bangladesh — this companion sheet tracks West Bengal and the global Bengali diaspora side by side.",
-        "bn": "দেশভাগ একটি অভিন্ন ভাষা ও নদীসভ্যতাকে দুই রাষ্ট্রে বিভক্ত করে। ০৬–০৯ অধ্যায় মূলত পূর্ব পাকিস্তান/বাংলাদেশ-কেন্দ্রিক—এখানে পাশাপাশি পশ্চিমবঙ্গ ও বিশ্ব প্রবাসীদের তুলনামূলক গতিপথ তুলে ধরা হলো।"
+        "en": "Partition split one linguistic and riverine civilization into two states. Modules 06–09 focus heavily on East Pakistan/Bangladesh, this companion sheet tracks West Bengal and the global Bengali diaspora side by side.",
+        "bn": "দেশভাগ একটি অভিন্ন ভাষা ও নদীসভ্যতাকে দুই রাষ্ট্রে বিভক্ত করে। ০৬–০৯ অধ্যায় মূলত পূর্ব পাকিস্তান/বাংলাদেশ-কেন্দ্রিক, এখানে পাশাপাশি পশ্চিমবঙ্গ ও বিশ্ব প্রবাসীদের তুলনামূলক গতিপথ তুলে ধরা হলো।"
       },
       "table": {
         "headers": {
@@ -603,8 +813,8 @@ window.ENCYCLOPEDIA = {
         ]
       },
       "caveat": {
-        "en": "Why this matters: Comparing both Bengals punctures lazy myths — neither 'Bengal succeeded purely due to one party' nor 'culture alone determines economics.' Institutions, geography, federalism vs. sovereignty, and global trade shaped divergent paths.",
-        "bn": "কেন জরুরি: দুই বাংলার তুলনা সরলীকৃত ধারণা ভাঙে—ভৌগোলিক অবস্থান, যুক্তরাষ্ট্রীয় বনাম সার্বভৌম কাঠামো, ভূমি সংস্কার ও বিশ্ববাণিজ্য কীভাবে একই ভাষার মানুষকে ভিন্ন অর্থনৈতিক ও রাজনৈতিক পথে নিয়ে গেছে তা স্পষ্ট হয়।"
+        "en": "Why this matters: Comparing both Bengals punctures lazy myths, neither 'Bengal succeeded purely due to one party' nor 'culture alone determines economics.' Institutions, geography, federalism vs. sovereignty, and global trade shaped divergent paths.",
+        "bn": "কেন জরুরি: দুই বাংলার তুলনা সরলীকৃত ধারণা ভাঙে, ভৌগোলিক অবস্থান, যুক্তরাষ্ট্রীয় বনাম সার্বভৌম কাঠামো, ভূমি সংস্কার ও বিশ্ববাণিজ্য কীভাবে একই ভাষার মানুষকে ভিন্ন অর্থনৈতিক ও রাজনৈতিক পথে নিয়ে গেছে তা স্পষ্ট হয়।"
       }
     },
     {
@@ -627,8 +837,8 @@ window.ENCYCLOPEDIA = {
           "name": "Brahmi",
           "sample": "𑀩𑀁",
           "note": {
-            "en": "Mahasthan stone inscription — earliest written record in Bengal",
-            "bn": "মহাস্থানগড় শিলালিপি — বাংলার প্রাচীনতম লিপি"
+            "en": "Mahasthan stone inscription, earliest written record in Bengal",
+            "bn": "মহাস্থানগড় শিলালিপি, বাংলার প্রাচীনতম লিপি"
           }
         },
         {
@@ -645,8 +855,8 @@ window.ENCYCLOPEDIA = {
           "name": "Proto-Bengali",
           "sample": "বা",
           "note": {
-            "en": "Charyapada Buddhist-mystic verses — earliest Bangla literature",
-            "bn": "চর্যাপদ — বাংলা সাহিত্যের আদি নিদর্শন"
+            "en": "Charyapada Buddhist-mystic verses, earliest Bangla literature",
+            "bn": "চর্যাপদ, বাংলা সাহিত্যের আদি নিদর্শন"
           }
         },
         {
@@ -666,7 +876,7 @@ window.ENCYCLOPEDIA = {
             "bn": "সাহিত্য ও লোকায়ত দর্শন: চর্যাপদ, বাউল ও পুঁথি"
           },
           "p": {
-            "en": "The Charyapada (discovered in Nepal's royal archive in 1907 by Haraprasad Shastri) preserves 8th–12th century Sahajiya Buddhist songs in proto-Bangla. Centuries later, syncretic Puthi ballads (Alaol's Padmavati, Dobhashi texts blending Bangla-Arabic-Persian) and wandering Baul minstrels — most famously Lalon Shah (d. 1890) in Kushtia — questioned rigid caste and mosque-temple binaries from the village periphery.",
+            "en": "The Charyapada (discovered in Nepal's royal archive in 1907 by Haraprasad Shastri) preserves 8th–12th century Sahajiya Buddhist songs in proto-Bangla. Centuries later, syncretic Puthi ballads (Alaol's Padmavati, Dobhashi texts blending Bangla-Arabic-Persian) and wandering Baul minstrels, most famously Lalon Shah (d. 1890) in Kushtia, questioned rigid caste and mosque-temple binaries from the village periphery.",
             "bn": "১৯০৭ সালে হরপ্রসাদ শাস্ত্রী নেপালের রাজদরবার থেকে চর্যাপদ উদ্ধার করেন (৮ম–১২শ শতকের বৌদ্ধ সহজিয়া পদ)। পরবর্তীতে আলাওলের পদ্মাবতী ও দোভাষী পুঁথিসাহিত্য এবং কুষ্টিয়ার লালন শাহসহ (মৃ. ১৮৯০) বাউল সাধকেরা গ্রামীণ সমাজ থেকেই জাতপাত ও ধর্মীয় গোঁড়ামিকে প্রশ্ন করেছেন।"
           }
         },
@@ -686,14 +896,14 @@ window.ENCYCLOPEDIA = {
             "bn": "মসলিন, জামদানি, পাট ও নদী-খাদ্য সংস্কৃতি"
           },
           "p": {
-            "en": "High-humidity air along the Shitalakshya and Meghna kept ultra-fine cotton thread (karpas) supple for Dhaka Muslin and figured Jamdani (UNESCO Intangible Heritage, 2013). When colonial tariffs gutted textile exports, eastern Bengal shifted to jute — the 'golden fiber' powering 19th-century global shipping sacks until synthetics emerged. Everyday ecology shaped diet too: rice, lentils, seasonal river hilsa (ilish), fermented panta rice, mustard oil, and sweet curd (mishti doi).",
+            "en": "High-humidity air along the Shitalakshya and Meghna kept ultra-fine cotton thread (karpas) supple for Dhaka Muslin and figured Jamdani (UNESCO Intangible Heritage, 2013). When colonial tariffs gutted textile exports, eastern Bengal shifted to jute, the 'golden fiber' powering 19th-century global shipping sacks until synthetics emerged. Everyday ecology shaped diet too: rice, lentils, seasonal river hilsa (ilish), fermented panta rice, mustard oil, and sweet curd (mishti doi).",
             "bn": "শীতলক্ষ্যা ও মেঘনার আর্দ্র বাতাস ফুটি-কার্পাস তুলায় ঢাকাই মসলিন ও জামদানি (ইউনেস্কো ঐতিহ্য, ২০১৩) বোনার উপযোগী ছিল। ঔপনিবেশিক শুল্কে বস্ত্ররপ্তানি ভেঙে পড়ার পর পূর্ববাংলা পাটের (‘সোনালি আঁশ’) দিকে ঝোঁকে। প্রতিদিনের খাদ্যসংস্কৃতিও নদীর দান: ভাত, ডাল, ইলিশ, পান্তা, সরিষার তেল ও মিষ্টি দই।"
           }
         }
       ],
       "caveat": {
         "en": "Anti-romanticization note: Bengal's exquisite muslin and terracotta depended on low-paid weavers, spinners (largely women), and brickmakers whose names rarely appear on royal inscriptions or collector tags.",
-        "bn": "সতর্কতা: মসলিন ও টেরাকোটার জৌলুস গড়ে উঠেছিল স্বল্পমজুরির তাঁতি, সূতাকাটা নারী ও ইট-কারিগরদের শ্রমে—যাঁদের নাম কোনো রাজকীয় শিলালিপিতে লেখা হয়নি।"
+        "bn": "সতর্কতা: মসলিন ও টেরাকোটার জৌলুস গড়ে উঠেছিল স্বল্পমজুরির তাঁতি, সূতাকাটা নারী ও ইট-কারিগরদের শ্রমে, যাঁদের নাম কোনো রাজকীয় শিলালিপিতে লেখা হয়নি।"
       }
     },
     {
@@ -717,8 +927,8 @@ window.ENCYCLOPEDIA = {
             "bn": "১৭৮৭-র বন্যা: তিস্তা ও ব্রহ্মপুত্রের গতিবদল"
           },
           "p": {
-            "en": "James Rennell's 1760s–76 maps show the main Brahmaputra curving east past Mymensingh (today's modest Old Brahmaputra) and the Teesta flowing south into the Ganges/Padma. Following the 1782 earthquake and catastrophic 1787 flood, the Teesta violently broke east into the Brahmaputra, and over roughly three decades (by ~1810s) the Brahmaputra carved its huge modern braided channel west as the Jamuna — abandoning towns, spawning shifting chars (sandbars), and reshaping colonial tax boundaries.",
-            "bn": "রেনেলের ১৭৬০–৭৬ সালের মানচিত্রে ব্রহ্মপুত্র ময়মনসিংহের পাশ দিয়ে (পুরনো ব্রহ্মপুত্র) এবং তিস্তা সোজা দক্ষিণে পদ্মায় মিশত। ১৭৮২ সালের ভূমিকম্প ও ১৭৮৭ সালের প্রলয়ঙ্করী বন্যার পর তিস্তা পূর্বে বেঁকে যায় এবং প্রায় ৩০ বছরের মধ্যে ব্রহ্মপুত্র পশ্চিমে সরে আজকের প্রশস্ত যমুনা নদী সৃষ্টি করে—ফলে চর, ভাঙন ও রাজস্ব সীমানা পুরো বদলে যায়।"
+            "en": "James Rennell's 1760s–76 maps show the main Brahmaputra curving east past Mymensingh (today's modest Old Brahmaputra) and the Teesta flowing south into the Ganges/Padma. Following the 1782 earthquake and catastrophic 1787 flood, the Teesta violently broke east into the Brahmaputra, and over roughly three decades (by ~1810s) the Brahmaputra carved its huge modern braided channel west as the Jamuna, abandoning towns, spawning shifting chars (sandbars), and reshaping colonial tax boundaries.",
+            "bn": "রেনেলের ১৭৬০–৭৬ সালের মানচিত্রে ব্রহ্মপুত্র ময়মনসিংহের পাশ দিয়ে (পুরনো ব্রহ্মপুত্র) এবং তিস্তা সোজা দক্ষিণে পদ্মায় মিশত। ১৭৮২ সালের ভূমিকম্প ও ১৭৮৭ সালের প্রলয়ঙ্করী বন্যার পর তিস্তা পূর্বে বেঁকে যায় এবং প্রায় ৩০ বছরের মধ্যে ব্রহ্মপুত্র পশ্চিমে সরে আজকের প্রশস্ত যমুনা নদী সৃষ্টি করে, ফলে চর, ভাঙন ও রাজস্ব সীমানা পুরো বদলে যায়।"
           }
         },
         {
@@ -727,8 +937,8 @@ window.ENCYCLOPEDIA = {
             "bn": "১২ নভেম্বর ১৯৭০: ভোলা ঘূর্ণিঝড় ও ১৯৭১-এর প্রেক্ষাপট"
           },
           "p": {
-            "en": "The deadliest tropical cyclone in recorded history slammed coastal East Pakistan on 12 November 1970, killing an estimated 300,000–500,000 people (over 45% of Tazumuddin upazila died). Islamabad's slow, callous relief response outraged Bengalis just weeks before the December 1970 general election — accelerating Awami League's landslide mandate, boycotts by leftist parties, and the political rupture that erupted into war in March 1971.",
-            "bn": "ইতিহাসের সবচেয়ে প্রাণঘাতী ঘূর্ণিঝড় ১৯৭০ সালের ১২ নভেম্বর উপকূলে আঘাত হেনে প্রায় ৩–৫ লাখ মানুষের প্রাণ নেয় (তজুমুদ্দিনে ৪৫%-এর বেশি মৃত্যু)। ডিসেম্বরের সাধারণ নির্বাচনের মাত্র কয়েক সপ্তাহ আগে ইসলামাবাদের উদাসীন ত্রাণ-ব্যবস্থাপনা পূর্ববাংলায় তীব্র ক্ষোভ সৃষ্টি করে—যা ১৯৭০-এর বিপুল বিজয় ও ১৯৭১-এর মুক্তিযুদ্ধের পথে বড় অনুঘটক হয়ে ওঠে।"
+            "en": "The deadliest tropical cyclone in recorded history slammed coastal East Pakistan on 12 November 1970, killing an estimated 300,000–500,000 people (over 45% of Tazumuddin upazila died). Islamabad's slow, callous relief response outraged Bengalis just weeks before the December 1970 general election, accelerating Awami League's landslide mandate, boycotts by leftist parties, and the political rupture that erupted into war in March 1971.",
+            "bn": "ইতিহাসের সবচেয়ে প্রাণঘাতী ঘূর্ণিঝড় ১৯৭০ সালের ১২ নভেম্বর উপকূলে আঘাত হেনে প্রায় ৩–৫ লাখ মানুষের প্রাণ নেয় (তজুমুদ্দিনে ৪৫%-এর বেশি মৃত্যু)। ডিসেম্বরের সাধারণ নির্বাচনের মাত্র কয়েক সপ্তাহ আগে ইসলামাবাদের উদাসীন ত্রাণ-ব্যবস্থাপনা পূর্ববাংলায় তীব্র ক্ষোভ সৃষ্টি করে, যা ১৯৭০-এর বিপুল বিজয় ও ১৯৭১-এর মুক্তিযুদ্ধের পথে বড় অনুঘটক হয়ে ওঠে।"
           }
         },
         {
@@ -737,8 +947,8 @@ window.ENCYCLOPEDIA = {
             "bn": "সিডর (২০০৭), আইলা (২০০৯), আর্সেনিক ও লবণাক্ততা"
           },
           "p": {
-            "en": "Early warning networks, concrete shelters, and mangrove buffering (Sundarbans) slashed death tolls dramatically compared to 1970 (Sidr: ~3,400 deaths; Aila: ~190 in Bangladesh) — yet salt-water intrusion after Aila ruined southern farmland for years. Meanwhile, 1970s–90s hand-pumped tube wells cut cholera deaths dramatically but inadvertently exposed millions to naturally occurring groundwater arsenic — one of the world's largest public-health challenges.",
-            "bn": "আগাম সতর্কতা, আশ্রয়কেন্দ্র ও সুন্দরবনের সুরক্ষায় সিডর (২০০৭) ও আইলায় (২০০৯) মৃত্যুহার ১৯৭০-এর তুলনায় বহু গুণে কমে আসে—তবে আইলার পর লবণাক্ততা দক্ষিণের কৃষিজমি বহু বছর নষ্ট করে রাখে। অন্যদিকে ডায়রিয়া কমাতে বসানো নলকূপের পানিতে প্রাকৃতিক আর্সেনিক ধরা পড়ায় তা বিশ্বের অন্যতম বড় জনস্বাস্থ্য সংকট তৈরি করে।"
+            "en": "Early warning networks, concrete shelters, and mangrove buffering (Sundarbans) slashed death tolls dramatically compared to 1970 (Sidr: ~3,400 deaths; Aila: ~190 in Bangladesh), yet salt-water intrusion after Aila ruined southern farmland for years. Meanwhile, 1970s–90s hand-pumped tube wells cut cholera deaths dramatically but inadvertently exposed millions to naturally occurring groundwater arsenic, one of the world's largest public-health challenges.",
+            "bn": "আগাম সতর্কতা, আশ্রয়কেন্দ্র ও সুন্দরবনের সুরক্ষায় সিডর (২০০৭) ও আইলায় (২০০৯) মৃত্যুহার ১৯৭০-এর তুলনায় বহু গুণে কমে আসে, তবে আইলার পর লবণাক্ততা দক্ষিণের কৃষিজমি বহু বছর নষ্ট করে রাখে। অন্যদিকে ডায়রিয়া কমাতে বসানো নলকূপের পানিতে প্রাকৃতিক আর্সেনিক ধরা পড়ায় তা বিশ্বের অন্যতম বড় জনস্বাস্থ্য সংকট তৈরি করে।"
           }
         },
         {
@@ -747,7 +957,7 @@ window.ENCYCLOPEDIA = {
             "bn": "আন্তঃসীমান্ত নদী: ফারাক্কা ও তিস্তা বিতর্ক"
           },
           "p": {
-            "en": "Sharing 54 rivers with upstream India creates existential dry-season stress. India's Farakka Barrage (operational 1975) triggered decades of dispute before the 30-year 1996 Ganges Water Sharing Treaty (itself approaching renegotiation in Dec 2026!). Similarly, an equitable Teesta sharing agreement remains stalled for years — sparking recurring protests over agricultural drought in northern Bangladesh alongside West Bengal state-level water concerns.",
+            "en": "Sharing 54 rivers with upstream India creates existential dry-season stress. India's Farakka Barrage (operational 1975) triggered decades of dispute before the 30-year 1996 Ganges Water Sharing Treaty (itself approaching renegotiation in Dec 2026!). Similarly, an equitable Teesta sharing agreement remains stalled for years, sparking recurring protests over agricultural drought in northern Bangladesh alongside West Bengal state-level water concerns.",
             "bn": "ভারতের সাথে অভিন্ন ৫৪টি নদীতে শুষ্ক মৌসুমের পানির বণ্টন এক অস্তিত্বগত প্রশ্ন। ১৯৭৫-এ ফারাক্কা বাঁধ চালুর পর ১৯৯৬ সালে ৩০ বছরের গঙ্গা পানিবণ্টন চুক্তি হয় (যা ২০২৬-এর ডিসেম্বরেই নবায়ন-পর্যায়ে পৌঁছাচ্ছে!)। একইভাবে তিস্তা পানিবণ্টন চুক্তি বছরের পর বছর ঝুলে আছে, যা উত্তরবঙ্গের কৃষি ও পশ্চিমবঙ্গের আঞ্চলিক রাজনীতির টানাপোড়েনকে তীব্র রেখেছে।"
           }
         }
@@ -766,8 +976,8 @@ window.ENCYCLOPEDIA = {
         "bn": "ইতিহাসতত্ত্ব (Historiography)"
       },
       "def": {
-        "en": "The study of HOW history is written — who produced a source, what they left out, and why scholars disagree.",
-        "bn": "ইতিহাস কীভাবে লেখা হয় তার অধ্যয়ন—কে সূত্রটি লিখেছেন, কী বাদ দিয়েছেন ও কেন গবেষকরা দ্বিমত পোষণ করেন।"
+        "en": "The study of HOW history is written, who produced a source, what they left out, and why scholars disagree.",
+        "bn": "ইতিহাস কীভাবে লেখা হয় তার অধ্যয়ন, কে সূত্রটি লিখেছেন, কী বাদ দিয়েছেন ও কেন গবেষকরা দ্বিমত পোষণ করেন।"
       },
       "match": [
         "historiography",
@@ -781,8 +991,8 @@ window.ENCYCLOPEDIA = {
         "bn": "সাবঅল্টার্ন (প্রান্তিক)"
       },
       "def": {
-        "en": "Ordinary people omitted from elite chronicles — peasants, weavers, boatmen, women, Dalit & indigenous communities.",
-        "bn": "অভিজাত নথিতে উপেক্ষিত সাধারণ মানুষ—কৃষক, তাঁতি, মাঝি, নারী, দলিত ও আদিবাসী জনগোষ্ঠী।"
+        "en": "Ordinary people omitted from elite chronicles, peasants, weavers, boatmen, women, Dalit & indigenous communities.",
+        "bn": "অভিজাত নথিতে উপেক্ষিত সাধারণ মানুষ, কৃষক, তাঁতি, মাঝি, নারী, দলিত ও আদিবাসী জনগোষ্ঠী।"
       },
       "match": [
         "subaltern",
@@ -796,7 +1006,7 @@ window.ENCYCLOPEDIA = {
         "bn": "AASI / AHG"
       },
       "def": {
-        "en": "Ancient Ancestral South Indians — deepest indigenous hunter-gatherer ancestry component in South Asia (~50,000 BP).",
+        "en": "Ancient Ancestral South Indians, deepest indigenous hunter-gatherer ancestry component in South Asia (~50,000 BP).",
         "bn": "দক্ষিণ এশিয়ার প্রাচীনতম আদিবাসী শিকারি-সংগ্রাহক বংশগতিগত স্তর (~৫০,০০০ বছর পূর্বে)।"
       },
       "match": [
@@ -888,7 +1098,7 @@ window.ENCYCLOPEDIA = {
         "bn": "জমিদার"
       },
       "def": {
-        "en": "Landholder / tax intermediary — hereditary estate revenue collector turned legal landowner under the 1793 Permanent Settlement.",
+        "en": "Landholder / tax intermediary, hereditary estate revenue collector turned legal landowner under the 1793 Permanent Settlement.",
         "bn": "রাজস্ব আদায়কারী ভূস্বামী; ১৭৯৩-এর চিরস্থায়ী বন্দোবস্তে যারা স্থায়ী জমির মালিকানা পান।"
       },
       "match": [
@@ -921,8 +1131,8 @@ window.ENCYCLOPEDIA = {
         "bn": "দেওয়ানি"
       },
       "def": {
-        "en": "The right to collect land revenue and administer civil justice — granted to the East India Company in 1765.",
-        "bn": "ভূমি রাজস্ব আদায় ও দেওয়ানি বিচার পরিচালনার অধিকার—১৭৬৫ সালে ইস্ট ইন্ডিয়া কোম্পানি এটি লাভ করে।"
+        "en": "The right to collect land revenue and administer civil justice, granted to the East India Company in 1765.",
+        "bn": "ভূমি রাজস্ব আদায় ও দেওয়ানি বিচার পরিচালনার অধিকার, ১৭৬৫ সালে ইস্ট ইন্ডিয়া কোম্পানি এটি লাভ করে।"
       },
       "match": [
         "Diwani",
@@ -936,8 +1146,8 @@ window.ENCYCLOPEDIA = {
         "bn": "ফরমান"
       },
       "def": {
-        "en": "Royal imperial decree (Mughal) — e.g., Emperor Farrukhsiyar's 1717 farman granting the Company duty-free trade privileges.",
-        "bn": "মুঘল সম্রাটের রাজকীয় আদেশনামা—যেমন ১৭১৭-এর ফররুখশিয়ারের শুল্কমুক্ত বাণিজ্য ফরমান।"
+        "en": "Royal imperial decree (Mughal), e.g., Emperor Farrukhsiyar's 1717 farman granting the Company duty-free trade privileges.",
+        "bn": "মুঘল সম্রাটের রাজকীয় আদেশনামা, যেমন ১৭১৭-এর ফররুখশিয়ারের শুল্কমুক্ত বাণিজ্য ফরমান।"
       },
       "match": [
         "farman",
@@ -951,8 +1161,8 @@ window.ENCYCLOPEDIA = {
         "bn": "রৌপ্য টঙ্কা"
       },
       "def": {
-        "en": "Standard heavy silver coin (~10.5–11g) issued continuously across the Bengal Sultanate (1204–1576) — ancestor of today's Taka.",
-        "bn": "বাংলা সুলতানাত আমলে (১২০৪–১৫৭৬) প্রচলিত বিশুদ্ধ রুপার মুদ্রা—বর্তমান ‘টাকা’ শব্দের পূর্বসূরি।"
+        "en": "Standard heavy silver coin (~10.5–11g) issued continuously across the Bengal Sultanate (1204–1576), ancestor of today's Taka.",
+        "bn": "বাংলা সুলতানাত আমলে (১২০৪–১৫৭৬) প্রচলিত বিশুদ্ধ রুপার মুদ্রা, বর্তমান ‘টাকা’ শব্দের পূর্বসূরি।"
       },
       "match": [
         "tanka",
@@ -997,8 +1207,8 @@ window.ENCYCLOPEDIA = {
         "bn": "দাদনি / পাইকার"
       },
       "def": {
-        "en": "Cash advance paid to weavers/artisans in exchange for guaranteed cloth delivery — later weaponized by Company agents.",
-        "bn": "তাঁতি বা কারিগরদের অগ্রিম অর্থ দিয়ে নির্দিষ্ট দামে কাপড় সংগ্রহের ব্যবস্থা—কোম্পানি আমলে যা শোষণের হাতিয়ার হয়।"
+        "en": "Cash advance paid to weavers/artisans in exchange for guaranteed cloth delivery, later weaponized by Company agents.",
+        "bn": "তাঁতি বা কারিগরদের অগ্রিম অর্থ দিয়ে নির্দিষ্ট দামে কাপড় সংগ্রহের ব্যবস্থা, কোম্পানি আমলে যা শোষণের হাতিয়ার হয়।"
       },
       "match": [
         "dadni",
@@ -1089,7 +1299,7 @@ window.ENCYCLOPEDIA = {
         "bn": "চর্যাপদ"
       },
       "def": {
-        "en": "Oldest known Bangla literary texts (8th–12th c.) — mystic Sahajiya Buddhist songs rediscovered in Nepal in 1907.",
+        "en": "Oldest known Bangla literary texts (8th–12th c.), mystic Sahajiya Buddhist songs rediscovered in Nepal in 1907.",
         "bn": "বাংলা ভাষার প্রাচীনতম সাহিত্য নিদর্শন (৮ম–১২শ শতক); ১৯০৭ সালে নেপালে উদ্ধারকৃত বৌদ্ধ সহজিয়া পদ।"
       },
       "match": [
@@ -1363,8 +1573,8 @@ window.ENCYCLOPEDIA = {
         "bn": "মুক্তিযোদ্ধা"
       },
       "def": {
-        "en": "Freedom fighter of Bangladesh's 1971 Liberation War — spanning Mukti Bahini soldiers, students, peasants, and women.",
-        "bn": "১৯৭১ সালের মহান মুক্তিযুদ্ধে অংশগ্রহণকারী যোদ্ধা—সেনা, ছাত্র, কৃষক ও নারীসহ সর্বস্তরের মানুষ।"
+        "en": "Freedom fighter of Bangladesh's 1971 Liberation War, spanning Mukti Bahini soldiers, students, peasants, and women.",
+        "bn": "১৯৭১ সালের মহান মুক্তিযুদ্ধে অংশগ্রহণকারী যোদ্ধা, সেনা, ছাত্র, কৃষক ও নারীসহ সর্বস্তরের মানুষ।"
       },
       "match": [
         "Muktijoddha",
@@ -1378,7 +1588,7 @@ window.ENCYCLOPEDIA = {
         "bn": "বীরাঙ্গনা"
       },
       "def": {
-        "en": "Literally 'War Heroine' — honorific given after 1971 to women who survived wartime sexual violence.",
+        "en": "Literally 'War Heroine', honorific given after 1971 to women who survived wartime sexual violence.",
         "bn": "১৯৭১-এ যৌন সহিংসতার শিকার নারীদের সম্মান জানিয়ে দেওয়া রাষ্ট্রীয় উপাধি (যদিও সামাজিক পুনর্বাসনে ঘাটতি ছিল)।"
       },
       "match": [
@@ -1438,8 +1648,8 @@ window.ENCYCLOPEDIA = {
         "bn": "হরতাল"
       },
       "def": {
-        "en": "General shutdown/strike closing transport, shops, and offices — rooted in anti-colonial protest, heavily used in party politics.",
-        "bn": "অফিস, যানবাহন ও দোকান বন্ধ রেখে রাজনৈতিক ধর্মঘট—যার শিকড় ঔপনিবেশিকবিরোধী আন্দোলনে।"
+        "en": "General shutdown/strike closing transport, shops, and offices, rooted in anti-colonial protest, heavily used in party politics.",
+        "bn": "অফিস, যানবাহন ও দোকান বন্ধ রেখে রাজনৈতিক ধর্মঘট, যার শিকড় ঔপনিবেশিকবিরোধী আন্দোলনে।"
       },
       "match": [
         "hartal",
@@ -1519,6 +1729,202 @@ window.ENCYCLOPEDIA = {
       "match": [
         "July Charter",
         "জুলাই সনদ"
+      ]
+    },
+    {
+      "id": "mahamatra",
+      "term": {
+        "en": "Mahamatra",
+        "bn": "মহামাত্র"
+      },
+      "def": {
+        "en": "Senior Mauryan administrative official charged with governance, granaries, and disaster relief (cited in the Mahasthan Brahmi inscription).",
+        "bn": "মৌর্য আমলের ঊর্ধ্বতন প্রশাসনিক কর্মকর্তা, যিনি শাসন, শস্যাগার ও দুর্যোগ ত্রাণের দায়িত্বে ছিলেন।"
+      },
+      "match": [
+        "Mahamatra"
+      ]
+    },
+    {
+      "id": "gandaka",
+      "term": {
+        "en": "Gandaka",
+        "bn": "গণ্ডক মুদ্রা"
+      },
+      "def": {
+        "en": "Small-value coin or unit (often linked to cowrie multiples) recorded in the ancient Mahasthan famine-relief edict.",
+        "bn": "প্রাচীন মহাস্থান শিলালিপিতে উল্লিখিত ক্ষুদ্র মুদ্রা বা বিনিময় একক।"
+      },
+      "match": [
+        "Gandaka"
+      ]
+    },
+    {
+      "id": "janapada",
+      "term": {
+        "en": "Janapada",
+        "bn": "জনপদ"
+      },
+      "def": {
+        "en": "Early regional polity or cultural territory in ancient Bengal, such as Vanga, Pundra, Gauda, Samatata, Harikela, and Varendra.",
+        "bn": "প্রাচীন বাংলার আঞ্চলিক রাষ্ট্র বা সাংস্কৃতিক অঞ্চল, যেমন বঙ্গ, পুণ্ড্র, গৌড়, সমতট, হরিকেল ও বরেন্দ্র।"
+      },
+      "match": [
+        "Janapada"
+      ]
+    },
+    {
+      "id": "gauda",
+      "term": {
+        "en": "Gauda",
+        "bn": "গৌড়"
+      },
+      "def": {
+        "en": "Historic kingdom and later medieval capital region in northwestern Bengal (around Murshidabad, Malda, and Chapainawabganj).",
+        "bn": "উত্তর-পশ্চিম বাংলার ঐতিহাসিক রাজ্য ও মধ্যযুগীয় রাজধানী অঞ্চল (মালদা, মুর্শিদাবাদ ও চাঁপাইনবাবগঞ্জ)।"
+      },
+      "match": [
+        "Gauda"
+      ]
+    },
+    {
+      "id": "kulinism",
+      "term": {
+        "en": "Kulinism (Kaulinya)",
+        "bn": "কৌলীন্য প্রথা"
+      },
+      "def": {
+        "en": "Strict upper-caste marriage and status hierarchy attributed to Sena-era Bengal that deeply shaped social privilege and later reform debates.",
+        "bn": "সেন আমলের সাথে সম্পৃক্ত কঠোর উচ্চবর্ণ মর্যাদা ও বিবাহ-বিধি, যা সামাজিক বৈষম্য ও পরবর্তী সংস্কার আন্দোলনকে প্রভাবিত করে।"
+      },
+      "match": [
+        "Kulinism"
+      ]
+    },
+    {
+      "id": "nawab",
+      "term": {
+        "en": "Nawab",
+        "bn": "নবাব"
+      },
+      "def": {
+        "en": "Semi-independent 18th-century hereditary governor of Bengal Subah (starting with Murshid Quli Khan) ruling nominally under the Mughal emperor.",
+        "bn": "অষ্টাদশ শতকে মুঘল সম্রাটের নামে বাংলা শাসনকারী প্রায়-স্বাধীন বংশানুক্রমিক শাসক (মুর্শিদ কুলী খান থেকে শুরু)।"
+      },
+      "match": [
+        "Nawab"
+      ]
+    },
+    {
+      "id": "jagat-seth",
+      "term": {
+        "en": "Jagat Seth",
+        "bn": "জগৎ শেঠ"
+      },
+      "def": {
+        "en": "Powerful 18th-century Murshidabad banking house controlling bullion, minting, and revenue transfers; backed the 1757 Plassey conspiracy.",
+        "bn": "অষ্টাদশ শতকে মুর্শিদাবাদের প্রভাবশালী ব্যাংকিং পরিবার, যারা পলাশীর ষড়যন্ত্রে অর্থায়ন ও সমর্থন দিয়েছিল।"
+      },
+      "match": [
+        "Jagat Seth"
+      ]
+    },
+    {
+      "id": "manwantar-1770",
+      "term": {
+        "en": "Chhiyattorer Manwantar (1770)",
+        "bn": "ছিয়াত্তরের মন্বন্তর (১৭৭০)"
+      },
+      "def": {
+        "en": "Bengali year 1176 famine under early East India Company rule where drought plus rigid tax collection killed up to a third of Bengal's population.",
+        "bn": "বাংলা ১১৭৬ সনের ভয়াবহ দুর্ভিক্ষ; খরা ও কোম্পানির কঠোর কর আদায়ে বাংলার এক-তৃতীয়াংশ মানুষ মারা যায়।"
+      },
+      "match": [
+        "Chhiyattorer Manwantar"
+      ]
+    },
+    {
+      "id": "nilkar",
+      "term": {
+        "en": "Nilkar (Indigo Planter)",
+        "bn": "নীলকর"
+      },
+      "def": {
+        "en": "European planter forcing Bengali peasants via advance debt contracts to cultivate indigo instead of food crops, triggering the 1859 to 1860 revolt.",
+        "bn": "দাদন চুক্তির মাধ্যমে কৃষকদের ধান চাষ ছেড়ে নীল চাষে বাধ্য করা ইউরোপীয় কুঠিয়াল বা ব্যবসায়ী।"
+      },
+      "match": [
+        "Nilkar"
+      ]
+    },
+    {
+      "id": "bhadralok",
+      "term": {
+        "en": "Bhadralok",
+        "bn": "ভদ্রলোক"
+      },
+      "def": {
+        "en": "Educated, mostly upper-caste urban middle and landed class of colonial Bengal driving literary reform while often remaining distant from rural peasants.",
+        "bn": "ঔপনিবেশিক বাংলার শিক্ষিত, মূলত উচ্চবর্ণীয় শহরকেন্দ্রিক মধ্যবিত্ত শ্রেণি, যারা সংস্কারে নেতৃত্ব দিলেও গ্রামীণ কৃষকদের থেকে প্রায়ই দূরত্ব রেখেছে।"
+      },
+      "match": [
+        "Bhadralok"
+      ]
+    },
+    {
+      "id": "united-front-1954",
+      "term": {
+        "en": "United Front (Jukto Front, 1954)",
+        "bn": "যুক্তফ্রন্ট (১৯৫৪)"
+      },
+      "def": {
+        "en": "East Bengal coalition (Awami League, Krishak Sramik Party, others) that won 223 of 237 Muslim seats on a 21-point autonomy program before dismissal.",
+        "bn": "২১ দফা দাবির ভিত্তিতে ১৯৫৪ সালের নির্বাচনে মুসলিম আসনের ২৩৭টির মধ্যে ২২৩টি জয়ী জোট সরকার, যা কিছুদিনের মধ্যেই বরখাস্ত হয়।"
+      },
+      "match": [
+        "United Front"
+      ]
+    },
+    {
+      "id": "agartala-case",
+      "term": {
+        "en": "Agartala Conspiracy Case (1968)",
+        "bn": "আগরতলা ষড়যন্ত্র মামলা (১৯৬৮)"
+      },
+      "def": {
+        "en": "Pakistani state treason trial against Sheikh Mujibur Rahman and 34 others; mass protests in 1969 forced its withdrawal and propelled Bengali nationalism.",
+        "bn": "শেখ মুজিবুর রহমান ও আরও ৩৪ জনের বিরুদ্ধে দায়ের করা রাষ্ট্রদ্রোহ মামলা, যা ১৯৬৯-এর গণঅভ্যুত্থানের চাপে প্রত্যাহার করা হয়।"
+      },
+      "match": [
+        "Agartala Conspiracy Case"
+      ]
+    },
+    {
+      "id": "bir-shreshtha",
+      "term": {
+        "en": "Bir Shreshtha",
+        "bn": "বীরশ্রেষ্ঠ"
+      },
+      "def": {
+        "en": "Bangladesh's highest military gallantry award, conferred posthumously on seven Liberation War fighters from 1971.",
+        "bn": "১৯৭১ সালের মুক্তিযুদ্ধে সর্বোচ্চ আত্মত্যাগের জন্য সাতজন মুক্তিযোদ্ধাকে প্রদত্ত বাংলাদেশের সর্বোচ্চ সামরিক খেতাব।"
+      },
+      "match": [
+        "Bir Shreshtha"
+      ]
+    },
+    {
+      "id": "thirty-six-july",
+      "term": {
+        "en": "36 July (5 August 2024)",
+        "bn": "৩৬ জুলাই (৫ আগস্ট ২০২৪)"
+      },
+      "def": {
+        "en": "Symbolic protest calendar name coined during the 2024 Bangladesh uprising to mark counting July continuously until Sheikh Hasina's resignation.",
+        "bn": "২০২৪ সালের গণঅভ্যুত্থানে জুলাই মাসকে টানা গুনে শেখ হাসিনার পতনের দিন ৫ আগস্টকে চিহ্নিত করার প্রতীকী তারিখ।"
+      },
+      "match": [
+        "36 July"
       ]
     }
   ],
@@ -1860,7 +2266,7 @@ window.ENCYCLOPEDIA = {
       },
       "legacy": {
         "en": "Note: Revered symbol of cross-border peasant solidarity; her Nachole struggle challenged both landlords and early state repression.",
-        "bn": "উল্লেখ্য: সীমান্তপারের কৃষক সংহতির প্রতীক; জমিদার ও রাষ্ট্রীয় দমন—উভয়ের বিরুদ্ধেই তিনি দাঁড়িয়েছিলেন।"
+        "bn": "উল্লেখ্য: সীমান্তপারের কৃষক সংহতির প্রতীক; জমিদার ও রাষ্ট্রীয় দমন, উভয়ের বিরুদ্ধেই তিনি দাঁড়িয়েছিলেন।"
       }
     },
     {
@@ -1999,9 +2405,261 @@ window.ENCYCLOPEDIA = {
         "bn": "১২ ফেব্রুয়ারি ২০২৬-এর নির্বাচনে বিএনপি-র সংখ্যাগরিষ্ঠ বিজয়ের (২০৯ সরাসরি আসন) পর ১৭ ফেব্রুয়ারি ২০২৬ থেকে প্রধানমন্ত্রীর দায়িত্ব গ্রহণ করেন।"
       },
       "legacy": {
-        "en": "Provisional record: Early tenure focuses on stabilizing reserves/RMG, implementing the 2029 LDC deferral runway, and navigating July Charter constitutional debates — historical judgment remains open.",
-        "bn": "চলমান অধ্যায়: রিজার্ভ-পোশাক খাত স্থিতিশীলতা, ২০২৯-এর এলডিসি প্রস্তুতি ও জুলাই সনদের সাংবিধানিক বিতর্ক মোকাবিলায় প্রাথমিক মেয়াদ চলছে—চূড়ান্ত ঐতিহাসিক মূল্যায়ন এখনো উন্মুক্ত।"
+        "en": "Provisional record: Early tenure focuses on stabilizing reserves/RMG, implementing the 2029 LDC deferral runway, and navigating July Charter constitutional debates, historical judgment remains open.",
+        "bn": "চলমান অধ্যায়: রিজার্ভ-পোশাক খাত স্থিতিশীলতা, ২০২৯-এর এলডিসি প্রস্তুতি ও জুলাই সনদের সাংবিধানিক বিতর্ক মোকাবিলায় প্রাথমিক মেয়াদ চলছে, চূড়ান্ত ঐতিহাসিক মূল্যায়ন এখনো উন্মুক্ত।"
       }
+    },
+    {
+      "name": {
+        "en": "Atisha Dipankara Shrijnana",
+        "bn": "অতীশ দীপঙ্কর শ্রীজ্ঞান"
+      },
+      "dates": "982–1054 CE",
+      "mod": "02",
+      "role": {
+        "en": "Buddhist Scholar from Vikrampura",
+        "bn": "বিক্রমপুরের বৌদ্ধ পণ্ডিত"
+      },
+      "bio": {
+        "en": "Born in Vajrayogini (Munshiganj), became abbot of Vikramshila before travelling to Tibet (1042) to reform Buddhist monastic ethics and translate key texts.",
+        "bn": "মুন্সিগঞ্জের বজ্রযোগিনীতে জন্ম; বিক্রমশীলা মহাবিহারের অধ্যক্ষ হয়ে ১০৪২ সালে তিব্বতে যান এবং বৌদ্ধ বিদ্যাচর্চায় বড় সংস্কার আনেন।"
+      },
+      "legacy": {
+        "en": "Celebrated bridge between Bengal, Bihar, and Tibetan Buddhism; exact biography mixes reliable chronicles with devotional legend.",
+        "bn": "বাংলা ও তিব্বতের বুদ্ধিবৃত্তিক সেতুবন্ধন হিসেবে স্মরণীয়; তবে তাঁর জীবনীতে ঐতিহাসিক তথ্যের পাশাপাশি ভক্তিমূলক কিংবদন্তিও মিশে আছে।"
+      },
+      "era": "02"
+    },
+    {
+      "name": {
+        "en": "Fakir Lalon Shah",
+        "bn": "ফকির লালন শাহ"
+      },
+      "dates": "c. 1774–1890",
+      "mod": "04",
+      "role": {
+        "en": "Baul Philosopher & Lyricist",
+        "bn": "বাউল দার্শনিক ও সাধক"
+      },
+      "bio": {
+        "en": "From his akhra at Cheuriya (Kushtia), Lalon composed hundreds of oral songs questioning caste hierarchy, sectarian dogma, and rigid religious boundaries.",
+        "bn": "কুষ্টিয়ার ছেঁউড়িয়ার আখড়া থেকে শত শত গানে জাতপাত, সাম্প্রদায়িক গোঁড়ামি ও ধর্মীয় বিভেদের বিরুদ্ধে মানবতাবাদী প্রশ্ন তোলেন।"
+      },
+      "legacy": {
+        "en": "Claimed by both secular humanists and Sufi/Vaishnava circles; his oral songs survive through layered later transcriptions.",
+        "bn": "ধর্মনিরপেক্ষ মানবতাবাদী ও সুফি-বৈষ্ণব উভয় ধারাই তাঁকে আপন করে দেখে; তাঁর গানগুলোর লিখিত রূপ মূলত পরবর্তী সংগ্রহ।"
+      },
+      "era": "04"
+    },
+    {
+      "name": {
+        "en": "Michael Madhusudan Dutt",
+        "bn": "মাইকেল মধুসূদন দত্ত"
+      },
+      "dates": "1824–1873",
+      "mod": "05",
+      "role": {
+        "en": "Pioneer of Modern Bangla Poetry",
+        "bn": "আধুনিক বাংলা কবিতার প্রবর্তক"
+      },
+      "bio": {
+        "en": "Born in Keshabpur (Jessore), converted to Christianity, wrote in English, then pioneered Bangla blank verse (Meghnad Badh Kavya, 1861) and sonnets.",
+        "bn": "যশোরের কেশবপুরে জন্ম; ইংরেজি সাহিত্যচর্চা ছেড়ে বাংলায় অমিত্রাক্ষর ছন্দ (মেঘনাদবধ কাব্য, ১৮৬১) ও সনেটের সূচনা করেন।"
+      },
+      "legacy": {
+        "en": "Transformed Bangla aesthetics by reimagining Ravana heroically, though his personal life and alienation from colonial society ended in poverty.",
+        "bn": "রাবণকে নায়কোচিত রূপ দিয়ে বাংলা সাহিত্যে বিপ্লব ঘটান; তবে ঔপনিবেশিক সমাজে তাঁর ব্যক্তিগত জীবন শেষ হয় দারিদ্র্যে।"
+      },
+      "era": "05"
+    },
+    {
+      "name": {
+        "en": "Rabindranath Tagore",
+        "bn": "রবীন্দ্রনাথ ঠাকুর"
+      },
+      "dates": "1861–1941",
+      "mod": "05",
+      "role": {
+        "en": "Nobel Laureate Poet & Educator",
+        "bn": "নোবেলজয়ী কবি ও শিক্ষাবিদ"
+      },
+      "bio": {
+        "en": "Reshaped Bangla prose, poetry, and song; wrote the national anthems of both Bangladesh and India; returned his knighthood in 1919 after Jallianwala Bagh.",
+        "bn": "বাংলা গদ্য, কবিতা ও সংগীতে নতুন যুগ আনেন; বাংলাদেশ ও ভারত উভয় দেশের জাতীয় সংগীত রচনা করেন; ১৯১৯ সালে নাইটহুড ত্যাগ করেন।"
+      },
+      "legacy": {
+        "en": "Revered across Bengal, yet historians also examine his dual position as an innovative educator and a zamindar inside colonial revenue structures.",
+        "bn": "সর্বজনীন শ্রদ্ধেয় হলেও ইতিহাসবিদেরা একই সাথে তাঁর জমিদার পরিচয় ও গ্রামীণ প্রজাস্বত্ব নিয়েও বিশ্লেষণ করেন।"
+      },
+      "era": "05"
+    },
+    {
+      "name": {
+        "en": "Sir Jagadish Chandra Bose",
+        "bn": "স্যার জগদীশ চন্দ্র বসু"
+      },
+      "dates": "1858–1937",
+      "mod": "05",
+      "role": {
+        "en": "Physicist & Plant Physiologist",
+        "bn": "পদার্থবিজ্ঞানী ও উদ্ভিদবিজ্ঞানী"
+      },
+      "bio": {
+        "en": "Raised in Bikrampur (Munshiganj) and Mymensingh; pioneered millimeter-wave radio optics (1895) and invented the crescograph to measure plant responses.",
+        "bn": "বিক্রমপুর ও ময়মনসিংহে বেড়ে ওঠা এই বিজ্ঞানী ১৮৯৫ সালে বেতার তরঙ্গ প্রদর্শন ও উদ্ভিদের সংবেদনশীলতা পরিমাপের ক্রেসকোগ্রাফ উদ্ভাবন করেন।"
+      },
+      "legacy": {
+        "en": "Champion of open science who resisted patenting radio receivers; later nationalist lore occasionally exaggerates his claims about plant 'consciousness'.",
+        "bn": "পেটেন্ট ছাড়াই বিজ্ঞান উন্মুক্ত রাখার পক্ষপাতী ছিলেন; তবে পরবর্তী জাতীয়তাবাদী প্রচারে ‘উদ্ভিদের চেতনা’ ধারণাটি মাঝে মাঝে অতিরঞ্জিত হয়।"
+      },
+      "era": "05"
+    },
+    {
+      "name": {
+        "en": "Kazi Nazrul Islam",
+        "bn": "কাজী নজরুল ইসলাম"
+      },
+      "dates": "1899–1976",
+      "mod": "05",
+      "role": {
+        "en": "National Poet of Bangladesh",
+        "bn": "বাংলাদেশের জাতীয় কবি"
+      },
+      "bio": {
+        "en": "Wrote fiery anti-colonial poems ('Bidrohi', 1922), was jailed by the British, and fused Persian-Arabic diction, Hindu-Muslim motifs, and egalitarian themes.",
+        "bn": "‘বিদ্রোহী’ (১৯২২) কবিতার মাধ্যমে ব্রিটিশবিরোধী আন্দোলনে ঝড় তোলেন; আরবি-ফারসি শব্দ ও হিন্দু-মুসলিম ঐতিহ্য মিলিয়ে সাম্যের গান লেখেন।"
+      },
+      "legacy": {
+        "en": "Honored across both Bengals for anti-communal defiance; tragically lost speech after 1942 illness and later became state-symbolic in post-1971 Bangladesh.",
+        "bn": "অসাম্প্রদায়িক বিদ্রোহের প্রতীক হিসেবে দুই বাংলায় সম্মানিত; ১৯৪২ সালে অসুস্থ হয়ে বাকশক্তি হারান।"
+      },
+      "era": "05"
+    },
+    {
+      "name": {
+        "en": "Sufia Kamal",
+        "bn": "সুফিয়া কামাল"
+      },
+      "dates": "1911–1999",
+      "mod": "06",
+      "role": {
+        "en": "Poet & Women's Rights Pioneer",
+        "bn": "কবি ও নারী অধিকারের অগ্রদূত"
+      },
+      "bio": {
+        "en": "Born in Barishal without formal schooling, led cultural resistance in 1952, 1961 (Tagore centenary), 1971, and founded Bangladesh Mahila Parishad.",
+        "bn": "বরিশালে প্রাতিষ্ঠানিক শিক্ষা ছাড়াই বেড়ে উঠে ১৯৫২, ১৯৬১ ও ১৯৭১-এ সাংস্কৃতিক প্রতিরোধের নেতৃত্ব দেন এবং বাংলাদেশ মহিলা পরিষদ প্রতিষ্ঠা করেন।"
+      },
+      "legacy": {
+        "en": "Remembered as a fearless civic conscience spanning six decades of secular, feminist, and democratic activism.",
+        "bn": "ছয় দশকজুড়ে অসাম্প্রদায়িকতা, নারীর অধিকার ও গণতন্ত্রের নির্ভীক কণ্ঠস্বর হিসেবে স্মরণীয়।"
+      },
+      "era": "06"
+    },
+    {
+      "name": {
+        "en": "Zainul Abedin",
+        "bn": "শিল্পাচার্য জয়নুল আবেদিন"
+      },
+      "dates": "1914–1976",
+      "mod": "05",
+      "role": {
+        "en": "Painter of the 1943 Famine",
+        "bn": "১৯৪৩ দুর্ভিক্ষের চিত্রকর"
+      },
+      "bio": {
+        "en": "Documented the 1943 Bengal Famine in stark ink-brush sketches on cheap packing paper; founded Dhaka's Institute of Fine Arts (1948) and Sonargaon Folk Art Museum.",
+        "bn": "১৯৪৩ সালের দুর্ভিক্ষের মর্মান্তিক চিত্র এঁকে বিশ্বজুড়ে আলোড়ন তোলেন; ঢাকা চারুকলা ইনস্টিটিউট ও সোনারগাঁও লোকশিল্প জাদুঘর প্রতিষ্ঠা করেন।"
+      },
+      "legacy": {
+        "en": "His famine sketches became enduring visual primary evidence against colonial neglect and wartime apathy.",
+        "bn": "তাঁর দুর্ভিক্ষ-চিত্রমালা ঔপনিবেশিক অবহেলার বিরুদ্ধে চিরস্থায়ী দৃশ্যমান ঐতিহাসিক দলিলে পরিণত হয়েছে।"
+      },
+      "era": "05"
+    },
+    {
+      "name": {
+        "en": "Tajuddin Ahmad",
+        "bn": "তাজউদ্দীন আহমদ"
+      },
+      "dates": "1925–1975",
+      "mod": "07",
+      "role": {
+        "en": "First Prime Minister (Mujibnagar, 1971)",
+        "bn": "মুজিবনগর সরকারের প্রথম প্রধানমন্ত্রী"
+      },
+      "bio": {
+        "en": "From Kapasia (Gazipur), organized the wartime provisional government in April 1971, coordinated Mukti Bahini & Indian diplomacy, and served as Finance Minister until 1974.",
+        "bn": "গাজীপুরের কাপাসিয়া থেকে উঠে এসে ১৯৭১ সালে মুজিবনগর সরকার পরিচালনা, মুক্তিযুদ্ধ সমন্বয় ও কূটনৈতিক নেতৃত্ব দেন; ১৯৭৫ সালে জেলহত্যার শিকার হন।"
+      },
+      "legacy": {
+        "en": "Increasingly credited by historians as the disciplined administrative architect of 1971, though eclipsed for decades inside partisan narratives.",
+        "bn": "ইতিহাসবিদেরা তাঁকে ১৯৭১-এর নিপুণ প্রশাসনিক কারিগর হিসেবে মূল্যায়ন করেন, যদিও দলীয় বয়ানে দীর্ঘদিন তাঁর অবদান কম আলোচিত ছিল।"
+      },
+      "era": "07"
+    },
+    {
+      "name": {
+        "en": "Gen. M. A. G. Osmani",
+        "bn": "জেনারেল এম. এ. জি. ওসমানী"
+      },
+      "dates": "1918–1984",
+      "mod": "07",
+      "role": {
+        "en": "Commander-in-Chief, Mukti Bahini",
+        "bn": "মুক্তিবাহিনীর সর্বাধিনায়ক"
+      },
+      "bio": {
+        "en": "Born in Sunamganj (Sylhet), organized regular and guerrilla forces into 11 operational sectors in July 1971; later resigned from Parliament in 1975 over the Fourth Amendment.",
+        "bn": "সুনামগঞ্জের এই সমরনায়ক ১৯৭১ সালের জুলাই মাসে মুক্তিবাহিনীকে ১১টি সেক্টরে সংগঠিত করেন; ১৯৭৫ সালে চতুর্থ সংশোধনীর প্রতিবাদে সংসদ থেকে পদত্যাগ করেন।"
+      },
+      "legacy": {
+        "en": "Widely respected military organizer of 1971; his later 1975 resignation highlights early constitutional debates over one-party rule.",
+        "bn": "মুক্তিযুদ্ধের সংগঠক হিসেবে শ্রদ্ধেয়; ১৯৭৫-এ তাঁর পদত্যাগ একদলীয় শাসনবিরোধী সাংবিধানিক বিতর্কের উদাহরণ।"
+      },
+      "era": "07"
+    },
+    {
+      "name": {
+        "en": "Taramon Bibi (Bir Protik)",
+        "bn": "তারামন বিবি (বীর প্রতীক)"
+      },
+      "dates": "1956–2018",
+      "mod": "07",
+      "role": {
+        "en": "Freedom Fighter (Sector 11)",
+        "bn": "মুক্তিযোদ্ধা (১১ নম্বর সেক্টর)"
+      },
+      "bio": {
+        "en": "Teenage village cook-turned-combatant in Kurigram under Sector 11 who fought in armed raids at Shankar Madhabpur and spied on enemy positions.",
+        "bn": "কুড়িগ্রামে ১১ নম্বর সেক্টরে রাঁধুনি হিসেবে যুক্ত হয়ে সরাসরি সশস্ত্র যুদ্ধ ও গোয়েন্দা তৎপরতায় অংশ নেন; শঙ্কর মাধবপুরের যুদ্ধে বীরত্ব দেখান।"
+      },
+      "legacy": {
+        "en": "Awarded Bir Protik in 1973 but unlocated until 1995, showing how rural female combatants were sidelined in official post-war memory.",
+        "bn": "১৯৭৩ সালে খেতাব পেলেও ১৯৯৫ পর্যন্ত তিনি রাষ্ট্রীয় নজরের বাইরে ছিলেন, যা গ্রামীণ নারী মুক্তিযোদ্ধাদের উপেক্ষার প্রতীক।"
+      },
+      "era": "07"
+    },
+    {
+      "name": {
+        "en": "Jahanara Imam",
+        "bn": "জাহানারা ইমাম"
+      },
+      "dates": "1929–1994",
+      "mod": "08",
+      "role": {
+        "en": "Author & Civic Activist ('Shaheed Janani')",
+        "bn": "লেখিকা ও নাগরিক আন্দোলনের নেত্রী (‘শহীদ জননী’)"
+      },
+      "bio": {
+        "en": "Her wartime diary Ekattorer Dinguli (1986) chronicled 1971 Dhaka after her son Rumi died in the Crack Platoon; led the 1992 Gono Adalat accountability campaign.",
+        "bn": "ছেলে রুমি শহীদ হওয়ার পর রচিত তাঁর দিনলিপি ‘একাত্তরের দিনগুলি’ (১৯৮৬) অমর দলিল; ১৯৯২ সালে যুদ্ধাপরাধের বিচারের দাবিতে গণআদালতের নেতৃত্ব দেন।"
+      },
+      "legacy": {
+        "en": "Catalyzed civil-society demands for 1971 accountability; later debates critique how trials under the post-2009 ICT operated procedurally.",
+        "bn": "১৯৭১-এর বিচারের নাগরিক দাবিকে গতি দেন; যদিও ২০০৯-পরবর্তী বিচারপ্রক্রিয়ার মান নিয়ে পরবর্তীতে আন্তর্জাতিক ও দেশীয় বিতর্ক তৈরি হয়।"
+      },
+      "era": "08"
     }
   ],
   "timeline": [
@@ -2102,7 +2760,7 @@ window.ENCYCLOPEDIA = {
       "mod": "02",
       "title": {
         "en": "Charyapada proto-Bangla verses",
-        "bn": "চর্যাপদ — আদি বাংলা কবিতা"
+        "bn": "চর্যাপদ, আদি বাংলা কবিতা"
       },
       "note": {
         "en": "Earliest surviving Bangla literary songs, rediscovered in Nepal in 1907.",
@@ -2497,6 +3155,188 @@ window.ENCYCLOPEDIA = {
       "note": {
         "en": "84-pt Charter, 12 Feb 2026 election (PM Tarique Rahman), UN defers LDC to 24 Nov 2029.",
         "bn": "৮৪ দফা সনদ, ১২ ফেব্রুয়ারি নির্বাচন ও জাতিসংঘ কর্তৃক এলডিসি উত্তরণ ২০২৯-এ স্থগিত।"
+      }
+    },
+    {
+      "date": "c. 400 BCE",
+      "cat": "economy",
+      "mod": "02",
+      "title": {
+        "en": "Chandraketugarh maritime hub",
+        "bn": "চন্দ্রকেতুগড় সামুদ্রিক বাণিজ্যকেন্দ্র"
+      },
+      "note": {
+        "en": "Terracotta seals, silver coins, and ship motifs linking delta ports to Rome.",
+        "bn": "পোড়ামাটির সিল, রৌপ্যমুদ্রা ও জাহাজের নকশায় আন্তর্জাতিক বাণিজ্যের প্রমাণ।"
+      }
+    },
+    {
+      "date": "1042 CE",
+      "cat": "culture",
+      "mod": "02",
+      "title": {
+        "en": "Atisha Dipankara journeys to Tibet",
+        "bn": "অতীশ দীপঙ্করের তিব্বত যাত্রা"
+      },
+      "note": {
+        "en": "Bengali scholar reforms Buddhist monastic life across Himalayan kingdoms.",
+        "bn": "বিক্রমপুরের পণ্ডিত হিমালয় অঞ্চলে বৌদ্ধ বিদ্যাচর্চা সংস্কার করেন।"
+      }
+    },
+    {
+      "date": "1494–1538",
+      "cat": "culture",
+      "mod": "03",
+      "title": {
+        "en": "Hussain Shahi literary & civic peak",
+        "bn": "হোসেন শাহী স্বর্ণযুগ"
+      },
+      "note": {
+        "en": "Patronage of Bangla epics, bilingual coins, bridges, and multi-community courts.",
+        "bn": "বাংলা সাহিত্য, দ্বিভাষিক মুদ্রা ও বহুমাত্রিক প্রশাসনের পৃষ্ঠপোষকতা।"
+      }
+    },
+    {
+      "date": "c. 1650s",
+      "cat": "culture",
+      "mod": "03",
+      "title": {
+        "en": "Alaol writes Padmavati in Arakan",
+        "bn": "আরাকানে আলাওলের ‘পদ্মাবতী’ রচনা"
+      },
+      "note": {
+        "en": "Medieval Bangla court poetry flourishing beyond modern national borders.",
+        "bn": "আধুনিক সীমান্তের বাইরেও মধ্যযুগীয় বাংলা কাব্যচর্চার উৎকর্ষ।"
+      }
+    },
+    {
+      "date": "1764 CE",
+      "cat": "politics",
+      "mod": "04",
+      "title": {
+        "en": "Battle of Buxar",
+        "bn": "বক্সারের যুদ্ধ (১৭৬৪)"
+      },
+      "note": {
+        "en": "Defeats Mir Qasim's alliance, cementing Company military dominance across eastern India.",
+        "bn": "মীর কাসিমের জোট পরাজিত হওয়ায় পূর্ব ভারতে কোম্পানির আধিপত্য পাকাপোক্ত হয়।"
+      }
+    },
+    {
+      "date": "1860 CE",
+      "cat": "margins",
+      "mod": "04",
+      "title": {
+        "en": "Nil Darpan & Indigo Commission",
+        "bn": "নীল দর্পণ ও নীল কমিশন"
+      },
+      "note": {
+        "en": "Play & peasant boycott expose forced indigo debt contracts.",
+        "bn": "নাটক ও কৃষক প্রতিরোধে নীলকরদের জবরদস্তিমূলক দাদনব্যবস্থা উন্মোচিত হয়।"
+      }
+    },
+    {
+      "date": "1906 CE",
+      "cat": "politics",
+      "mod": "05",
+      "title": {
+        "en": "All-India Muslim League founded in Dhaka",
+        "bn": "ঢাকায় নিখিল ভারত মুসলিম লীগ প্রতিষ্ঠা"
+      },
+      "note": {
+        "en": "Launched at Ahsan Manzil's Shahbagh conference during the 1905 partition.",
+        "bn": "বঙ্গভঙ্গের প্রেক্ষাপটে ঢাকায় নতুন রাজনৈতিক মঞ্চের আত্মপ্রকাশ।"
+      }
+    },
+    {
+      "date": "1930–1932",
+      "cat": "margins",
+      "mod": "05",
+      "title": {
+        "en": "Chittagong Armoury Raid & Pritilata",
+        "bn": "চট্টগ্রাম অস্ত্রাগার লুণ্ঠন ও প্রীতিলতা"
+      },
+      "note": {
+        "en": "Armed anti-colonial youth challenge British rule; Pritilata leads 1932 attack.",
+        "bn": "সশস্ত্র ব্রিটিশবিরোধী আন্দোলনে তরুণ ও নারী বিপ্লবীদের অংশগ্রহণ।"
+      }
+    },
+    {
+      "date": "23 Mar 1940",
+      "cat": "politics",
+      "mod": "05",
+      "title": {
+        "en": "Lahore Resolution ('Independent States')",
+        "bn": "লাহোর প্রস্তাব (‘স্বাধীন রাষ্ট্রসমূহ’)"
+      },
+      "note": {
+        "en": "Moved by Bengal Premier A. K. Fazlul Huq in plural federal wording.",
+        "bn": "এ. কে. ফজলুল হকের প্রস্তাবে বহুবচনে স্বায়ত্তশাসিত রাষ্ট্রসমূহের দাবি।"
+      }
+    },
+    {
+      "date": "1954 CE",
+      "cat": "politics",
+      "mod": "06",
+      "title": {
+        "en": "United Front sweeps East Bengal polls",
+        "bn": "যুক্তফ্রন্টের ঐতিহাসিক বিজয়"
+      },
+      "note": {
+        "en": "Wins 223/237 Muslim seats on 21 points before dismissal by center.",
+        "bn": "২১ দফার ভিত্তিতে নিরঙ্কুশ জয় পেলেও কেন্দ্র সরকার দ্রুত তা বরখাস্ত করে।"
+      }
+    },
+    {
+      "date": "Jan–Feb 1969",
+      "cat": "politics",
+      "mod": "06",
+      "title": {
+        "en": "1969 Mass Uprising",
+        "bn": "উনসত্তরের গণঅভ্যুত্থান"
+      },
+      "note": {
+        "en": "Asad & Matiur killed; forces withdrawal of Agartala case & Ayub's exit.",
+        "bn": "আসাদ ও মতিউরের মৃত্যু; আগরতলা মামলা প্রত্যাহার ও আইয়ুব খানের পতন।"
+      }
+    },
+    {
+      "date": "14 Dec 1971",
+      "cat": "margins",
+      "mod": "07",
+      "title": {
+        "en": "Martyred Intellectuals killings",
+        "bn": "শহীদ বুদ্ধিজীবী হত্যাকাণ্ড"
+      },
+      "note": {
+        "en": "Targeted abductions & killings of teachers, doctors, and writers days before surrender.",
+        "bn": "বিজয়ের দুই দিন আগে শিক্ষক, চিকিৎসক ও লেখকদের পরিকল্পিত হত্যা।"
+      }
+    },
+    {
+      "date": "Dec 1990",
+      "cat": "politics",
+      "mod": "08",
+      "title": {
+        "en": "1990 Mass Uprising ends Ershad rule",
+        "bn": "নব্বইয়ের গণঅভ্যুত্থান ও এরশাদের পতন"
+      },
+      "note": {
+        "en": "Restores parliamentary democracy through caretaker-election consensus.",
+        "bn": "তত্ত্বাবধায়ক সরকারের মাধ্যমে সংসদীয় গণতন্ত্রে প্রত্যাবর্তন।"
+      }
+    },
+    {
+      "date": "2022–2023",
+      "cat": "economy",
+      "mod": "08",
+      "title": {
+        "en": "Padma Bridge & Dhaka Metro Rail open",
+        "bn": "পদ্মা সেতু ও ঢাকা মেট্রোরেল উদ্বোধন"
+      },
+      "note": {
+        "en": "Major domestic infrastructure links southern districts & urban transit.",
+        "bn": "দক্ষিণাঞ্চলের সাথে সরাসরি সড়ক ও রাজধানীতে আধুনিক গণপরিবহন চালু।"
       }
     }
   ]

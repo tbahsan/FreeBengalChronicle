@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-label="Free Bengal Chronicle Banner">
+  <rect width="1200" height="320" rx="16" fill="#123428"/>
+  <rect x="18" y="18" width="1164" height="284" rx="10" fill="none" stroke="#9b3d26" stroke-width="2" stroke-opacity="0.85"/>
+  <rect x="28" y="28" width="1144" height="264" rx="6" fill="none" stroke="#d9c6a3" stroke-width="0.9" stroke-opacity="0.5"/>
+
+  <!-- Jamdani Motif Right Accent -->
+  <g transform="translate(990,160)" opacity="0.22">
+    <rect x="-80" y="-80" width="160" height="160" transform="rotate(45)" fill="none" stroke="#f7f2e7" stroke-width="2"/>
+    <rect x="-52" y="-52" width="104" height="104" transform="rotate(45)" fill="none" stroke="#d9b37c" stroke-width="2"/>
+    <rect x="-24" y="-24" width="48" height="48" transform="rotate(45)" fill="#9b3d26"/>
+  </g>
+
+  <!-- Brand Diamond Mark -->
+  <g transform="translate(96,118)">
+    <rect x="-26" y="-26" width="52" height="52" transform="rotate(45)" fill="#1e4d3b" stroke="#9b3d26" stroke-width="5"/>
+    <rect x="-11" y="-11" width="22" height="22" transform="rotate(45)" fill="#f7f2e7"/>
+  </g>
+
+  <!-- Text -->
+  <text x="150" y="96" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="800" fill="#e5be82" letter-spacing="2.8">OPEN-ACCESS BILINGUAL HISTORY PLATFORM · 50,000 BP TO 2026 CE</text>
+  <text x="150" y="154" font-family="Georgia, serif" font-size="52" font-weight="700" fill="#f7f2e7">Free Bengal Chronicle</text>
+  <text x="150" y="198" font-family="Noto Serif Bengali, Hind Siliguri, sans-serif" font-size="30" font-weight="600" fill="#e6cfa4">মুক্ত বাংলার ইতিবৃত্ত</text>
+  <text x="150" y="242" font-family="Georgia, serif" font-style="italic" font-size="20" fill="#c7ddd4">Winners write chronicles. Evidence teaches history.</text>
+
+  <!-- Stat Pills -->
+  <g transform="translate(150,258)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">
+    <rect x="0" y="0" width="118" height="24" rx="12" fill="#9b3d26"/>
+    <text x="59" y="16" text-anchor="middle" fill="#fff7ec">9 Modules</text>
+    <rect x="128" y="0" width="132" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
+    <text x="194" y="16" text-anchor="middle" fill="#e6f5f0">20 Sources</text>
+    <rect x="270" y="0" width="124" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
+    <text x="332" y="16" text-anchor="middle" fill="#e6f5f0">36 Profiles</text>
+    <rect x="404" y="0" width="132" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
+    <text x="470" y="16" text-anchor="middle" fill="#e6f5f0">64 Terms</text>
+    <rect x="546" y="0" width="142" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
+    <text x="617" y="16" text-anchor="middle" fill="#e6f5f0">52 Milestones</text>
+    <rect x="698" y="0" width="146" height="24" rx="12" fill="#1e4d3b" stroke="#7ce2d4" stroke-width="0.9"/>
+    <text x="771" y="16" text-anchor="middle" fill="#e6f5f0">239 Library Links</text>
+  </g>
+</svg>

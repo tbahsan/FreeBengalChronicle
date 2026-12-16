@@ -1,5 +1,5 @@
-/* Free Bengal Chronicle — Lightweight Offline-First Service Worker */
-const CACHE_NAME = "fbc-v2-20261215";
+/* Free Bengal Chronicle: Lightweight Offline-First Service Worker (v3.0) */
+const CACHE_NAME = "fbc-v3-20261215";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,7 @@ const CORE_ASSETS = [
   "./syllabus.html",
   "./progress.html",
   "./404.html",
+  "./assets/favicon.svg",
   "./assets/styles.css",
   "./assets/app.js",
   "./assets/encyclopedia-ui.js",

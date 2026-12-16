@@ -10,16 +10,16 @@ Full searchable bibliography (`149` open-access entries of `239` total) lives in
 - *Identifying Adaptive Footprints in 1000G BEB*. **Genome Biology and Evolution**, 18(4), April 2026. https://academic.oup.com/gbe/article/18/4/evag075/8539236
 
 ## Ancient, Sultanate & Mughal Bengal (Lessons 02–03 & Reading Room)
-- Faxian (*Foguo Ji*, trans. James Legge, 1886) — public-domain Tamralipti account (408–409 CE).
-- Xuanzang (*Da Tang Xiyu Ji*, c. 638 CE) — Pundravardhana, Samatata, Tamralipti & Nalanda.
-- Ibn Battuta (*Rihla*, 1345–1346) — Bengal market prices & caveat on enslaved labor.
+- Faxian (*Foguo Ji*, trans. James Legge, 1886), public-domain Tamralipti account (408–409 CE).
+- Xuanzang (*Da Tang Xiyu Ji*, c. 638 CE), Pundravardhana, Samatata, Tamralipti & Nalanda.
+- Ibn Battuta (*Rihla*, 1345–1346), Bengal market prices & caveat on enslaved labor.
 - Ma Huan (1433, transl. Geo. Phillips). *Ying-yai Sheng-lan* excerpt via *The Daily Star*. https://www.thedailystar.net/in-focus/news/bengal-through-chinese-eyes-1800421
-- Ralph Fitch (1586) — Sonargaon muslin & Isa Khan account.
+- Ralph Fitch (1586), Sonargaon muslin & Isa Khan account.
 - Abu'l-Fazl (*Ain-i-Akbari*) & Mirza Nathan (*Baharistan-i-Ghaibi*): https://en.banglapedia.org/index.php/Baharistan-i-Ghaibi
 - Eaton, R. M. (1993). *The Rise of Islam and the Bengal Frontier, 1204–1760*. UC Press Open E-Book. https://publishing.cdlib.org/ucpressebooks/view?docId=ft067n99v9
 - Banglapedia verified HTTPS entries: *Archaeology* (`https://en.banglapedia.org/index.php/Archaeology`), *Long, Rev. James* (`https://en.banglapedia.org/index.php/Long,_Rev._James`), *Bangla Literature* (`https://en.banglapedia.org/index.php/Bangla_Literature`).
-- Maddison, A. (2001/2003). *The World Economy* (OECD) — all-India historical GDP benchmark.
-- Broadberry, S. & Gupta, B. (2003) vs. Parthasarathi, P. (1998/2011) — wage & Great Divergence debate.
+- Maddison, A. (2001/2003). *The World Economy* (OECD), all-India historical GDP benchmark.
+- Broadberry, S. & Gupta, B. (2003) vs. Parthasarathi, P. (1998/2011), wage & Great Divergence debate.
 
 ## Colonial, Partition, 1971 & Thematic Companions (Lessons 04–07, `themes.html`, `people.html`)
 - Begum Rokeya (1905). *Sultana's Dream* (public domain). https://www.marxists.org/archive/begum-rokeya/1905/x01/x01.htm
@@ -31,7 +31,7 @@ Full searchable bibliography (`149` open-access entries of `239` total) lives in
 ## Contemporary Record (Module 09, checked to 2026-12-15)
 - UN OHCHR (12 Feb 2025) report on July–August 2024 protest repression (up to `1,400` estimated deaths, `12–13%` children, `44` police).
 - July National Charter (`84` points, 17 Oct 2025) & 12 Feb 2026 election / referendum results (provisional/revised EC gazette notes recorded in Module `09` changelog).
-- UN LDC Portal — UNGA Resolution `A/RES/81/8` (29 Oct 2026) deferring Bangladesh LDC graduation from `24 Nov 2026` to `24 Nov 2029`. https://www.un.org/ldcportal/en/content/bangladesh-graduation-status
-- *The Daily Star* (Nov 2026) — 2026–2029 reform targets & EU/UN watch. https://www.thedailystar.net/news/bangladesh/news/ldc-graduation-bangladesh-sets-reform-targets-eu-un-watch-4312371
+- UN LDC Portal, UNGA Resolution `A/RES/81/8` (29 Oct 2026) deferring Bangladesh LDC graduation from `24 Nov 2026` to `24 Nov 2029`. https://www.un.org/ldcportal/en/content/bangladesh-graduation-status
+- *The Daily Star* (Nov 2026), 2026–2029 reform targets & EU/UN watch. https://www.thedailystar.net/news/bangladesh/news/ldc-graduation-bangladesh-sets-reform-targets-eu-un-watch-4312371
 
 *Note: External URLs for all 36 lesson readings, 13 primary sources, and map credits were HTTP-checked on 2026-12-15; 7 dead/SSL-broken links were replaced with verified 200-OK HTTPS URLs. Some academic/news publishers (e.g., OUP, Lancet, OHCHR, Crisis Group, Dhaka Tribune, History Today) return automated `403` bot-blocks to scripts while loading normally in browsers.*

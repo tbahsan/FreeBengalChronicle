@@ -45,6 +45,7 @@
       mode: "deepdive",
       audience: "general", // "general" | "school" | "university"
       pacing: "9w", // "self" | "4w" | "9w" | "14w"
+      template: "broadsheet", // "broadsheet" | "academic" | "worksheet"
       welcome: "",
       selected: slugs.slice(),
       customNotes: {},
@@ -323,10 +324,10 @@
       <a href="${p}index.html#/progress">${bn ? "ডেস্ক" : "Desk"}${deskCount > 0 ? `<span class="desk-dot" aria-label="${deskCount} saved">${deskCount}</span>` : ""}</a>`;
 
     const mobileExtra = `
-      <a href="${p}index.html#/timeline">${bn ? "ইতিহাস কালরেখা (৩৮)" : "Master Timeline (38)"}</a>
+      <a href="${p}index.html#/timeline">${bn ? `ইতিহাস কালরেখা (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})` : `Master Timeline (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})`}</a>
       <a href="${p}index.html#/themes">${bn ? "নারী, আদিবাসী, পশ্চিমবঙ্গ ও নদী" : "Themes (Women · Indigenous · WB)"}</a>
-      <a href="${p}index.html#/people">${bn ? "প্রধান ব্যক্তিত্ব (২৪)" : "Biographies (24)"}</a>
-      <a href="${p}index.html#/glossary">${bn ? "পরিভাষা (৫০)" : "Glossary (50)"}</a>
+      <a href="${p}index.html#/people">${bn ? `প্রধান ব্যক্তিত্ব (${(window.ENCYCLOPEDIA?.people||[]).length||36})` : `Biographies (${(window.ENCYCLOPEDIA?.people||[]).length||36})`}</a>
+      <a href="${p}index.html#/glossary">${bn ? `পরিভাষা (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})` : `Glossary (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})`}</a>
       <a href="${p}index.html#voices">${esc(t(u.navVoices))}</a>
       <a href="${GITHUB_ISSUES_URL}" target="_blank" rel="noopener">${esc(t(u.navContribute))} ↗</a>`;
 
@@ -421,8 +422,8 @@
               <span>${bn ? "<em>মুক্ত</em> বাংলার ইতিবৃত্ত" : "<em>Free</em> Bengal Chronicle"}</span>
             </a>
             <p class="foot-mission">${bn
-              ? "বদ্বীপের নদী, 'বুলগাকপুর'-এর স্বাধীনচেতা ঐতিহ্য আর সাধারণ মানুষের শ্রমে গড়ে ওঠা বাংলা ও বাংলাদেশের একটি মুক্ত, দ্বিভাষিক ইতিহাস-চর্চা। এখানে রাজদরবারের তারিখনামা, ঔপনিবেশিক জরিপ কিংবা আধুনিক অর্থনৈতিক মডেল—কোনো সূত্রকেই অন্ধভাবে 'চূড়ান্ত সত্য' ধরা হয় না; প্রমাণ, ভিন্নমত ও বিতর্ককে পাশাপাশি রেখেই পাঠককে নিজে বিচার করার পথ দেখানো হয়।"
-              : "A free, bilingual chronicle tracing Bengal and Bangladesh — from delta silt and Bulghakpur's stubborn autonomy to modern revolutions. Rather than treating court chronicles, colonial ledgers, or modern academic models as unquestionable gospel, it places surviving evidence alongside silences and competing viewpoints so readers can judge history for themselves."}</p>
+              ? "বদ্বীপের নদী, 'বুলগাকপুর'-এর স্বাধীনচেতা ঐতিহ্য আর সাধারণ মানুষের শ্রমে গড়ে ওঠা বাংলা ও বাংলাদেশের একটি মুক্ত, দ্বিভাষিক ইতিহাস-চর্চা। এখানে রাজদরবারের তারিখনামা, ঔপনিবেশিক জরিপ কিংবা আধুনিক অর্থনৈতিক মডেল, কোনো সূত্রকেই অন্ধভাবে 'চূড়ান্ত সত্য' ধরা হয় না; প্রমাণ, ভিন্নমত ও বিতর্ককে পাশাপাশি রেখেই পাঠককে নিজে বিচার করার পথ দেখানো হয়।"
+              : "A free, bilingual chronicle tracing Bengal and Bangladesh, from delta silt and Bulghakpur's stubborn autonomy to modern revolutions. Rather than treating court chronicles, colonial ledgers, or modern academic models as unquestionable gospel, it places surviving evidence alongside silences and competing viewpoints so readers can judge history for themselves."}</p>
             <div class="foot-meta-note">${bn
               ? "কোড: MIT লাইসেন্স · মূল পাঠ: CC BY-SA 4.0 · গিটহাব পেজেসে প্রকাশিত"
               : "Code: MIT · Original lessons: CC BY-SA 4.0 · Built for GitHub Pages"}</div>
@@ -432,12 +433,12 @@
             <h4>${bn ? "অন্বেষণ ও টুলস" : "Explore & Tools"}</h4>
             <ul>
               <li><a href="${p}index.html#roadmap">${esc(t(SITE.ui.navCurriculum))}</a></li>
-              <li><a href="${p}index.html#/timeline">${bn ? "কালরেখা (৫০,০০০ পূর্বে–২০২৬)" : "Master Timeline (38)"}</a></li>
-              <li><a href="${p}index.html#/sources">${bn ? "মূল উৎসকক্ষ (১৩)" : "Primary Sources (13)"}</a></li>
+              <li><a href="${p}index.html#/timeline">${bn ? `কালরেখা (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})` : `Master Timeline (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})`}</a></li>
+              <li><a href="${p}index.html#/sources">${bn ? `মূল উৎসকক্ষ (${(window.ENCYCLOPEDIA?.primarySources||[]).length||20})` : `Primary Sources (${(window.ENCYCLOPEDIA?.primarySources||[]).length||20})`}</a></li>
               <li><a href="${p}index.html#/themes">${bn ? "বিশেষ অধ্যায় (৫)" : "Deep Themes (5)"}</a></li>
               <li><a href="${p}index.html#/atlas">${bn ? "মানচিত্র তুলনা (অ্যাটলাস)" : "Atlas Comparison Slider"}</a></li>
-              <li><a href="${p}index.html#/people">${bn ? "প্রধান ব্যক্তিত্ব (২৪)" : "Biographies (24)"}</a></li>
-              <li><a href="${p}index.html#/glossary">${bn ? "পরিভাষা (৫০)" : "Glossary (50)"}</a></li>
+              <li><a href="${p}index.html#/people">${bn ? `প্রধান ব্যক্তিত্ব (${(window.ENCYCLOPEDIA?.people||[]).length||36})` : `Biographies (${(window.ENCYCLOPEDIA?.people||[]).length||36})`}</a></li>
+              <li><a href="${p}index.html#/glossary">${bn ? `পরিভাষা (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})` : `Glossary (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})`}</a></li>
               <li><a href="${p}index.html#/syllabus">${bn ? "প্রিন্টযোগ্য PDF পাঠ্যক্রম ও গাইড" : "Printable PDF Syllabus & Guide"}</a></li>
               <li><a href="${p}index.html#/progress">${bn ? "পড়ার ডেস্ক ও JSON ব্যাকআপ" : "Study Desk & JSON Backup"}</a></li>
               <li><a href="${p}reference.html">${bn ? `গ্রন্থাগার ও ${counts.maps} মানচিত্র` : `Library & ${counts.maps} Maps`}</a></li>
@@ -606,7 +607,7 @@
       <div class="resume-strip">
         <div class="resume-info">
           <small>${bn ? "ব্যক্তিগত পড়া ও শিক্ষক সহায়িকা" : "Study Desk & Teacher Tools"}</small>
-          <strong>${bn ? "নিজের PDF পাঠ্যক্রম বানান, অথবা ব্রাউজারে পড়া ও নোট সংরক্ষণ করুন" : "Build a Custom Printable PDF Syllabus — or Auto-Save Progress & Notes"}</strong>
+          <strong>${bn ? "নিজের PDF পাঠ্যক্রম বানান, অথবা ব্রাউজারে পড়া ও নোট সংরক্ষণ করুন" : "Build a Custom Printable PDF Syllabus, or Auto-Save Progress & Notes"}</strong>
           <span>${bn ? "কোনো অ্যাকাউন্ট লাগে না · JSON ফাইলে ব্যাকআপ ও ইমপোর্ট করা যাবে" : "100% browser-saved · no account required · portable JSON export & import"}</span>
         </div>
         <div class="resume-actions">
@@ -630,7 +631,7 @@
       plannedMods.length > 0
         ? `
           <div class="road-planned-wrap" id="plannedModules">
-            <h3 class="road-planned-title">${bn ? `পরিকল্পিত অধ্যায়সমূহ (${plannedMods.length}) — অবদান রাখতে স্বাগতম` : `Planned Chapters (${plannedMods.length}) — Open for Community Contributions`}</h3>
+            <h3 class="road-planned-title">${bn ? `পরিকল্পিত অধ্যায়সমূহ (${plannedMods.length}), অবদান রাখতে স্বাগতম` : `Planned Chapters (${plannedMods.length}), Open for Community Contributions`}</h3>
             <div class="road-planned-grid">
               ${plannedMods
                 .map(
@@ -689,7 +690,7 @@
                 <img src="./maps/08-joao-de-barros-bengal-1550.jpg" alt="João de Barros 1550 map of Bengal" />
               </div>
               <figcaption>
-                <span>${bn ? "প্লেট ০৮ — জোয়াও ডি ব্যারোস (~১৫৫০)" : "Plate 08 — João de Barros (c. 1550)"}</span>
+                <span>${bn ? "প্লেট ০৮, জোয়াও ডি ব্যারোস (~১৫৫০)" : "Plate 08, João de Barros (c. 1550)"}</span>
                 <a href="./reference.html#maps">${bn ? `${counts.maps} মানচিত্র ↗` : `${counts.maps} Maps ↗`}</a>
               </figcaption>
             </figure>
@@ -735,15 +736,24 @@
 
           ${resumeStripHTML}
 
-          <nav class="enc-hub" aria-label="${bn ? "গবেষণা ও রেফারেন্স টুলস" : "Encyclopedia and interactive tools"}">
-            <a class="enc-pill" href="#/sources"><strong>${bn ? "মূল উৎসকক্ষ (১৩)" : "Primary Sources (13)"}</strong><span>${bn ? "উদ্ধৃতি ও সীমাবদ্ধতা" : "Excerpts & caveats"}</span></a>
-            <a class="enc-pill" href="#/timeline"><strong>${bn ? "কালরেখা (৩৮)" : "Timeline (38)"}</strong><span>${bn ? "৫০,০০০ পূর্বে–২০২৬" : "50k BP – 2026 CE"}</span></a>
-            <a class="enc-pill" href="#/themes"><strong>${bn ? "বিশেষ অধ্যায় (৫)" : "Deep Themes (5)"}</strong><span>${bn ? "নারী · আদিবাসী · নদী" : "Women · Dalit · WB"}</span></a>
-            <a class="enc-pill" href="#/atlas"><strong>${bn ? "মানচিত্র তুলনা" : "Atlas Slider"}</strong><span>${bn ? "১৫৫০–আধুনিক তুলনা" : "1550 vs 1776 vs 1971"}</span></a>
-            <a class="enc-pill" href="#/people"><strong>${bn ? "ব্যক্তিত্ব (২৪)" : "Biographies (24)"}</strong><span>${bn ? "শের শাহ থেকে ২০২৬" : "Sher Shah to 2026"}</span></a>
-            <a class="enc-pill" href="#/glossary"><strong>${bn ? "পরিভাষা (৫০)" : "Glossary (50)"}</strong><span>${bn ? "খুঁজুন ও জানুন" : "Searchable terms"}</span></a>
-            <button type="button" class="enc-pill enc-pill-btn" data-open-search="1"><strong>⌕ ${bn ? "সব খুঁজুন" : "Global Search"}</strong><span>${bn ? "Ctrl+K বা ?" : "Ctrl+K · / · ?"}</span></button>
-          </nav>
+          <section class="explore-band" aria-label="${bn ? "গবেষণা ও রেফারেন্স টুলস" : "Explore and interactive tools"}">
+            <div class="explore-band-head">
+              <strong>${bn ? "অন্বেষণ ও গবেষণা টুলস (এক ক্লিকে প্রবেশ করুন)" : "Explore & Research Tools (One-Click Access)"}</strong>
+              <span>${bn ? "পাঠ্যক্রমের বাইরেও মূল দলিল, মানচিত্র তুলনা, কালরেখা, PDF প্রিন্ট ও ব্যাকআপ ব্যবহার করুন" : "Go beyond the chapters with primary texts, drag-and-zoom map comparison, timelines & 3 PDF print templates"}</span>
+            </div>
+            <div class="explore-cards">
+              <a class="explore-card" href="#/sources"><span class="ec-ico" aria-hidden="true">❝</span><div><strong>${bn ? `মূল উৎসকক্ষ (${(window.ENCYCLOPEDIA?.primarySources||[]).length||20})` : `Primary Sources (${(window.ENCYCLOPEDIA?.primarySources||[]).length||20})`}</strong><small>${bn ? "প্রতি পৃষ্ঠায় ৫টি ও সমালোচনা" : "5/page with caveats"}</small></div></a>
+              <a class="explore-card" href="#/atlas"><span class="ec-ico" aria-hidden="true">◧</span><div><strong>${bn ? "মানচিত্র তুলনা (অ্যাটলাস)" : "Atlas Map Slider"}</strong><small>${bn ? "ড্র্যাগ, জুম ও প্যান করুন" : "Drag, zoom & pan"}</small></div></a>
+              <a class="explore-card" href="#/timeline"><span class="ec-ico" aria-hidden="true">⎯</span><div><strong>${bn ? `কালরেখা (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})` : `Timeline (${(window.ENCYCLOPEDIA?.timeline||[]).length||52})`}</strong><small>${bn ? "৫০,০০০ পূর্বে থেকে ২০২৬" : "50k BP to 2026 CE"}</small></div></a>
+              <a class="explore-card" href="#/themes"><span class="ec-ico" aria-hidden="true">◈</span><div><strong>${bn ? "বিশেষ অধ্যায় (৫)" : "Deep Themes (5)"}</strong><small>${bn ? "নারী · আদিবাসী · নদী" : "Women · Indigenous · WB"}</small></div></a>
+              <a class="explore-card" href="#/people"><span class="ec-ico" aria-hidden="true">◉</span><div><strong>${bn ? `ব্যক্তিত্ব (${(window.ENCYCLOPEDIA?.people||[]).length||36})` : `Biographies (${(window.ENCYCLOPEDIA?.people||[]).length||36})`}</strong><small>${bn ? "শের শাহ থেকে ২০২৬" : "Sher Shah to 2026"}</small></div></a>
+              <a class="explore-card" href="#/glossary"><span class="ec-ico" aria-hidden="true">Aa</span><div><strong>${bn ? `পরিভাষা (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})` : `Glossary (${(window.ENCYCLOPEDIA?.glossary||[]).length||64})`}</strong><small>${bn ? "খুঁজুন ও জানুন" : "Searchable terms"}</small></div></a>
+              <a class="explore-card" href="#/syllabus"><span class="ec-ico" aria-hidden="true">⎙</span><div><strong>${bn ? "PDF পাঠ্যক্রম (৩ টেমপ্লেট)" : "PDF Syllabus (3 Templates)"}</strong><small>${bn ? "প্রিন্ট ও HTML প্যাক" : "Print & HTML packet"}</small></div></a>
+              <a class="explore-card" href="#/progress"><span class="ec-ico" aria-hidden="true">▦</span><div><strong>${bn ? "পড়ার ডেস্ক ও ব্যাকআপ" : "Study Desk & Backup"}</strong><small>${bn ? "নোট, স্কোর ও JSON" : "Notes & JSON backup"}</small></div></a>
+              <a class="explore-card" href="./reference.html"><span class="ec-ico" aria-hidden="true">▤</span><div><strong>${bn ? "গ্রন্থাগার (২৩৯ উৎস)" : "Library (239 Sources)"}</strong><small>${bn ? "বাংলা কার্ড ও পেজিং" : "Paginated & localized"}</small></div></a>
+              <button type="button" class="explore-card explore-card-btn" data-open-search="1"><span class="ec-ico" aria-hidden="true">⌕</span><div><strong>${bn ? "সব খুঁজুন" : "Global Search"}</strong><small>${bn ? "Ctrl+K বা / বা ?" : "Ctrl+K · / · ?"}</small></div></button>
+            </div>
+          </section>
         </div>
       </section>
 
@@ -857,7 +867,7 @@
               <span class="sec-kicker">${bn ? "দ্রুত রেফারেন্স" : "Quick Reference"}</span>
               <h2>${esc(t(u.glossaryTitle))}</h2>
             </div>
-            <a class="btn btn-sm btn-ghost" href="#/glossary">${bn ? "সব ৫০টি পরিভাষা দেখুন →" : "Browse all 50 terms →"}</a>
+            <a class="btn btn-sm btn-ghost" href="#/glossary">${bn ? `সব ${(window.ENCYCLOPEDIA?.glossary||[]).length||64}টি পরিভাষা দেখুন →` : `Browse all ${(window.ENCYCLOPEDIA?.glossary||[]).length||64} terms →`}</a>
           </div>
           <div class="gloss-grid">
             ${SITE.glossary
@@ -1095,7 +1105,7 @@
         <div class="voice-quote">
           <small>${esc(t(u.primaryVoice))}</small>
           <blockquote>“${esc(t(L.primaryVoice.quote))}”</blockquote>
-          <cite>— ${esc(t(L.primaryVoice.speaker))} · <a href="${esc(L.primaryVoice.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a></cite>
+          <cite>, ${esc(t(L.primaryVoice.speaker))} · <a href="${esc(L.primaryVoice.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a></cite>
         </div>
 
         ${conflictsHTML}
@@ -1260,7 +1270,7 @@
     } else {
       items.push(`Opening discussion: “${t(L.bigQuestion, "en")}”`);
       if (firstConflict) {
-        items.push(`Source-comparison task: In “${t(firstConflict.title, "en")}”, what type of evidence powers each viewpoint — and what silence or bias does it carry?`);
+        items.push(`Source-comparison task: In “${t(firstConflict.title, "en")}”, what type of evidence powers each viewpoint, and what silence or bias does it carry?`);
       }
       items.push(`Everyday lens: How does this chapter's daily-life evidence challenge elite chronicles or state summaries?`);
       if (audience === "university") {
@@ -1287,7 +1297,7 @@
       "14w": bn ? "১৪-সপ্তাহের সেমিস্টার" : "14-Week Full Semester",
     }[cfg.pacing];
 
-    const docTitle = cfg.title.trim() || (bn ? "মুক্ত বাংলার ইতিবৃত্ত — কাস্টম পাঠ্যক্রম ও শিক্ষক সহায়িকা" : "Free Bengal Chronicle — Custom Syllabus & Teacher's Guide");
+    const docTitle = cfg.title.trim() || (bn ? "মুক্ত বাংলার ইতিবৃত্ত: কাস্টম পাঠ্যক্রম ও শিক্ষক সহায়িকা" : "Free Bengal Chronicle: Custom Syllabus & Teacher's Guide");
     const docSub = bn
       ? "বাংলা ও বাংলাদেশের প্রমাণভিত্তিক, বহুমাত্রিক ইতিহাস পাঠ্যক্রম"
       : "An evidence-first, multi-perspective course packet on Bengal & Bangladesh";
@@ -1369,7 +1379,7 @@
           : "";
 
         const voiceHTML = cfg.include.voice
-          ? `<div class="syl-voice">“${bilingualText(L.primaryVoice.quote, outLang)}”<cite>— ${bilingualText(L.primaryVoice.speaker, outLang)}</cite></div>`
+          ? `<div class="syl-voice">“${bilingualText(L.primaryVoice.quote, outLang)}”<cite>, ${bilingualText(L.primaryVoice.speaker, outLang)}</cite></div>`
           : "";
 
         const conflictsHTML = cfg.include.conflicts
@@ -1409,8 +1419,12 @@
                   ans: letters[item.answer] || String(item.answer + 1),
                   explain: t(item.explain, bn ? "bn" : "en"),
                 });
+                const blankLines = cfg.template === "worksheet"
+                  ? `<div class="syl-write-lines"><span>${bn ? "উত্তর / ব্যাখ্যা:" : "Answer / Reasoning:"}</span><i></i><i></i></div>`
+                  : "";
                 return `<div class="syl-q-item"><strong>${qi + 1}.</strong> ${bilingualText(item.q, outLang)}
                   <ol class="syl-q-opts">${item.options.map((opt) => `<li>${bilingualText(opt, outLang)}</li>`).join("")}</ol>
+                  ${blankLines}
                 </div>`;
               })
               .join("")}
@@ -1420,7 +1434,7 @@
         const readingsHTML =
           cfg.include.readings && (L.readings || []).length
             ? `<div style="font-size:11.6px;"><strong>${bn ? "সহায়ক মুক্ত পাঠ:" : "Open-Access Readings:"}</strong>
-               <ul class="syl-readings">${L.readings.map((r) => `<li>${esc(r.title)} — <span style="word-break:break-all;color:#4f453b;">${esc(r.url)}</span></li>`).join("")}</ul></div>`
+               <ul class="syl-readings">${L.readings.map((r) => `<li>${esc(r.title)}, <span style="word-break:break-all;color:#4f453b;">${esc(r.url)}</span></li>`).join("")}</ul></div>`
             : "";
 
         return `
@@ -1447,7 +1461,7 @@
 
     const glossaryHTML = cfg.include.glossary
       ? `<section class="syl-appendix">
-          <h2>${bn ? "পরিশিষ্ট ক — মূল পরিভাষা" : "Appendix A — Key Glossary"}</h2>
+          <h2>${bn ? "পরিশিষ্ট ক, মূল পরিভাষা" : "Appendix A, Key Glossary"}</h2>
           <table class="syl-facts">${SITE.glossary
             .map((g) => `<tr><td>${bilingualText(g.term, outLang)}</td><td>${bilingualText(g.def, outLang)}</td></tr>`)
             .join("")}</table>
@@ -1457,11 +1471,11 @@
     const answerKeyHTML =
       cfg.include.quiz && cfg.include.answerKey && answerKeyEntries.length
         ? `<section class="syl-appendix page-break-before">
-            <h2>${bn ? "পরিশিষ্ট খ — শিক্ষক উত্তরমালা ও ব্যাখ্যা" : "Appendix B — Quiz Answer Key & Explanations"}</h2>
+            <h2>${bn ? "পরিশিষ্ট খ, শিক্ষক উত্তরমালা ও ব্যাখ্যা" : "Appendix B, Quiz Answer Key & Explanations"}</h2>
             <p style="font-size:11.6px;color:#574c40;margin:0 0 10px;">${bn ? "শিক্ষার্থীদের হাতে কেবল ওয়ার্কশিট দিতে চাইলে প্রিন্ট করার সময় এই শেষ পৃষ্ঠাটি বাদ দিন।" : "Tip: exclude this final page when printing student-only worksheets."}</p>
             ${answerKeyEntries
               .map(
-                (a) => `<div class="syl-key-item"><strong>Module ${a.mod}, Q${a.qNum}: ${a.ans}</strong> — ${esc(a.explain)}</div>`
+                (a) => `<div class="syl-key-item"><strong>Module ${a.mod}, Q${a.qNum}: ${a.ans}</strong>, ${esc(a.explain)}</div>`
               )
               .join("")}
           </section>`
@@ -1508,7 +1522,7 @@
           </h1>
           <p class="sec-sub">${bn
             ? "নিজের পছন্দমতো অধ্যায়, ভাষা (EN / বাংলা / উভয়ই), পাঠের স্তর, আলোচনা প্রশ্ন ও উত্তরমালাসহ কুইজ বেছে নিয়ে সঙ্গে সঙ্গে A4 PDF হিসেবে প্রিন্ট বা HTML ডাউনলোড করুন।"
-            : "Choose chapters, language (EN, বাংলা, or bilingual), reading depth, discussion prompts, and printable quizzes with an optional separate answer key — then save straight to A4 PDF or download as standalone HTML."}</p>
+            : "Choose chapters, language (EN, বাংলা, or bilingual), reading depth, discussion prompts, and printable quizzes with an optional separate answer key, then save straight to A4 PDF or download as standalone HTML."}</p>
         </div>
 
         <div class="syl-toolbar">
@@ -1529,6 +1543,22 @@
               <div class="syl-field"><label for="syInst">${bn ? "প্রতিষ্ঠান (ঐচ্ছিক)" : "Institution (optional)"}</label><input id="syInst" type="text" value="${esc(cfg.institution)}" placeholder="e.g. Dhaka University / Study Circle" /></div>
               <div class="syl-field"><label for="syInstr">${bn ? "শিক্ষক / পাঠক" : "Instructor / Reader"}</label><input id="syInstr" type="text" value="${esc(cfg.instructor)}" placeholder="Name" /></div>
               <div class="syl-field"><label for="syTerm">${bn ? "মেয়াদ / তারিখ" : "Term / Dates"}</label><input id="syTerm" type="text" value="${esc(cfg.term)}" placeholder="Spring 2027" /></div>
+              <div class="syl-field"><label>${bn ? "প্রিন্ট টেমপ্লেট (৩টি ধরন)" : "Print Template (3 Layouts)"}</label>
+                <div class="tpl-picker" role="radiogroup" aria-label="${bn ? "প্রিন্ট টেমপ্লেট" : "Print template"}">
+                  <button type="button" class="tpl-opt ${cfg.template === "broadsheet" ? "active" : ""}" data-tpl="broadsheet" role="radio" aria-checked="${cfg.template === "broadsheet"}">
+                    <strong>${bn ? "১. ব্রডশিট" : "1. Broadsheet"}</strong>
+                    <small>${bn ? "ঐতিহ্যবাহী সেরিফ" : "Heritage Serif"}</small>
+                  </button>
+                  <button type="button" class="tpl-opt ${cfg.template === "academic" ? "active" : ""}" data-tpl="academic" role="radio" aria-checked="${cfg.template === "academic"}">
+                    <strong>${bn ? "২. একাডেমিক" : "2. Academic"}</strong>
+                    <small>${bn ? "আধুনিক ক্লিন" : "Modern Clean"}</small>
+                  </button>
+                  <button type="button" class="tpl-opt ${cfg.template === "worksheet" ? "active" : ""}" data-tpl="worksheet" role="radio" aria-checked="${cfg.template === "worksheet"}">
+                    <strong>${bn ? "৩. ওয়ার্কশিট" : "3. Worksheet"}</strong>
+                    <small>${bn ? "কালি-সাশ্রয়ী খাতা" : "Write-in Ink-Saver"}</small>
+                  </button>
+                </div>
+              </div>
               <div class="syl-field"><label for="syLang">${bn ? "PDF ভাষা" : "Document Language"}</label>
                 <select id="syLang">
                   <option value="match" ${cfg.lang === "match" ? "selected" : ""}>${bn ? "বর্তমান ভাষা অনুসরণ" : "Match UI Language"}</option>
@@ -1606,15 +1636,30 @@
             </div>
           </aside>
 
-          <div class="syl-paper" id="sylPreview" aria-live="polite">
+          <div class="syl-paper tpl-${cfg.template}" id="sylPreview" aria-live="polite">
             ${generateSyllabusPaperHTML(cfg)}
           </div>
         </div>
+        ${window.FBC_EXT && window.FBC_EXT.renderExploreStrip ? window.FBC_EXT.renderExploreStrip(state, esc, p) : ""}
       </div>`;
 
+    app.querySelectorAll("[data-tpl]").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        cfg.template = btn.dataset.tpl;
+        app.querySelectorAll("[data-tpl]").forEach((x) => {
+          const on = x.dataset.tpl === cfg.template;
+          x.classList.toggle("active", on);
+          x.setAttribute("aria-checked", String(on));
+        });
+        paintPreview();
+      })
+    );
     const paintPreview = () => {
       const box = $("#sylPreview");
-      if (box) box.innerHTML = generateSyllabusPaperHTML(cfg);
+      if (box) {
+        box.className = `syl-paper tpl-${cfg.template}`;
+        box.innerHTML = generateSyllabusPaperHTML(cfg);
+      }
       const badge = $("#sylCountBadge");
       if (badge) badge.textContent = `${cfg.selected.length}/${LESSONS.length} ${bn ? "অধ্যায় নির্বাচিত" : "chapters selected"}`;
       state.syllabusPreset = cfg;
@@ -1699,7 +1744,7 @@ ${O}html lang="${cfg.lang === "bn" ? "bn" : "en"}">
 ${O}head>
 ${O}meta charset="UTF-8" />
 ${O}meta name="viewport" content="width=device-width,initial-scale=1.0" />
-${O}title>${esc(cfg.title || "Free Bengal Chronicle — Syllabus")}${O}/title>
+${O}title>${esc(cfg.title || "Free Bengal Chronicle, Syllabus")}${O}/title>
 ${O}style>
   @page { size: A4; margin: 14mm 13mm 16mm 13mm; }
   body { margin: 0; padding: 24px; background: #f7f2e7; font-family: Georgia, "Noto Serif Bengali", serif; color: #181410; }
@@ -1728,10 +1773,22 @@ ${O}style>
   .page-break-before { page-break-before: always; }
   .syl-key-item { font-size: 11.6px; margin-bottom: 5px; border-bottom: 1px dotted #d5cbb8; padding-bottom: 4px; }
   .syl-paper-foot { margin-top: 24px; padding-top: 8px; border-top: 1px solid #c9bfae; font-size: 10.6px; color: #66594c; display: flex; justify-content: space-between; }
+  .syl-paper.tpl-academic { font-family: "Inter", "Hind Siliguri", system-ui, sans-serif; border-color: #164e44; }
+  .syl-paper.tpl-academic .syl-cover { border-top: 6px solid #123428; border-bottom: 1px solid #9db8ae; background: #f4f8f6; padding: 24px 20px; }
+  .syl-paper.tpl-academic .syl-cover-kicker, .syl-paper.tpl-academic .syl-mod-kicker { color: #123428; }
+  .syl-paper.tpl-academic .syl-mod { border-top: 1px solid #b5cbc1; }
+  .syl-paper.tpl-academic .syl-bq, .syl-paper.tpl-academic .syl-method { background: #eef5f2; border-left-color: #123428; }
+  .syl-paper.tpl-academic .syl-voice { background: #f7faf8; border-left-color: #2f7d69; }
+  .syl-paper.tpl-worksheet { font-family: system-ui, "Noto Sans Bengali", sans-serif; border: 1.5px solid #222; color: #111; }
+  .syl-paper.tpl-worksheet .syl-cover { border: 2px solid #111; background: #fff; page-break-after: auto; }
+  .syl-paper.tpl-worksheet .syl-cover-kicker, .syl-paper.tpl-worksheet .syl-mod-kicker { color: #111; }
+  .syl-paper.tpl-worksheet .syl-bq, .syl-paper.tpl-worksheet .syl-method, .syl-paper.tpl-worksheet .syl-voice, .syl-paper.tpl-worksheet .syl-teacher { background: #fff; border: 1px solid #333; border-left: 3px solid #111; }
+  .syl-write-lines { margin-top: 6px; padding-top: 4px; font-size: 11px; color: #333; }
+  .syl-write-lines i { display: block; height: 20px; border-bottom: 1px dotted #555; }
   @media print { body { background: #fff; padding: 0; } .syl-paper { border: none; padding: 0; max-width: none; } }
 ${O}/style>
 ${O}/head>
-${O}body>${O}div class="syl-paper">${body}${O}/div>${O}/body>
+${O}body>${O}div class="syl-paper tpl-${cfg.template}">${body}${O}/div>${O}/body>
 ${O}/html>`;
       downloadFile(`free-bengal-chronicle-syllabus-${new Date().toISOString().slice(0, 10)}.html`, html, "text/html;charset=utf-8");
       showToast(bn ? "HTML প্যাক ডাউনলোড শুরু হয়েছে" : "Syllabus HTML downloaded");
@@ -1820,13 +1877,13 @@ ${O}/html>`;
         <h1 style="font-size:clamp(25px,3.4vw,38px);margin:4px 0 8px;">${bn ? "আমার পড়ার ডেস্ক ও JSON ব্যাকআপ" : "My Study Desk & JSON Backup"}</h1>
         <p class="sec-sub">${bn
           ? "কোনো লগইন ছাড়াই আপনার পড়া, শেষ অবস্থান, কুইজ ফলাফল, বুকমার্ক ও নোট এই ব্রাউজারে সংরক্ষিত থাকে। অন্য ডিভাইসে নিতে JSON ফাইল এক্সপোর্ট বা ইমপোর্ট করুন।"
-          : "All reading progress, last scroll position, quiz scores, bookmarks, notes, and your custom syllabus preset stay privately in this browser — export or import a portable JSON file anytime to move across devices."}</p>
+          : "All reading progress, last scroll position, quiz scores, bookmarks, notes, and your custom syllabus preset stay privately in this browser, export or import a portable JSON file anytime to move across devices."}</p>
 
-        <div class="desk-stats">
-          <div class="desk-stat"><strong>${doneCount}/${LESSONS.length}</strong><span>${bn ? "সম্পন্ন অধ্যায়" : "Chapters Completed"}</span></div>
-          <div class="desk-stat"><strong>${avgPct}%</strong><span>${bn ? "গড় পাঠ-অগ্রগতি" : "Average Reading Progress"}</span></div>
-          <div class="desk-stat"><strong>${totalQ ? `${rightQ}/${totalQ}` : "—"}</strong><span>${bn ? "কুইজ সঠিক উত্তর" : "Quiz Score"}</span></div>
-          <div class="desk-stat"><strong>${state.bookmarks.length} / ${noteKeys.length}</strong><span>${bn ? "বুকমার্ক / নোট" : "Bookmarks / Notes"}</span></div>
+        <div class="desk-stats desk-stats-clean">
+          <div class="desk-stat"><strong>${doneCount}/${LESSONS.length}</strong><span>${bn ? "সম্পন্ন অধ্যায়" : "Completed"}</span></div>
+          <div class="desk-stat"><strong>${avgPct}%</strong><span>${bn ? "গড় অগ্রগতি" : "Avg. Progress"}</span></div>
+          <div class="desk-stat"><strong>${totalQ ? `${rightQ}/${totalQ}` : "0/0"}</strong><span>${bn ? "কুইজ স্কোর" : "Quiz Score"}</span></div>
+          <div class="desk-stat"><strong>${state.bookmarks.length} · ${noteKeys.length}</strong><span>${bn ? "বুকমার্ক · নোট" : "Saved · Notes"}</span></div>
         </div>
 
         <div class="desk-grid">
@@ -1851,12 +1908,13 @@ ${O}/html>`;
                   const done = state.completed.includes(L.slug);
                   const prog = done ? 100 : state.progress[L.slug] ? clampPct(state.progress[L.slug].scrollPct) : 0;
                   const qs = lessonQuizStats(L);
-                  return `<div class="desk-row">
+                  return `<div class="desk-row desk-row-clean">
                     <div class="desk-row-main">
                       <strong>${state.bookmarks.includes(L.slug) ? "★ " : ""}${L.num}. ${esc(t(L.title))}</strong>
-                      <small>${prog}% ${bn ? "পড়া" : "read"}${qs.answered ? ` · Quiz ${qs.correct}/${qs.total}` : ""}${done ? (bn ? " · সম্পন্ন" : " · Completed") : ""}</small>
+                      <div class="desk-mini-bar"><span style="width:${prog}%"></span></div>
+                      <small>${prog}% ${bn ? "পড়া" : "read"}${qs.answered ? ` · ${bn ? "কুইজ" : "Quiz"} ${qs.correct}/${qs.total}` : ""}${done ? (bn ? " · সম্পন্ন" : " · Done") : ""}</small>
                     </div>
-                    <button type="button" class="btn btn-sm btn-ghost" data-jump="${L.slug}" data-pct="${done ? 0 : prog}">${prog > 5 && !done ? (bn ? "চালান" : "Resume") : (bn ? "খুলুন" : "Open")}</button>
+                    <button type="button" class="btn btn-sm ${done ? "btn-ghost" : "btn-primary"}" data-jump="${L.slug}" data-pct="${done ? 0 : prog}">${done ? (bn ? "পুনর্পাঠ" : "Review") : prog > 5 ? (bn ? "চালান" : "Resume") : (bn ? "পড়ুন" : "Start")}</button>
                   </div>`;
                 }).join("")}
               </div>
@@ -1908,15 +1966,18 @@ ${O}/html>`;
               ${importError ? `<div class="backup-err">${esc(importError)}</div>` : ""}
               ${previewHTML}
 
-              <div class="danger-row">
-                ${
-                  clearConfirm
-                    ? `<span style="font-size:12.4px;color:var(--terra);font-weight:700;">${bn ? "সব স্থানীয় তথ্য মুছে ফেলবেন?" : "Erase all saved browser data?"}</span>
-                       <button type="button" class="btn btn-sm btn-danger" id="confirmClearBtn">${bn ? "হ্যাঁ, মুছে ফেলুন" : "Confirm Erase"}</button>
-                       <button type="button" class="btn btn-sm btn-ghost" id="cancelClearBtn">${bn ? "বাতিল" : "Cancel"}</button>`
-                    : `<button type="button" class="btn btn-sm btn-danger" id="clearStoreBtn">${bn ? "স্থানীয় তথ্য মুছুন" : "Clear Local Data"}</button>`
-                }
-              </div>
+              <details class="desk-danger-details" ${clearConfirm ? "open" : ""}>
+                <summary>${bn ? "রিসেট অপশন (সতর্কতা)" : "Reset options (Caution)"}</summary>
+                <div class="danger-row" style="margin-top:10px;">
+                  ${
+                    clearConfirm
+                      ? `<span style="font-size:12.4px;color:var(--terra);font-weight:700;">${bn ? "সব স্থানীয় তথ্য মুছে ফেলবেন?" : "Erase all saved browser data?"}</span>
+                         <button type="button" class="btn btn-sm btn-danger" id="confirmClearBtn">${bn ? "হ্যাঁ, মুছুন" : "Confirm Erase"}</button>
+                         <button type="button" class="btn btn-sm btn-ghost" id="cancelClearBtn">${bn ? "বাতিল" : "Cancel"}</button>`
+                      : `<button type="button" class="btn btn-sm btn-danger" id="clearStoreBtn">${bn ? "সব অগ্রগতি মুছুন" : "Clear Local Data"}</button>`
+                  }
+                </div>
+              </details>
             </section>
 
             <section class="desk-card">
@@ -1940,6 +2001,7 @@ ${O}/html>`;
             </section>
           </div>
         </div>
+        ${window.FBC_EXT && window.FBC_EXT.renderExploreStrip ? window.FBC_EXT.renderExploreStrip(state, esc, p) : ""}
       </div>`;
 
     const rBtn = $("#deskResumeBtn");
@@ -2120,47 +2182,175 @@ ${O}/html>`;
     renderRefBody();
   }
 
+  const REF_CATS_BN = {
+    dossiers: "গবেষণা ডসিয়ার ও মাইন্ডম্যাপ",
+    ref: "বিশ্বকোষ ও রেফারেন্স",
+    survey: "সর্বজনীন ইতিহাস গ্রন্থ",
+    ancient: "প্রাচীন ও মধ্যযুগীয় বাংলা",
+    epigraphy: "শিলালিপি, মুদ্রা ও তাম্রশাসন",
+    genomics: "জিনোমিক্স ও বাঙালির ডিএনএ",
+    islamic: "মুসলিম ইতিহাসবিদ ও চিন্তাবিদ",
+    sufism: "সুফি সাধক ও মরমী ধারা",
+    colonial: "ঔপনিবেশিক বাংলা ও ব্রিটিশ আমল",
+    partition: "দেশভাগ ১৯৪৭ ও পাকিস্তান আমল",
+    liberation: "মুক্তিযুদ্ধ ১৯৭১",
+    language: "ভাষা আন্দোলন ১৯৫২",
+    social: "সমাজ, অর্থনীতি ও সংস্কৃতি",
+    art: "শিল্পকলা, স্থাপত্য ও প্রত্নতত্ত্ব",
+    primary: "প্রাথমিক উৎস ও বিবরণী",
+    archives: "আর্কাইভ ও ডিজিটাল গ্রন্থাগার",
+    journals: "জার্নাল ও গবেষণা প্রতিষ্ঠান",
+    museums: "জাদুঘর ও ঐতিহাসিক স্থান",
+    lectures: "বক্তৃতা ও অনলাইন কোর্স",
+    media: "তথ্যচিত্র, চলচ্চিত্র ও পডকাস্ট",
+    maps: "মানচিত্র, গেজেটিয়ার ও আদমশুমারি"
+  };
+  const REF_TYPES_BN = {
+    book: "গ্রন্থ",
+    series: "গ্রন্থমালা",
+    encyclopedia: "বিশ্বকোষ",
+    article: "প্রবন্ধ",
+    paper: "গবেষণাপত্র",
+    archive: "আর্কাইভ",
+    database: "ডেটাবেস",
+    journal: "জার্নাল",
+    course: "অনলাইন কোর্স",
+    lecture: "বক্তৃতামালা",
+    doc: "তথ্যচিত্র",
+    podcast: "পডকাস্ট",
+    museum: "জাদুঘর",
+    website: "ওয়েব পোর্টাল",
+    primary: "প্রাথমিক উৎস",
+    chronicle: "মধ্যযুগীয় বিবরণী",
+    inscription: "শিলালিপি / সনদ",
+    map: "মানচিত্র / গেজেটিয়ার",
+    thesis: "থিসিস ভান্ডার",
+    dossier: "গবেষণা ডসিয়ার",
+    mindmap: "মাইন্ডম্যাপ",
+    philosopher: "দর্শন ও চিন্তা",
+    sufi: "সুফি সাধক / মাজার"
+  };
+
+  function refPagerHTML(page, totalPages, bn, prefixAttr) {
+    if (totalPages <= 1) return "";
+    const nums = [];
+    for (let i = 1; i <= totalPages; i++) {
+      if (i === 1 || i === totalPages || Math.abs(i - page) <= 1) nums.push(i);
+      else if (nums[nums.length - 1] !== "...") nums.push("...");
+    }
+    return `<div class="pager" role="navigation" aria-label="${bn ? "পৃষ্ঠা পরিবর্তন" : "Pagination"}">
+      <button type="button" class="pager-btn" ${prefixAttr}="${page - 1}" ${page <= 1 ? "disabled" : ""}>${bn ? "← পূর্ববর্তী" : "← Prev"}</button>
+      <div class="pager-nums">
+        ${nums.map((n) => n === "..." ? `<span class="pager-gap">...</span>` : `<button type="button" class="pager-num ${n === page ? "active" : ""}" ${prefixAttr}="${n}" ${n === page ? 'aria-current="page"' : ""}>${n}</button>`).join("")}
+      </div>
+      <button type="button" class="pager-btn" ${prefixAttr}="${page + 1}" ${page >= totalPages ? "disabled" : ""}>${bn ? "পরবর্তী →" : "Next →"}</button>
+    </div>`;
+  }
+
   function renderRefBody() {
     const body = $("#refBody");
     const bn = state.lang === "bn";
     if (!body) return;
 
+    if (!refState.page) refState.page = 1;
+    if (!refState.mapPage) refState.mapPage = 1;
+    if (!refState.voicePage) refState.voicePage = 1;
+    if (!refState.voiceCat) refState.voiceCat = "all";
+
+    const exploreHTML = window.FBC_EXT && window.FBC_EXT.renderExploreStrip
+      ? window.FBC_EXT.renderExploreStrip(state, esc, "./")
+      : "";
+
     if (refState.tab === "maps") {
-      body.innerHTML = `<div class="map-grid">${HISTORICAL_MAPS.map(
-        (m) => `
-        <article class="map-card">
-          <div class="map-card-frame">
-            <img src="./${esc(m.file)}" alt="${esc(m.title)}" loading="lazy" />
-          </div>
-          <div class="mc-body">
-            <div class="mod-period">Plate ${esc(m.num)} · ${esc(m.year)}</div>
-            <h4>${esc(m.title)}</h4>
-            <p>${esc(m.shows)}</p>
-            <div style="margin-top:8px;font-size:12px;"><a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener">Source ↗</a></div>
-          </div>
-        </article>`
-      ).join("")}</div>`;
+      const PER = 6;
+      const totalPages = Math.max(1, Math.ceil(HISTORICAL_MAPS.length / PER));
+      if (refState.mapPage > totalPages) refState.mapPage = totalPages;
+      const start = (refState.mapPage - 1) * PER;
+      const slice = HISTORICAL_MAPS.slice(start, start + PER);
+      body.innerHTML = `
+        <div class="pager-meta-row">
+          <p class="lib-count" style="margin:0;">${bn ? `${HISTORICAL_MAPS.length}টি মানচিত্রের মধ্যে ${start + 1} থেকে ${Math.min(start + PER, HISTORICAL_MAPS.length)} (পৃষ্ঠা ${refState.mapPage}/${totalPages})` : `Showing ${start + 1} to ${Math.min(start + PER, HISTORICAL_MAPS.length)} of ${HISTORICAL_MAPS.length} historical plates (Page ${refState.mapPage} of ${totalPages})`}</p>
+          ${refPagerHTML(refState.mapPage, totalPages, bn, "data-mpg")}
+        </div>
+        <div class="map-grid">${slice.map(
+          (m) => `
+          <article class="map-card">
+            <div class="map-card-frame">
+              <img src="./${esc(m.file)}" alt="${esc(m.title)}" loading="lazy" />
+            </div>
+            <div class="mc-body">
+              <div class="mod-period">${bn ? "প্লেট" : "Plate"} ${esc(m.num)} · ${esc(m.year)}</div>
+              <h4>${esc(m.title)}</h4>
+              <p>${esc(m.shows)}</p>
+              <div style="margin-top:8px;font-size:12px;"><a href="${esc(m.sourceUrl)}" target="_blank" rel="noopener">${bn ? "মূল উৎস ↗" : "Source ↗"}</a></div>
+            </div>
+          </article>`
+        ).join("")}</div>
+        <div style="margin-top:18px;">${refPagerHTML(refState.mapPage, totalPages, bn, "data-mpg")}</div>
+        ${exploreHTML}`;
+      body.querySelectorAll("[data-mpg]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const next = Number(btn.dataset.mpg);
+          if (next < 1 || next > totalPages) return;
+          refState.mapPage = next;
+          renderRefBody();
+          body.scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
       return;
     }
 
     if (refState.tab === "voices") {
-      const group = (title, items) => `
-        <h3 style="margin:24px 0 10px;">${title} (${items.length})</h3>
-        <div class="res-grid">${items
+      const combined = [
+        ...MUSLIM_HISTORIANS.map((x) => ({ ...x, _group: "hist", _glbl: bn ? "ইতিহাসবিদ ও ভূগোলবিদ" : "Historian / Geographer" })),
+        ...MUSLIM_PHILOSOPHERS.map((x) => ({ ...x, _group: "phil", _glbl: bn ? "দার্শনিক ও চিন্তাবিদ" : "Philosopher / Thinker" })),
+        ...SUFI_SAINTS.map((x) => ({ ...x, _group: "sufi", _glbl: bn ? "সুফি সাধক ও মরমী" : "Sufi Saint / Mystic" }))
+      ];
+      const filtered = refState.voiceCat === "all" ? combined : combined.filter((x) => x._group === refState.voiceCat);
+      const PER = 12;
+      const totalPages = Math.max(1, Math.ceil(filtered.length / PER));
+      if (refState.voicePage > totalPages) refState.voicePage = totalPages;
+      const start = (refState.voicePage - 1) * PER;
+      const slice = filtered.slice(start, start + PER);
+
+      body.innerHTML = `
+        <div class="theme-pills" style="margin-bottom:14px;">
+          <button type="button" class="pill ${refState.voiceCat === "all" ? "active" : ""}" data-vcat="all">${bn ? `সব (${combined.length})` : `All (${combined.length})`}</button>
+          <button type="button" class="pill ${refState.voiceCat === "hist" ? "active" : ""}" data-vcat="hist">${bn ? `ইতিহাসবিদ (${MUSLIM_HISTORIANS.length})` : `Historians (${MUSLIM_HISTORIANS.length})`}</button>
+          <button type="button" class="pill ${refState.voiceCat === "phil" ? "active" : ""}" data-vcat="phil">${bn ? `দার্শনিক (${MUSLIM_PHILOSOPHERS.length})` : `Philosophers (${MUSLIM_PHILOSOPHERS.length})`}</button>
+          <button type="button" class="pill ${refState.voiceCat === "sufi" ? "active" : ""}" data-vcat="sufi">${bn ? `সুফি সাধক (${SUFI_SAINTS.length})` : `Sufi Saints (${SUFI_SAINTS.length})`}</button>
+        </div>
+        <div class="pager-meta-row">
+          <p class="lib-count" style="margin:0;">${bn ? `${filtered.length} জন মনীষীর মধ্যে ${start + 1} থেকে ${Math.min(start + PER, filtered.length)} (পৃষ্ঠা ${refState.voicePage}/${totalPages})` : `Showing ${start + 1} to ${Math.min(start + PER, filtered.length)} of ${filtered.length} profiles (Page ${refState.voicePage} of ${totalPages})`}</p>
+          ${refPagerHTML(refState.voicePage, totalPages, bn, "data-vpg")}
+        </div>
+        <div class="res-grid">${slice
           .map(
             (x) => `
           <article class="res-card">
-            <div class="res-meta">${esc(x.years || x.period || "")} · ${esc(x.era || x.stream || x.place || "")}</div>
+            <div class="res-meta">${esc(x._glbl)} · ${esc(x.years || x.period || "")}</div>
             <h4>${esc(x.name)}</h4>
+            ${bn ? `<div class="res-bn-note">${esc(x.era || x.stream || x.place || "")}</div>` : ""}
             <p>${esc(x.said || x.summary || "")}</p>
-            <div class="res-foot"><span class="res-author">${esc(x.work || x.tariqa || "")}</span><a href="${esc(x.url)}" target="_blank" rel="noopener">Open ↗</a></div>
+            <div class="res-foot"><span class="res-author">${esc(x.work || x.tariqa || "")}</span><a href="${esc(x.url)}" target="_blank" rel="noopener">${bn ? "সূত্র খুলুন ↗" : "Open ↗"}</a></div>
           </article>`
           )
-          .join("")}</div>`;
-      body.innerHTML =
-        group(bn ? "মুসলিম ইতিহাসবিদ ও ভূগোলবিদ" : "Muslim Historians & Geographers", MUSLIM_HISTORIANS) +
-        group(bn ? "দার্শনিক ও চিন্তাবিদ" : "Philosophers & Thinkers", MUSLIM_PHILOSOPHERS) +
-        group(bn ? "সুফি সাধক ও মরমী" : "Sufi Saints & Mystics", SUFI_SAINTS);
+          .join("")}</div>
+        <div style="margin-top:18px;">${refPagerHTML(refState.voicePage, totalPages, bn, "data-vpg")}</div>
+        ${exploreHTML}`;
+
+      body.querySelectorAll("[data-vcat]").forEach((btn) =>
+        btn.addEventListener("click", () => { refState.voiceCat = btn.dataset.vcat; refState.voicePage = 1; renderRefBody(); })
+      );
+      body.querySelectorAll("[data-vpg]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const next = Number(btn.dataset.vpg);
+          if (next < 1 || next > totalPages) return;
+          refState.voicePage = next;
+          renderRefBody();
+          body.scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
       return;
     }
 
@@ -2168,70 +2358,93 @@ ${O}/html>`;
       body.innerHTML = `
         <div class="daily-box" style="margin-top:0;"><h3>${bn ? "বাঙালির ডিএনএ সারসংক্ষেপ" : "Bengali DNA Summary"}</h3><p>${esc(BENGALI_DNA.summary)}</p></div>
         <div class="scholar-note" style="margin-bottom:20px;"><strong>${bn ? "বৈজ্ঞানিক সতর্কতা" : "Scientific Caveats"}</strong>${esc(BENGALI_DNA.caveats)}</div>
-        <h3>${bn ? "অর্থনৈতিক ইতিহাস (১৫০০ খ্রি.পূ. – ২০২৬)" : "Economic History (1500 BCE – Dec 2026)"}</h3>
+        <h3>${bn ? "অর্থনৈতিক ইতিহাস (১৫০০ খ্রি.পূ. থেকে ২০২৬)" : "Economic History (1500 BCE to Dec 2026)"}</h3>
         <div class="res-grid" style="margin-bottom:24px;">${BENGAL_ECONOMY.map(
-          (e) => `<article class="res-card"><div class="res-meta">${esc(e.era)}</div><h4>${esc(e.title)}</h4><p>${esc(e.highlights)}</p><div class="res-foot"><span></span><a href="${esc(e.url)}" target="_blank" rel="noopener">Source ↗</a></div></article>`
+          (e) => `<article class="res-card"><div class="res-meta">${esc(e.era)}</div><h4>${esc(e.title)}</h4><p>${esc(e.highlights)}</p><div class="res-foot"><span></span><a href="${esc(e.url)}" target="_blank" rel="noopener">${bn ? "সূত্র ↗" : "Source ↗"}</a></div></article>`
         ).join("")}</div>
         <h3>${bn ? "দৈনন্দিন জীবন" : "Daily Life & Material Culture"}</h3>
         <div class="res-grid">${BENGAL_DAILY_LIFE.map(
-          (l) => `<article class="res-card"><div class="res-meta">${esc(l.era)}</div><h4>${esc(l.topic)}</h4><p>${esc(l.detail)}</p><div class="res-foot"><span></span><a href="${esc(l.url)}" target="_blank" rel="noopener">Source ↗</a></div></article>`
-        ).join("")}</div>`;
+          (l) => `<article class="res-card"><div class="res-meta">${esc(l.era)}</div><h4>${esc(l.topic)}</h4><p>${esc(l.detail)}</p><div class="res-foot"><span></span><a href="${esc(l.url)}" target="_blank" rel="noopener">${bn ? "সূত্র ↗" : "Source ↗"}</a></div></article>`
+        ).join("")}</div>
+        ${exploreHTML}`;
       return;
     }
 
     body.innerHTML = `
+      ${bn ? `<div class="bn-archive-note">নোট: আন্তর্জাতিক গ্রন্থ ও আর্কাইভের মূল শিরোনাম ও লেখকের নাম সঠিক উদ্ধৃতির জন্য ইংরেজিতে রাখা হয়েছে; প্রতিটি কার্ডের বিভাগ, ধরন ও নির্দেশনা বাংলায় যুক্ত করা হলো।</div>` : ""}
       <div class="filter-bar">
         <input id="libSearch" type="search" aria-label="${bn ? "উৎস অনুসন্ধান" : "Search resources"}" value="${esc(refState.q)}" placeholder="${bn ? "শিরোনাম, লেখক বা বিষয় লিখুন..." : "Search title, author, or topic..."}" />
         <select id="libCat" aria-label="${bn ? "বিভাগ বাছাই" : "Filter by category"}">
           <option value="all">${bn ? "সকল বিভাগ" : "All categories"}</option>
-          ${CATS.map((c) => `<option value="${c.id}" ${refState.cat === c.id ? "selected" : ""}>${esc(c.name)}</option>`).join("")}
+          ${CATS.map((c) => `<option value="${c.id}" ${refState.cat === c.id ? "selected" : ""}>${esc(bn ? (REF_CATS_BN[c.id] || c.name) : c.name)}</option>`).join("")}
         </select>
         <label style="font-size:13px;display:flex;gap:6px;align-items:center;cursor:pointer;">
           <input id="libFree" type="checkbox" ${refState.freeOnly ? "checked" : ""} />
           ${bn ? "শুধু মুক্ত উৎস" : "Open Access only"}
         </label>
       </div>
-      <div id="libCount" class="lib-count" aria-live="polite"></div>
-      <div id="libResults" class="res-grid"></div>`;
+      <div class="pager-meta-row">
+        <div id="libCount" class="lib-count" aria-live="polite" style="margin:0;"></div>
+        <div id="libTopPager"></div>
+      </div>
+      <div id="libResults" class="res-grid"></div>
+      <div id="libBottomPager" style="margin-top:18px;"></div>
+      ${exploreHTML}`;
 
+    const PER = 12;
     const paint = () => {
       const q = refState.q.toLowerCase().trim();
       const rows = RESOURCES.filter((r) => {
         if (refState.freeOnly && !r.free) return false;
         if (refState.cat !== "all" && r.c !== refState.cat) return false;
         if (!q) return true;
-        return `${r.t} ${r.a} ${r.d} ${(r.g || []).join(" ")}`.toLowerCase().includes(q);
+        return `${r.t} ${r.a} ${r.d} ${REF_CATS_BN[r.c] || ""} ${(r.g || []).join(" ")}`.toLowerCase().includes(q);
       });
-      $("#libCount").textContent = bn
-        ? `দেখানো হচ্ছে ${rows.length}টি (মোট ${RESOURCES.length}টি উৎস)`
-        : `Showing ${rows.length} of ${RESOURCES.length} resources`;
-      $("#libResults").innerHTML = rows.length
-        ? rows
-            .map(
-              (r) => `
-          <article class="res-card">
-            <div class="res-meta">${esc(TYPES[r.k] || r.k)}${r.y ? ` · ${esc(r.y)}` : ""}${r.free ? " · Open Access" : ""}</div>
-            <h4>${esc(r.t)}</h4>
-            ${r.a ? `<div class="res-author">${esc(r.a)}</div>` : ""}
-            <p>${esc(r.d)}</p>
-            <div class="res-foot"><span>${r.fromDocs ? "Dossier" : ""}</span><a href="${esc(r.u)}" target="_blank" rel="noopener">Open ↗</a></div>
-          </article>`
-            )
+      const totalPages = Math.max(1, Math.ceil(rows.length / PER));
+      if (refState.page > totalPages) refState.page = totalPages;
+      const start = (refState.page - 1) * PER;
+      const slice = rows.slice(start, start + PER);
+
+      $("#libCount").textContent = rows.length
+        ? (bn
+            ? `মোট ${rows.length}টি উৎসের মধ্যে ${start + 1} থেকে ${Math.min(start + PER, rows.length)} দেখানো হচ্ছে (পৃষ্ঠা ${refState.page}/${totalPages})`
+            : `Showing ${start + 1} to ${Math.min(start + PER, rows.length)} of ${rows.length} resources (Page ${refState.page} of ${totalPages})`)
+        : (bn ? "কোনো উৎস পাওয়া যায়নি।" : "No matching resources.");
+
+      const pgHTML = refPagerHTML(refState.page, totalPages, bn, "data-lpg");
+      $("#libTopPager").innerHTML = pgHTML;
+      $("#libBottomPager").innerHTML = pgHTML;
+
+      $("#libResults").innerHTML = slice.length
+        ? slice
+            .map((r) => {
+              const typeLabel = bn ? (REF_TYPES_BN[r.k] || TYPES[r.k] || r.k) : (TYPES[r.k] || r.k);
+              const catLabel = bn ? (REF_CATS_BN[r.c] || r.c) : ((CATS.find((x) => x.id === r.c) || {}).name || r.c);
+              const bnDesc = `${catLabel} বিভাগের একটি ${r.free ? "উন্মুক্ত" : "নির্বাচিত"} ${typeLabel} উৎস${r.y ? ` (${r.y})` : ""}। মূল শিরোনাম ও উৎস-তথ্য সঠিক উদ্ধৃতির জন্য ইংরেজিতে রাখা হয়েছে।`;
+              return `<article class="res-card">
+                <div class="res-meta">${esc(typeLabel)}${r.y ? ` · ${esc(r.y)}` : ""}${r.free ? (bn ? " · উন্মুক্ত উৎস" : " · Open Access") : (bn ? " · সীমিত প্রবেশাধিকার" : "")}</div>
+                <h4>${esc(r.t)}</h4>
+                ${r.a ? `<div class="res-author">${bn ? "লেখক/সংগ্রাহক:" : "By:"} ${esc(r.a)}</div>` : ""}
+                ${bn ? `<p class="res-bn-desc">${esc(bnDesc)}</p><details class="res-en-more"><summary>মূল ইংরেজি বিবরণ (EN)</summary><p>${esc(r.d)}</p></details>` : `<p>${esc(r.d)}</p>`}
+                <div class="res-foot"><span>${r.fromDocs ? (bn ? "গবেষণা ডসিয়ার" : "Dossier") : (bn ? esc(catLabel) : "")}</span><a href="${esc(r.u)}" target="_blank" rel="noopener">${bn ? "উৎস খুলুন ↗" : "Open ↗"}</a></div>
+              </article>`;
+            })
             .join("")
         : `<p style="color:var(--muted);">${bn ? "কোনো মিল পাওয়া যায়নি।" : "No matches found."}</p>`;
+
+      body.querySelectorAll("[data-lpg]").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          const next = Number(btn.dataset.lpg);
+          if (next < 1 || next > totalPages) return;
+          refState.page = next;
+          paint();
+          $("#libCount").scrollIntoView({ behavior: "smooth", block: "start" });
+        })
+      );
     };
-    $("#libSearch").addEventListener("input", (e) => {
-      refState.q = e.target.value;
-      paint();
-    });
-    $("#libCat").addEventListener("change", (e) => {
-      refState.cat = e.target.value;
-      paint();
-    });
-    $("#libFree").addEventListener("change", (e) => {
-      refState.freeOnly = e.target.checked;
-      paint();
-    });
+    $("#libSearch").addEventListener("input", (e) => { refState.q = e.target.value; refState.page = 1; paint(); });
+    $("#libCat").addEventListener("change", (e) => { refState.cat = e.target.value; refState.page = 1; paint(); });
+    $("#libFree").addEventListener("change", (e) => { refState.freeOnly = e.target.checked; refState.page = 1; paint(); });
     paint();
   }
 

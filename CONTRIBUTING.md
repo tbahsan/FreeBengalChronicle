@@ -5,8 +5,8 @@ We welcome educators, historians, students, translators, and careful curious rea
 ## Our Editorial Standard
 
 1. **Separate evidence from claim.** Clearly label whether a statement rests on *primary inscriptions/ledgers*, *archaeology*, *peer-reviewed genetics*, *foreign travel accounts*, or *secondary scholarly debate*.
-2. **No forced "both-sidesing" on settled facts — full transparency on contested ones.** Add inline viewpoint cards **only** when primary accounts or serious scholars genuinely diverge.
-3. **Never treat ANY single authority as a neutral "gold standard" — including modern Western or elite academics.** Always interrogate *who* created the archive, *what language/currency* it measures in, *who* funded its preservation, and what non-European, vernacular Bangla (*punthi*, *Mangalkavya*), oral, or archaeological evidence may be missing or sidelined. Apply that same skepticism to unverified popular claims too!
+2. **No forced "both-sidesing" on settled facts, full transparency on contested ones.** Add inline viewpoint cards **only** when primary accounts or serious scholars genuinely diverge.
+3. **Never treat ANY single authority as a neutral "gold standard", including modern Western or elite academics.** Always interrogate *who* created the archive, *what language/currency* it measures in, *who* funded its preservation, and what non-European, vernacular Bangla (*punthi*, *Mangalkavya*), oral, or archaeological evidence may be missing or sidelined. Apply that same skepticism to unverified popular claims too!
 4. **Prefer open-access & peer-reviewed citations.** Do not cite unverified commercial ancestry blogs or social-media memes as primary evidence.
 5. **Never treat biology as religion, caste, or nationalism.**
 6. **Respect both languages.** Whenever possible, provide clear standard **English** and natural, idiomatic **বাংলা** (Bangla).
